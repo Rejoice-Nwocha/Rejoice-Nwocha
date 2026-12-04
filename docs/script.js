@@ -16,3 +16,67 @@ if (menuToggle && navigation) {
     });
   });
 }
+
+
+// Local, rules-based Systems Blueprint prototype — no network calls.
+const blueprintForm = document.getElementById("blueprint-form");
+const blueprintResult = document.getElementById("blueprint-result");
+if (blueprintForm && blueprintResult) {
+  const blueprints = {
+    support: {
+      title: "Support assistant",
+      components: ["A clear knowledge base with named content owners", "A conversation interface for the selected channel", "A retrieval layer that finds approved answers", "A human handoff queue for unresolved requests"],
+      flow: ["Understand the user's question and intent", "Retrieve relevant, approved information", "Respond with a concise answer and source context", "Offer a human handoff when confidence is low"],
+      safeguards: ["Do not invent policies, prices or commitments", "Protect personal information and minimise data collection", "Make escalation and correction easy to find"],
+      tests: ["Answer accuracy against a reviewed question set", "Successful handoff rate", "User task completion and satisfaction"]
+    },
+    health: {
+      title: "Health information navigator",
+      components: ["A clinically reviewed information library with version control", "A simple symptom and intent intake interface", "A rules-based urgency and escalation layer", "A secure human-support pathway and audit log"],
+      flow: ["Clarify what information or support the person needs", "Offer only approved educational content", "Check for predefined red flags and urgent escalation rules", "Route uncertain or urgent cases to qualified human support"],
+      safeguards: ["Never diagnose or replace a clinician", "Use clinically approved language and reviewed escalation rules", "Minimise sensitive data and make privacy terms understandable"],
+      tests: ["Clinical review of every content pathway", "Red-flag escalation testing", "Comprehension, accessibility and language testing"]
+    },
+    analytics: {
+      title: "Data analysis assistant",
+      components: ["A governed source dataset and data dictionary", "A validation and transformation layer", "A query or analysis interface with controlled permissions", "A reporting layer with traceable calculations"],
+      flow: ["Confirm the business question and metric definitions", "Validate data quality and missing values", "Run approved calculations and comparisons", "Present findings with assumptions and limitations"],
+      safeguards: ["Respect row-level permissions and sensitive fields", "Show metric definitions and calculation logic", "Flag small samples, missing data and uncertain conclusions"],
+      tests: ["Reconcile outputs against trusted calculations", "Test edge cases and incomplete data", "Review usefulness and reproducibility of reports"]
+    },
+    operations: {
+      title: "Operations workflow assistant",
+      components: ["A structured intake form or event trigger", "A workflow engine with explicit states", "Role-based approvals and notifications", "An activity log and exception queue"],
+      flow: ["Capture a request with required fields", "Validate it against workflow rules", "Route it to the right owner or approval step", "Record the outcome and surface exceptions"],
+      safeguards: ["Require approval for consequential actions", "Keep an auditable record of changes", "Provide a manual fallback when automation fails"],
+      tests: ["Successful completion across normal workflow paths", "Permission and approval boundary tests", "Failure recovery and duplicate-event tests"]
+    }
+  };
+  const channelNames = {web:"web application",whatsapp:"WhatsApp",mobile:"mobile application",internal:"internal dashboard"};
+  const connectivityNames = {online:"reliable internet",limited:"intermittent / low-bandwidth access",offline:"offline-first operation"};
+  const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+  const list = items => "<ul>" + items.map(item => "<li>" + escapeHtml(item) + "</li>").join("") + "</ul>";
+  blueprintForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const data = new FormData(blueprintForm);
+    const domain = blueprints[data.get("domain")];
+    const goal = String(data.get("goal") || "").trim();
+    const channel = channelNames[data.get("channel")];
+    const connectivity = connectivityNames[data.get("connectivity")];
+    if (!goal) return;
+    const connectivityNote = data.get("connectivity") === "offline"
+      ? "Design local storage and on-device rules first; synchronise safely when a connection returns. Avoid making core tasks depend on a live model call."
+      : data.get("connectivity") === "limited"
+      ? "Keep payloads small, cache approved content, support retries and make the core journey resilient to dropped connections."
+      : "Use secure hosted services, monitor availability and provide a graceful fallback when dependencies are unavailable.";
+    blueprintResult.innerHTML = `
+      <div class="result-grid">
+        <article class="result-card result-summary"><h4>System brief</h4><p><strong>${escapeHtml(domain.title)}</strong> for ${escapeHtml(channel)}. Goal: ${escapeHtml(goal)}. Connectivity assumption: ${escapeHtml(connectivity)}.</p></article>
+        <article class="result-card"><h4>01 · Core components</h4>${list(domain.components)}</article>
+        <article class="result-card"><h4>02 · User flow</h4>${list(domain.flow)}</article>
+        <article class="result-card"><h4>03 · Safeguards</h4>${list(domain.safeguards)}</article>
+        <article class="result-card"><h4>04 · Evaluation</h4>${list(domain.tests)}</article>
+        <article class="result-card result-summary"><h4>Architecture consideration</h4><p>${escapeHtml(connectivityNote)}</p></article>
+      </div>`;
+  });
+}

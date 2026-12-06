@@ -248,6 +248,15 @@ function attachLaniGltf(gltf) {
   return {scene:laniModel,animations:laniClips,bones:{head:laniHeadBone,neck:laniNeckBone},morphTargets:laniMorphTargets};
 }
 
+function applyRigGaze(bone, restQuaternion, yaw, pitch, weight) {
+  if (!bone || !restQuaternion) return;
+  const activeClip = laniClips[modelState.activeClip];
+  const animatedByClip = activeClip && activeClip.tracks.some(track => track.name.toLowerCase().includes(bone.name.toLowerCase()));
+  if (animatedByClip) return;
+  const offset = new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch * weight, yaw * weight, 0, 'XYZ'));
+  bone.quaternion.copy(restQuaternion).multiply(offset);
+}
+
 function loadLaniModel(url) {
   status.textContent = 'CHARACTER RIG: LOADING GLB…';
   return new Promise((resolve,reject) => {
@@ -287,7 +296,7 @@ const rigAnimationSelect = document.querySelector('#rigAnimation');
 rigFileInput.addEventListener('change',async () => {
   const file = rigFileInput.files && rigFileInput.files[0];
   if (!file) return;
-  if (!/\\.glb$/i.test(file.name)) {
+  if (!/\.glb$/i.test(file.name)) {
     speech.textContent = 'Choose a binary .glb file exported from Blender or Mixamo.';
     rigFileInput.value = '';
     return;
@@ -473,6 +482,7 @@ function animate(){
   const motionScale=reducedMotion?0.25:1;
   if(autoLook){target.x=Math.sin(t*.38)*.52;target.y=Math.sin(t*.57)*.22}
   smooth.x+=(target.x-smooth.x)*.075;smooth.y+=(target.y-smooth.y)*.075;
+  if(laniModel){applyRigGaze(laniHeadBone,laniBoneRest.get(laniHeadBone),smooth.x*.22,-smooth.y*.12,1);applyRigGaze(laniNeckBone,laniBoneRest.get(laniNeckBone),smooth.x*.09,-smooth.y*.045,1)}
   head.rotation.y=smooth.x*.3;head.rotation.x=-smooth.y*.16;
   
   root.position.y=Math.sin(t*1.1)*.045*motionScale;

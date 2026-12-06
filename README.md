@@ -4,114 +4,152 @@
 
 ### ✦ MAIN CHARACTER ENERGY. SYSTEMS BUILDER MINDSET. ✦
 
-*An interdisciplinary builder navigating the worlds of AI, data, software and human-centred innovation.*
+*An interdisciplinary builder navigating AI, data, software and human-centred innovation.*
 
 [PORTFOLIO](https://rejoice-nwocha.github.io/Rejoice-Nwocha/)　✧　[LINKEDIN](https://www.linkedin.com/in/rejoice-nwocha/)　✧　[MEDIUM](https://medium.com/@nwochag14)　✧　[SUBSTACK](https://rejoicenwocha.substack.com/)
 
 <img src="https://readme-typing-svg.demolab.com?font=Georgia&size=17&duration=2200&pause=700&color=E7A7C8&center=true&vCenter=true&width=720&lines=Turning+complexity+into+clarity.;Building+with+data%2C+curiosity+and+intention.;The+plot%3F+Make+technology+more+human.;New+quests+loading..." alt="Animated profile tagline"/>
 
-<br/>
-
-<a href="https://github.com/Rejoice-Nwocha?tab=repositories"><img src="https://img.shields.io/badge/▶_PRESS_START-Explore_my_repositories-34234f?style=for-the-badge&logo=github&logoColor=white" alt="Explore repositories"/></a>
-<a href="https://rejoice-nwocha.github.io/Rejoice-Nwocha/"><img src="https://img.shields.io/badge/✧_OPEN_WORLD-Visit_my_portfolio-9b477d?style=for-the-badge" alt="Visit portfolio"/></a>
+<a href="https://github.com/Rejoice-Nwocha?tab=repositories"><img src="https://img.shields.io/badge/▶_PRESS_START-Explore_repositories-34234f?style=for-the-badge&logo=github&logoColor=white" alt="Explore repositories"/></a>
+<a href="https://rejoice-nwocha.github.io/Rejoice-Nwocha/"><img src="https://img.shields.io/badge/✧_OPEN_WORLD-Visit_portfolio-9b477d?style=for-the-badge" alt="Visit portfolio"/></a>
 
 </div>
 
 ---
 
+<div align="center">
+
+**⌘ MISSION CONTROL**
+
+[CHARACTER](#-01--character-select)　/　[MISSIONS](#-02--active-missions)　/　[SKILL TREE](#-03--skill-tree)　/　[ACHIEVEMENTS](#-04--achievement-gallery)　/　[CURRENT QUEST](#-05--current-quest)　/　[CONTACT](#-06--send-a-signal)
+
+</div>
+
+## ♡ 01 / CHARACTER SELECT
+
 <details open>
-<summary><b>♡ CHARACTER PROFILE — WHO'S BUILDING?</b>　<sub>CLICK TO TOGGLE</sub></summary>
+<summary><b>OPEN CHARACTER FILE</b>　<sub>IDENTITY · SPECIALISATION · PHILOSOPHY</sub></summary>
 
 | FIELD | PROFILE |
 |:--|:--|
-| **Name** | Rejoice Nwocha |
-| **Class** | AI & Data Systems Specialist |
-| **Specialisation** | AI systems · Data · Analytics · Software |
-| **Origin story** | Human Anatomy → Software, Data & AI |
-| **Current quest** | Build useful, thoughtful technology for real-world problems |
-| **Core principle** | Clever is good. Useful and responsible is better. |
+| **PLAYER** | Rejoice Nwocha |
+| **CLASS** | AI & Data Systems Specialist |
+| **SPECIALISATION** | AI systems · Data · Analytics · Software |
+| **ORIGIN STORY** | Human Anatomy → Software, Data & AI |
+| **BUILD STYLE** | Curious · Interdisciplinary · Human-centred |
+| **CORE PRINCIPLE** | Clever is good. Useful and responsible is better. |
 
 I work across AI and LLM systems, data engineering, analytics, business intelligence and software development. I enjoy translating complicated ideas into useful systems, evidence-led insight and digital experiences grounded in human needs.
 
 </details>
 
-## ✧ QUEST BOARD / SELECTED PROJECTS
+## ✦ 02 / ACTIVE MISSIONS
 
-*Pick a mission. Expand the panel. Explore the build.*
+*Choose a mission. Expand the panel. Explore the build.*
 
 <details open>
-<summary>🌙 <b>MISSION 01 — Renewable Energy Access Analysis</b>　/　DATA · SDG 7</summary>
+<summary>🌙 <b>MISSION 01 — RENEWABLE ENERGY ACCESS</b>　/　DATA · SDG 7</summary>
 
 **Objective:** Explore global electricity access, renewable energy use and development disparities through public datasets and visual analysis.
 
-**Loadout:** Excel · Python · Pandas · Power BI
+**Loadout:** <code>Excel</code> <code>Python</code> <code>Pandas</code> <code>Power BI</code>
 
-[VIEW CASE STUDY ↗](https://rejoice-nwocha.github.io/Rejoice-Nwocha/renewable-energy-case-study.html)　·　[SOURCE CODE ↗](https://github.com/Rejoice-Nwocha/sdg7-renewable-energy)
+[OPEN CASE STUDY ↗](https://rejoice-nwocha.github.io/Rejoice-Nwocha/renewable-energy-case-study.html)　·　[OPEN SOURCE REPOSITORY ↗](https://github.com/Rejoice-Nwocha/sdg7-renewable-energy)
 
 </details>
 
 <details>
-<summary>⚡ <b>MISSION 02 — FMCG Sales Performance</b>　/　COMMERCIAL INTELLIGENCE</summary>
+<summary>⚡ <b>MISSION 02 — FMCG SALES PERFORMANCE</b>　/　COMMERCIAL INTELLIGENCE</summary>
 
 **Objective:** Investigate West African brewery sales, profitability, brand performance and regional trends across a three-year period.
 
-**Loadout:** PostgreSQL · Excel · Power BI
+**Loadout:** <code>PostgreSQL</code> <code>Excel</code> <code>Power BI</code>
 
-[VIEW CASE STUDY ↗](https://rejoice-nwocha.github.io/Rejoice-Nwocha/fmcg-case-study.html)　·　[SOURCE CODE ↗](https://github.com/Rejoice-Nwocha/fmcg-sales-dashboard)
+[OPEN CASE STUDY ↗](https://rejoice-nwocha.github.io/Rejoice-Nwocha/fmcg-case-study.html)　·　[PROJECT ARCHIVE ↗](https://rejoice-nwocha.github.io/Rejoice-Nwocha/writing.html)
 
 </details>
 
 <details>
-<summary>🌸 <b>MISSION 03 — Care Sister / ACHOT</b>　/　AI · FEMTECH · HUMAN-CENTRED SYSTEMS</summary>
+<summary>🌸 <b>MISSION 03 — CARE SISTER / ACHOT</b>　/　AI · FEMTECH · HUMAN-CENTRED SYSTEMS</summary>
 
 **Objective:** Explore conversational software, safety-aware design and accessible postpartum support technology within ACHOT (After Care & Optimal Therapy).
 
 **Build status:** Early-stage prototype and engineering work in progress. Not clinically validated or production-ready.
 
-[VIEW CASE STUDY ↗](https://rejoice-nwocha.github.io/Rejoice-Nwocha/care-sister.html)
+**Design priorities:** Low-connectivity access · Accessibility · Multilingual experiences · Culturally responsive support
+
+[OPEN CASE STUDY ↗](https://rejoice-nwocha.github.io/Rejoice-Nwocha/care-sister.html)
 
 </details>
 
 <details>
-<summary>🎧 <b>MISSION 04 — Call Centre Performance</b>　/　OPERATIONS · BI</summary>
+<summary>🎧 <b>MISSION 04 — CALL CENTRE PERFORMANCE</b>　/　OPERATIONS · BI</summary>
 
-Explore service operations, agent productivity, resolution time and customer satisfaction.
+Explore service operations, agent productivity, resolution time and customer satisfaction through performance analysis.
 
-[OPEN REPOSITORY ↗](https://github.com/Rejoice-Nwocha/call-center-analysis)
+[PROJECT ARCHIVE ↗](https://rejoice-nwocha.github.io/Rejoice-Nwocha/writing.html)
 
 </details>
 
 <details>
-<summary>🪄 <b>MISSION 05 — Sprocket Business Analysis</b>　/　CUSTOMER ANALYTICS</summary>
+<summary>🪄 <b>MISSION 05 — SPROCKET BUSINESS ANALYSIS</b>　/　CUSTOMER ANALYTICS</summary>
 
 Customer segmentation and business analysis to surface patterns that can inform commercial decisions.
 
-[OPEN REPOSITORY ↗](https://github.com/Rejoice-Nwocha/sprocket-business-analysis)
+[OPEN SOURCE REPOSITORY ↗](https://github.com/Rejoice-Nwocha/sprocket-business-analysis)
 
 </details>
 
----
+## ⌘ 03 / SKILL TREE
 
-## ✧ SKILL TREE / THE LOADOUT
+*Capabilities organised by the problems they help solve.*
 
-| BRANCH | UNLOCKED SKILLS |
+| SKILL BRANCH | TOOLKIT / CAPABILITIES |
 |:--|:--|
 | **AI & intelligent systems** | LLM workflows, conversational systems, chatbot logic, evaluation-minded design |
 | **Data & analytics** | Python, Pandas, SQL, PostgreSQL, exploratory analysis |
 | **Business intelligence** | Power BI, Excel, Tableau, Power Query, DAX |
 | **Software engineering** | Flask, APIs, webhooks, Git, application logic |
-| **Human-centred design** | Accessibility, inclusion, responsible AI, practical digital experiences |
+| **Human-centred technology** | Accessibility, inclusion, responsible AI, practical digital experiences |
 
 <details>
-<summary><b>⌘ OPEN THE INVENTORY — FULL TECH STACK</b></summary>
+<summary><b>⌘ OPEN THE FULL INVENTORY</b>　<sub>TOOLS & TECHNOLOGIES</sub></summary>
 
-`Python` `SQL` `PostgreSQL` `Pandas` `Power BI` `Excel` `Tableau` `DAX` `Power Query` `Flask` `APIs` `Webhooks` `Git` `LLM Systems`
+<code>Python</code> <code>SQL</code> <code>PostgreSQL</code> <code>Pandas</code> <code>Power BI</code> <code>Excel</code> <code>Tableau</code> <code>DAX</code> <code>Power Query</code> <code>Flask</code> <code>APIs</code> <code>Webhooks</code> <code>Git</code> <code>LLM Systems</code>
 
 </details>
 
+## ✧ 04 / ACHIEVEMENT GALLERY
+
+| UNLOCKED | ACHIEVEMENT |
+|:--:|:--|
+| ✦ | **Interdisciplinary foundation** — bringing a Human Anatomy background into technology and systems work |
+| ◈ | **Data-to-insight projects** — analytical work across energy, FMCG and customer operations |
+| ♡ | **Venture builder** — developing ACHOT, a women’s health and FemTech initiative |
+| ⌘ | **Systems in progress** — exploring conversational AI, APIs and safety-aware software design |
+
+<sub>Project and experience milestones, not a certification or award leaderboard.</sub>
+
+## ◉ 05 / CURRENT QUEST
+
+<div align="center">
+
+### THE NEXT CHAPTER IS UNDER CONSTRUCTION
+
+*Build → Test → Learn → Refine → Make it useful.*
+
+| QUEST | DIRECTION |
+|:--|:--|
+| **AI & LLM systems** | Build practical, responsible intelligent systems |
+| **Data products** | Turn analysis into useful decision-support experiences |
+| **ACHOT / Care Sister** | Continue the phased engineering and validation journey |
+| **Public work** | Document projects, experiments and lessons learned |
+
+</div>
+
 ---
 
-## ✧ SIDE QUEST / THE VENTURE ARC
+## ♡ SIDE STORY / THE VENTURE ARC
 
 ### ACHOT — After Care & Optimal Therapy
 
@@ -123,7 +161,7 @@ Care Sister is an early-stage technology initiative within ACHOT. Its design dir
 
 ---
 
-## ✧ SAVE POINT / FIELD NOTES
+## ✎ SAVE POINT / FIELD NOTES
 
 Thoughts, essays and dispatches from the intersection of technology, culture and human behaviour.
 
@@ -133,30 +171,15 @@ Thoughts, essays and dispatches from the intersection of technology, culture and
 
 ---
 
-## ✧ NEXT EPISODE / QUEST LOG
-
-```text
-╭────────────────────────────────────╮
-│       ✦ PLAYER PROGRESS: 03/06     │
-├────────────────────────────────────┤
-│ [██████████░░░░░░░░] 50%           │
-│                                    │
-│ [✓] Ask better questions           │
-│ [✓] Explore the problem            │
-│ [✓] Build the first version        │
-│ [ ] Test assumptions               │
-│ [ ] Refine the experience          │
-│ [ ] Ship something meaningful      │
-╰────────────────────────────────────╯
-```
+## ↗ 06 / SEND A SIGNAL
 
 <div align="center">
 
-### THE BEST STORIES ARE BUILT, NOT JUST TOLD.
-
-**Got an interesting problem? Let's make the next chapter count.**
+**Have an interesting problem, a thoughtful collaboration or a build worth exploring?**
 
 [PORTFOLIO](https://rejoice-nwocha.github.io/Rejoice-Nwocha/)　✧　[LINKEDIN](https://www.linkedin.com/in/rejoice-nwocha/)　✧　[EMAIL](mailto:nwochag14@gmail.com)
+
+### THE BEST STORIES ARE BUILT, NOT JUST TOLD.
 
 <sub>REJOICE NWOCHA　·　AI &amp; DATA SYSTEMS　·　STILL IN THE MAKING</sub>
 

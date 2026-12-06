@@ -251,11 +251,10 @@ function attachLaniGltf(gltf) {
 }
 
 function applyRigGaze(bone, restQuaternion, yaw, pitch, weight) {
-  if (!bone || !restQuaternion) return;
-  const activeClip = laniClips[modelState.activeClip];
-  const animatedByClip = activeClip && activeClip.tracks.some(track => track.name.toLowerCase().includes(bone.name.toLowerCase()));
-  // Use the mixer-updated pose when a clip animates this joint; otherwise use bind pose.
-  const base = animatedByClip ? bone.quaternion.clone() : restQuaternion;
+  if (!bone) return;
+  // AnimationMixer has already applied this frame's pose. Compose gaze onto that
+  // pose so the head can both idle naturally and follow the visitor's pointer.
+  const base = bone.quaternion.clone();
   const offset = new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch * weight, yaw * weight, 0, 'XYZ'));
   bone.quaternion.copy(base).multiply(offset);
 }
@@ -297,6 +296,43 @@ function playLaniAnimation(index,{loop=THREE.LoopRepeat,fade=0.25}={}) {
 }
 
 window.LANICharacter = {loadModel:loadLaniModel,loadFile:loadLaniFile,playAnimation:playLaniAnimation,state:modelState};
+
+async function loadBundledLaniModel() {
+  try {
+    status.textContent = 'LANI CUSTOM RIG: FETCHING MODEL…';
+    const partCount = 13;
+    const parts = await Promise.all(Array.from({length:partCount},async (_,index) => {
+      const name = './assets/lani-rig/part-' + String(index).padStart(2,'0') + '.b64';
+      const response = await fetch(name,{cache:'force-cache'});
+      if (!response.ok) throw new Error('Could not fetch '+name);
+      return (await response.text()).trim();
+    }));
+    const encoded = atob(parts.join(''));
+    const compressed = Uint8Array.from(encoded,character=>character.charCodeAt(0));
+    if (!('DecompressionStream' in window)) throw new Error('Gzip decompression is not supported by this browser.');
+    const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const buffer = await new Response(stream).arrayBuffer();
+    const gltf = await new Promise((resolve,reject)=>gltfLoader.parse(buffer,'',resolve,reject));
+    const rig = attachLaniGltf(gltf);
+    rigAnimationSelect.innerHTML = '<option value="">Choose animation…</option>';
+    rig.animations.forEach((clip,index)=>{
+      const option=document.createElement('option');
+      option.value=String(index);
+      option.textContent=clip.name || ('Animation '+(index+1));
+      rigAnimationSelect.appendChild(option);
+    });
+    rigAnimationSelect.disabled = !rig.animations.length;
+    if (rig.animations.length) rigAnimationSelect.value = '0';
+    speech.textContent = 'LANI is here. Her custom rig is loaded — move around to explore.';
+    status.textContent = 'LANI RIG ONLINE　·　22 JOINTS　·　SKELETAL ANIMATION ACTIVE';
+  } catch(error) {
+    console.error('Bundled LANI rig could not be loaded:',error);
+    root.visible = true;
+    status.textContent = 'CUSTOM RIG UNAVAILABLE　·　PROCEDURAL CHARACTER ACTIVE';
+    speech.textContent = 'I’m still here. The original character is running while the custom rig reconnects.';
+  }
+}
+
 
 const rigFileInput = document.querySelector('#laniRigFile');
 const rigAnimationSelect = document.querySelector('#rigAnimation');
@@ -521,4 +557,5 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);if('speechSynthesis' in window)window.speechSynthesis.cancel();speaking=false;if(laniFileUrl)URL.revokeObjectURL(laniFileUrl);renderer.dispose()});
 window.addEventListener('pageshow',()=>{if(!document.hidden){clock.start();animate()}});
+loadBundledLaniModel();
 animate();</script></body></html>

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:17152E,45:5B3F8C,100:E7A7C8&amp;height=190&amp;section=header&amp;text=REJOICE%20NWOCHA&amp;fontSize=42&amp;fontColor=FFF7F2&amp;fontAlignY=38&amp;desc=AI%20%26%20DATA%20SYSTEMS%20SPECIALIST&amp;descAlignY=60&amp;descSize=13" width="100%" alt="Rejoice Nwocha — anime-inspired profile banner"/>
+<img src="https://raw.githubusercontent.com/Rejoice-Nwocha/Rejoice-Nwocha/main/profile-banner.svg" width="100%" alt="Rejoice Nwocha anime-inspired profile banner"/>
 
 ### ✦ MAIN CHARACTER ENERGY. SYSTEMS BUILDER MINDSET. ✦
 
@@ -8,7 +8,7 @@
 
 [PORTFOLIO](https://rejoice-nwocha.github.io/Rejoice-Nwocha/)　✧　[LINKEDIN](https://www.linkedin.com/in/rejoice-nwocha/)　✧　[MEDIUM](https://medium.com/@nwochag14)　✧　[SUBSTACK](https://rejoicenwocha.substack.com/)
 
-<img src="https://readme-typing-svg.demolab.com?font=Georgia&amp;size=17&amp;duration=2800&amp;pause=900&amp;color=E7A7C8&amp;center=true&amp;vCenter=true&amp;width=650&amp;lines=Turning+complexity+into+clarity.;Building+with+data%2C+curiosity+and+intention.;The+plot?+Make+technology+more+human." alt="Animated profile tagline"/>
+<img src="https://readme-typing-svg.demolab.com?font=Georgia&size=17&duration=2800&pause=900&color=E7A7C8&center=true&vCenter=true&width=650&lines=Turning+complexity+into+clarity.;Building+with+data%2C+curiosity+and+intention.;The+plot%3F+Make+technology+more+human." alt="Animated profile tagline"/>
 
 </div>
 
@@ -153,6 +153,6 @@ Thoughts, essays and dispatches from the intersection of technology, culture and
 
 <sub>REJOICE NWOCHA　·　AI &amp; DATA SYSTEMS　·　STILL IN THE MAKING</sub>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:E7A7C8,55:5B3F8C,100:17152E&amp;height=100&amp;section=footer" width="100%" alt="Decorative anime-inspired footer"/>
+<img src="https://raw.githubusercontent.com/Rejoice-Nwocha/Rejoice-Nwocha/main/profile-footer.svg" width="100%" alt="Decorative anime-inspired footer"/>
 
 </div>

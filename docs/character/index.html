@@ -124,7 +124,7 @@ a{color:#e6d5f5}
 <button class="btn secondary" id="poseSurprise" type="button">Surprise pose</button>
 <button class="btn secondary" id="poseSmile" type="button">Smile</button>
 <button class="btn secondary" id="centerView" type="button">Reset gaze</button>
-<button class="btn secondary" id="autoLook" type="button" aria-pressed="false">Auto-look: off</button><button class="btn secondary" id="speakLani" type="button">Hear LANI speak</button><label class="btn secondary rig-upload" for="laniRigFile">Load rigged GLB</label><input id="laniRigFile" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" hidden><select id="rigAnimation" class="btn secondary" aria-label="Rig animation" disabled><option value="">Rig animations</option></select><label class="btn secondary rig-upload" for="laniRigFile">Load LANI rig (.glb)</label><input id="laniRigFile" type="file" accept=".glb,model/gltf-binary" hidden><select id="rigAnimation" class="btn secondary" aria-label="Rig animation" disabled><option value="">Rig animations</option></select>
+<button class="btn secondary" id="autoLook" type="button" aria-pressed="false">Auto-look: off</button><button class="btn secondary" id="speakLani" type="button">Hear LANI speak</button><label class="btn secondary rig-upload" for="laniRigFile">Load custom GLB</label><input id="laniRigFile" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" hidden><select id="rigAnimation" class="btn secondary" aria-label="Rig animation" disabled><option value="">Rig animations</option></select>
 </div></div>
 <div class="panel"><h2>ACTIVE MISSIONS</h2><div class="quest"><b>01 · Renewable Energy Access</b><div class="hint">Data analysis · SDG 7</div></div><div class="quest" style="margin-top:9px"><b>02 · FMCG Sales Intelligence</b><div class="hint">Commercial analytics · BI</div></div><div class="quest" style="margin-top:9px"><b>03 · Care Sister × ACHOT</b><div class="hint">Early-stage prototype · engineering and validation in progress</div></div></div>
 <div class="panel"><h2>CURRENT QUEST</h2><p class="muted">Scaling ACHOT · Strengthening Care Sister · Building in public · Writing and sharing.</p><div class="actions"><button class="btn" id="unlock"><svg viewBox="0 0 24 24" class="ui-icon" aria-hidden="true"><path d="m12 2 1.9 7.1L21 12l-7.1 1.9L12 21l-1.9-7.1L3 12l7.1-2.9L12 2Z"/></svg>Unlock a surprise</button><a class="btn secondary" href="https://github.com/Rejoice-Nwocha">Explore GitHub ↗</a><a class="btn secondary" href="https://rejoice-nwocha.github.io/Rejoice-Nwocha/">Portfolio ↗</a></div><p class="hint">Move your pointer across the portrait, or use ← ↑ ↓ → to guide her gaze. Press 1 for surprise, 2 for smile and 0 to reset. Achievement badges trigger reactions too.</p></div>
@@ -245,7 +245,7 @@ function attachLaniGltf(gltf) {
   scene.add(laniModel);
   root.visible = false;
 
-  if (laniMixer && laniClips.length) playLaniAnimation(0,{fade:0});
+  if (laniMixer && laniClips.length) { laniMixer.addEventListener('finished',event => { if (event.action === laniAction && laniClips.length > 1) playLaniAnimation(0,{fade:.22}); }); playLaniAnimation(0,{fade:0}); }
   status.textContent = 'LANI RIG: ONLINE　·　SKELETAL SKINNING ACTIVE';
   return {scene:laniModel,animations:laniClips,bones:{head:laniHeadBone,neck:laniNeckBone},morphTargets:laniMorphTargets};
 }
@@ -300,7 +300,7 @@ window.LANICharacter = {loadModel:loadLaniModel,loadFile:loadLaniFile,playAnimat
 async function loadBundledLaniModel() {
   try {
     status.textContent = 'LANI CUSTOM RIG: FETCHING MODEL…';
-    const partCount = 13;
+    const partCount = 15;
     const parts = await Promise.all(Array.from({length:partCount},async (_,index) => {
       const name = './assets/lani-rig/part-' + String(index).padStart(2,'0') + '.b64';
       const response = await fetch(name,{cache:'force-cache'});
@@ -459,7 +459,7 @@ for(let i=0;i<8;i++){
 }
 
 const particles=new THREE.Group();scene.add(particles);for(let i=0;i<90;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.012+Math.random()*.018,8,8),i%3===0?pink:white);p.position.set((Math.random()-.5)*7,(Math.random()-.5)*6-0.1,-1-Math.random()*2);p.userData.phase=Math.random()*6.28;particles.add(p)}
-const target={x:0,y:0},smooth={x:0,y:0};let reactionUntil=0,reactionKind='idle',reactionTimer,autoLook=false,speaking=false,speechPulse=0;function react(line,kind='surprised'){speech.textContent=line;reactionKind=kind;reactionUntil=performance.now()+1250;status.textContent='ACHIEVEMENT EVENT: DETECTED　·　REACTION: '+kind.toUpperCase();clearTimeout(reactionTimer);reactionTimer=setTimeout(()=>{speech.textContent='That achievement? We love to see it.';status.textContent='3D SCENE: ONLINE　·　EYE TRACKING: ACTIVE　·　MOOD: CURIOUS';reactionKind='idle'},1800)}
+const target={x:0,y:0},smooth={x:0,y:0};let reactionUntil=0,reactionKind='idle',reactionTimer,autoLook=false,speaking=false,speechPulse=0;function react(line,kind='surprised'){speech.textContent=line;reactionKind=kind;reactionUntil=performance.now()+1250;status.textContent='ACHIEVEMENT EVENT: DETECTED　·　REACTION: '+kind.toUpperCase();if(laniMixer&&laniClips.length>1)playLaniAnimation(1,{loop:THREE.LoopOnce,fade:.16});if(laniAction)laniAction.clampWhenFinished=true;clearTimeout(reactionTimer);reactionTimer=setTimeout(()=>{speech.textContent='That achievement? We love to see it.';status.textContent='3D SCENE: ONLINE　·　EYE TRACKING: ACTIVE　·　MOOD: CURIOUS';reactionKind='idle'},1800)}
 stage.addEventListener('pointermove',e=>{if(dragging)return;const r=stage.getBoundingClientRect();target.x=((e.clientX-r.left)/r.width-.5)*2;target.y=((e.clientY-r.top)/r.height-.5)*2});
 stage.addEventListener('pointerleave',()=>{if(!autoLook&&!dragging){target.x=0;target.y=0}});
 document.querySelector('#poseSurprise').addEventListener('click',()=>react('Whoa! A new challenge? I’m ready.','surprised'));
@@ -522,6 +522,7 @@ function animate(){
   if(document.hidden){return}
   const delta=clock.getDelta(),t=clock.elapsedTime,now=performance.now();
   if(laniMixer)laniMixer.update(delta);
+  const reacting=now<reactionUntil,surprised=reacting&&reactionKind==='surprised',delighted=reacting&&reactionKind==='delighted';
   const motionScale=reducedMotion?0.25:1;
   if(autoLook){target.x=Math.sin(t*.38)*.52;target.y=Math.sin(t*.57)*.22}
   smooth.x+=(target.x-smooth.x)*.075;smooth.y+=(target.y-smooth.y)*.075;
@@ -541,8 +542,6 @@ function animate(){
     eye.scale.y=.145*openness;irisMesh.scale.y=.115*openness;p.scale.y=.078*openness;
     head.getObjectByName('brow'+side).position.y=now<reactionUntil?(reactionKind==='surprised'?.53:.43):.39;
   }}
-  const reacting=now<reactionUntil,surprised=reacting&&reactionKind==='surprised',delighted=reacting&&reactionKind==='delighted';
-  if(laniMorphTargets.length){setLaniExpression('blink',blink);setLaniExpression('jaw',speaking?(.15+.5*Math.abs(Math.sin(now*.024))):0);setLaniExpression('smile',delighted?.7:0)}
   if(laniMorphTargets.length){setLaniExpression('blink',blink);setLaniExpression('jaw',speaking?(.15+.5*Math.abs(Math.sin(now*.024))):0);setLaniExpression('smile',delighted?.7:0)}
   if(root.visible){const m=head.getObjectByName('mouth');const lipMotion=speaking?(.065+Math.abs(Math.sin(now*.024))*.12):.065;m.scale.y=surprised?.23:delighted?.105:lipMotion;m.scale.x=delighted?.27:speaking?.25:.22;m.position.y=surprised?-.36:delighted?-.405:-.42;}
   if(root.visible){head.rotation.z=Math.sin(t*.8)*.018*motionScale+(reacting?(surprised?-.09:.055):0);}
@@ -555,7 +554,7 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){clock.stop();cancelAnimationFrame(frame)}
   else{clock.start();animate()}
 });
-window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);if('speechSynthesis' in window)window.speechSynthesis.cancel();speaking=false;if(laniFileUrl)URL.revokeObjectURL(laniFileUrl);renderer.dispose()});
+window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);if('speechSynthesis' in window)window.speechSynthesis.cancel();speaking=false;renderer.dispose()});
 window.addEventListener('pageshow',()=>{if(!document.hidden){clock.start();animate()}});
 loadBundledLaniModel();
 animate();</script></body></html>

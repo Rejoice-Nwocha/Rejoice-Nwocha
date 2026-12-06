@@ -58,7 +58,7 @@ torus(torso,'necklace',[0,-.65,.59],.43,.025,gold,[.15,0,0]);sphere(torso,'penda
 const head=new THREE.Group();head.position.set(0,.5,.05);root.add(head);
 sphere(head,'face',[0,0,0],[.91,1.13,.68],skin,48);
 sphere(head,'earL',[-.88,-.05,0],[.2,.31,.18],skinHi);sphere(head,'earR',[.88,-.05,0],[.2,.31,.18],skinHi);
-for(const x of [-.32,.32]){const side=x<0?'L':'R';sphere(head,'eyeWhite'+side,[x,.12,.62],[.235,.145,.075],white);sphere(head,'iris'+side,[x,.12,.692],[.105,.115,.048],iris);const p=sphere(head,'pupil'+side,[x,.12,.727],[.055,.078,.025],dark);p.userData.baseX=x;sphere(head,'glint'+side,[x-.025,.17,.75],[.035,.035,.018],white);const brow=sphere(head,'brow'+side,[x,.39,.59],[.25,.06,.07],hair);brow.userData.baseY=.39}
+for(const x of [-.32,.32]){const side=x<0?'L':'R';sphere(head,'eyeWhite'+side,[x,.12,.62],[.235,.145,.075],white);sphere(head,'iris'+side,[x,.12,.692],[.105,.115,.048],iris);const p=sphere(head,'pupil'+side,[x,.12,.727],[.055,.078,.025],dark);p.userData.baseX=x;sphere(head,'glint'+side,[x-.025,.17,.75],[.035,.035,.018],white);const lid=sphere(head,'lid'+side,[x,.12,.765],[.235,.004,.055],skinHi);lid.userData.openY=.004;const brow=sphere(head,'brow'+side,[x,.39,.59],[.25,.06,.07],hair);brow.userData.baseY=.39}
 sphere(head,'nose',[0,-.12,.68],[.085,.12,.1],skinHi);
 const mouth=sphere(head,'mouth',[0,-.42,.64],[.22,.065,.045],mat('#762444',.28));mouth.userData.normalY=.065;
 sphere(head,'lowerLip',[0,-.47,.645],[.13,.025,.025],mat('#d8798c',.3));
@@ -66,7 +66,11 @@ sphere(head,'lowerLip',[0,-.47,.645],[.13,.025,.025],mat('#d8798c',.3));
 sphere(head,'hairCap',[0,.73,-.05],[1.02,.88,.76],hair,40);
 const curls=[[-.78,.65,.05,.36],[-.48,1.12,0,.38],[0,1.28,-.02,.42],[.48,1.12,0,.38],[.8,.68,.05,.36],[-.92,.1,0,.3],[.92,.1,0,.3],[-.78,-.38,-.02,.28],[.78,-.38,-.02,.28],[-.48,.78,.54,.29],[-.12,.96,.62,.3],[.28,.9,.57,.3],[.55,.66,.45,.27],[-.55,.45,.46,.25]];
 curls.forEach((c,i)=>sphere(head,'curl'+i,[c[0],c[1],c[2]],[c[3],c[3]*.92,c[3]*.84],i%3===0?hairHi:hair,24));
-// long tendrils
+// high curly ponytail silhouette, inspired by the character portrait
+const pony=new THREE.Group();pony.position.set(0,1.15,-.48);head.add(pony);pony.rotation.z=-.12;
+sphere(pony,'ponytailBase',[0,.28,-.12],[.66,.72,.62],hair,32);
+for(let i=0;i<22;i++){const a=i*2.399,rad=.34+(i%4)*.11,y=.12+(i%7)*.17;const q=sphere(pony,'ponytailCurl'+i,[Math.cos(a)*rad,y,Math.sin(a)*rad-.12],[.19+(i%3)*.025,.22,.19],i%4===0?hairHi:hair,18);q.userData.phase=a;q.userData.swing=.012+(i%4)*.004}
+// long face-framing tendrils
 for(const side of [-1,1]){const strand=sphere(head,'curlTendril'+side,[side*.72,-.1,.45],[.11,.58,.12],hairHi);strand.rotation.z=side*-.2}
 // headband arc of gems
 for(let i=0;i<=18;i++){const t=-1.25+i*2.5/18; sphere(head,'headbandGem'+i,[.98*Math.sin(t),.87+1.02*Math.cos(t),-.05],[.075,.075,.075],i%3===0?pink:violet,16)}
@@ -80,9 +84,9 @@ stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();t
 stage.addEventListener('pointerleave',()=>{target.x=0;target.y=0});
 document.querySelectorAll('.achievement button').forEach(b=>b.addEventListener('click',()=>react(b.dataset.line)));
 document.querySelector('#unlock').addEventListener('click',()=>react('NEW QUEST ENERGY! Achievement unlocked! ✨'));
-const clock=new THREE.Clock();function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);
-function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime(),now=performance.now();smooth.x+=(target.x-smooth.x)*.075;smooth.y+=(target.y-smooth.y)*.075;head.rotation.y=smooth.x*.3;head.rotation.x=-smooth.y*.16;root.rotation.y=smooth.x*.08;root.position.y=Math.sin(t*1.1)*.045;
+const clock=new THREE.Clock();let nextBlink=2.4,blinkStart=-1,blinkDuration=.16;function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime(),now=performance.now();smooth.x+=(target.x-smooth.x)*.075;smooth.y+=(target.y-smooth.y)*.075;head.rotation.y=smooth.x*.3;head.rotation.x=-smooth.y*.16;root.rotation.y=smooth.x*.08;root.position.y=Math.sin(t*1.1)*.045;torso.scale.y=1+Math.sin(t*1.1)*.008;pony.rotation.z=-.12+Math.sin(t*.8)*.025;if(t>nextBlink){blinkStart=t;nextBlink=t+2.7+Math.random()*2.5}let blink=0;if(blinkStart>=0&&t-blinkStart<blinkDuration){const k=(t-blinkStart)/blinkDuration;blink=Math.sin(Math.PI*k)}
 const px=smooth.x*.11,py=-smooth.y*.075;for(const side of ['L','R']){const p=head.getObjectByName('pupil'+side);p.position.x=(side==='L'?-0.32:.32)+px;p.position.y=.12+py}
-const surprised=now<gaspUntil;const m=head.getObjectByName('mouth');m.scale.y=surprised?.22:.065;m.position.y=surprised?-.36:-.42;for(const side of ['L','R']){const b=head.getObjectByName('brow'+side);b.position.y=surprised?.51:.39}
-particles.children.forEach(p=>{p.position.y+=Math.sin(t+p.userData.phase)*.0008;p.rotation.y+=.002});renderer.render(scene,camera)}animate();
+const surprised=now<gaspUntil;const m=head.getObjectByName('mouth');m.scale.y=surprised?.22:.065;m.position.y=surprised?-.36:-.42;for(const side of ['L','R']){const b=head.getObjectByName('brow'+side);b.position.y=surprised?.51:.39;const lid=head.getObjectByName('lid'+side);lid.scale.y=.004+blink*.145;lid.position.y=.12+blink*.012}
+pony.children.forEach((q,i)=>{if(q.userData.swing){q.rotation.z=Math.sin(t*1.15+q.userData.phase)*q.userData.swing}});particles.children.forEach(p=>{p.position.y+=Math.sin(t+p.userData.phase)*.0008;p.rotation.y+=.002});renderer.render(scene,camera)}animate();
 </script></body></html>

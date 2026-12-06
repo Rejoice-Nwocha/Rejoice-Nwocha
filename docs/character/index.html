@@ -103,7 +103,7 @@ a{color:#e6d5f5}
 @media(max-width:460px){.shell{padding:11px}.top{padding:13px 15px}.stage{height:540px;min-height:0}.title{font-size:2.55rem}.title .alias{font-size:.84rem}.bubble{max-width:155px;font-size:.74rem}.status{left:18px;right:18px;bottom:18px;font-size:.53rem}.panel{padding:16px}.stats{gap:6px}.stat{padding:10px}}
 @media(prefers-reduced-motion:reduce){.achievement,.btn{transition:none}}
 <style>.ui-icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}</style></style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body><main class="shell">
 <header class="top"><div><div class="brand">LANI <span style="color:var(--pink)">/ CHARACTER.EXE</span></div><div class="tag">MISSION CONTROL · PLAYER PROFILE</div></div><a href="https://github.com/Rejoice-Nwocha"><svg class="medal" style="display:inline-grid;width:22px;height:22px;margin:0 6px 0 0;vertical-align:middle" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6H4V5h6"/></svg>GITHUB</a></header>
 <div class="layout">
@@ -132,6 +132,7 @@ a{color:#e6d5f5}
 </main>
 <script type="module">
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const canvas=document.querySelector('#avatar3d'),stage=document.querySelector('.stage'),speech=document.querySelector('#speech'),status=document.querySelector('#status');
 const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(stage.clientWidth,stage.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
 const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(32,stage.clientWidth/stage.clientHeight,.1,100);camera.position.set(0,.35,8.6);
@@ -140,7 +141,91 @@ function light(color,intensity,pos){const l=new THREE.PointLight(color,intensity
 light(0xf16bff,65,[-3,3,4]);light(0x7c8bff,48,[3,1,-2]);light(0xffcf86,24,[0,-2,4]);
 const mat=(color,rough=.48,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
 const skin=mat('#a84d3d',.55),skinHi=mat('#bd6a55'),hair=mat('#21102e',.3,.16),hairHi=mat('#54266d',.32,.2),violet=mat('#713ca6',.3,.35),pink=mat('#f16be8',.28,.25),coat=mat('#d9c9f7',.38,.12),dark=mat('#24132f'),white=mat('#fff2ff',.22),iris=mat('#87435d',.25),gold=mat('#f3c86b',.25,.72);
-const root=new THREE.Group();scene.add(root);const torso=new THREE.Group();root.add(torso);
+const root=new THREE.Group();scene.add(root);
+
+// GLTF / Mixamo-compatible character pipeline adapted from Three.js' skinning example.
+// Keep the procedural avatar as a fallback until a LANI-authored rigged GLB is supplied.
+const gltfLoader = new GLTFLoader();
+let laniModel = null;
+let laniMixer = null;
+let laniAction = null;
+let laniHeadBone = null;
+let laniNeckBone = null;
+let laniMorphTargets = [];
+const laniBoneRest = new Map();
+const modelState = { loaded:false, clips:[], activeClip:-1, error:null };
+function fitRiggedModel(object, targetHeight=4.8) {
+  const bounds = new THREE.Box3().setFromObject(object);
+  const size = new THREE.Vector3(); bounds.getSize(size);
+  const center = new THREE.Vector3(); bounds.getCenter(center);
+  const height = Math.max(size.y, 0.001);
+  object.scale.setScalar(targetHeight / height);
+  object.position.set(-center.x * object.scale.x, -bounds.min.y * object.scale.y - 2.35, -center.z * object.scale.z);
+  object.updateMatrixWorld(true);
+}
+function findRigBones(object) {
+  const bones=[];
+  object.traverse(node=>{ if(node.isBone) bones.push(node); });
+  const find=(patterns)=>bones.find(b=>patterns.some(p=>p.test(b.name)))||null;
+  laniHeadBone=find([/^head$/i,/head\b/i,/mixamorig:head/i]);
+  laniNeckBone=find([/^neck$/i,/neck\b/i,/mixamorig:neck/i]);
+  [laniHeadBone,laniNeckBone].filter(Boolean).forEach(b=>laniBoneRest.set(b,b.quaternion.clone()));
+  laniMorphTargets=[];
+  object.traverse(node=>{
+    if(!node.isMesh||!node.morphTargetDictionary||!node.morphTargetInfluences)return;
+    const dict=node.morphTargetDictionary;
+    const names=Object.keys(dict);
+    const pick=patterns=>names.find(name=>patterns.some(p=>p.test(name)));
+    laniMorphTargets.push({mesh:node,blink:pick([/eye.?blink/i,/blink.?eye/i]),jaw:pick([/jaw.?open/i,/mouth.?open/i,/viseme.?aa/i]),smile:pick([/smile/i,/mouth.?smile/i])});
+  });
+}
+function setLaniExpression(name, strength=1) {
+  for(const entry of laniMorphTargets){
+    const dict=entry.mesh.morphTargetDictionary, inf=entry.mesh.morphTargetInfluences;
+    const idx=name==='blink'?entry.blink:name==='smile'?entry.smile:entry.jaw;
+    if(idx!==undefined && idx!==null) inf[dict[idx]]=THREE.MathUtils.clamp(strength,0,1);
+  }
+}
+function loadLaniModel(url, { animationIndex=0, autoplay=true }={}) {
+  status.textContent='CHARACTER RIG: LOADING GLTF…';
+  return new Promise((resolve,reject)=>{
+    gltfLoader.load(url,gltf=>{
+      if(laniModel){scene.remove(laniModel);}
+      laniModel=gltf.scene;
+      fitRiggedModel(laniModel);
+      findRigBones(laniModel);
+      laniMixer=gltf.animations.length?new THREE.AnimationMixer(laniModel):null;
+      modelState.loaded=true;modelState.clips=gltf.animations.map(a=>a.name||'Untitled animation');modelState.error=null;
+      if(laniMixer&&autoplay&&gltf.animations.length){
+        const idx=Math.max(0,Math.min(animationIndex,gltf.animations.length-1));
+        laniAction=laniMixer.clipAction(gltf.animations[idx]);laniAction.play();modelState.activeClip=idx;
+      }
+      scene.add(laniModel);
+      root.visible=false;
+      status.textContent='LANI RIG: ONLINE　·　SKELETAL ANIMATION: READY';
+      speech.textContent='My character rig is online. Let’s make an entrance.';
+      resolve({scene:laniModel,animations:gltf.animations,bones:{head:laniHeadBone,neck:laniNeckBone},morphTargets:laniMorphTargets});
+    },xhr=>{
+      if(xhr.total)status.textContent='CHARACTER RIG: '+Math.round(xhr.loaded/xhr.total*100)+'%';
+    },error=>{
+      modelState.error=error;
+      status.textContent='RIG LOAD FAILED　·　PROCEDURAL FALLBACK ACTIVE';
+      reject(error);
+    });
+  });
+}
+function playLaniAnimation(index, { loop=THREE.LoopRepeat, fade=0.25 }={}) {
+  if(!laniMixer||!laniModel)return false;
+  const clips=window.laniAnimationClips||[];
+  const clip=clips[index];
+  if(!clip)return false;
+  const next=laniMixer.clipAction(clip);
+  next.reset().setLoop(loop,Infinity).fadeIn(fade).play();
+  if(laniAction)laniAction.fadeOut(fade);
+  laniAction=next;modelState.activeClip=index;return true;
+}
+window.LANICharacter={loadModel:loadLaniModel,playAnimation:playLaniAnimation,state:modelState};
+const torso=new THREE.Group();root.add(torso);
 function sphere(parent,name,pos,scale,material,seg=32){const m=new THREE.Mesh(new THREE.SphereGeometry(1,seg,seg),material);m.name=name;m.position.set(...pos);m.scale.set(...scale);parent.add(m);return m}
 function cylinder(parent,name,pos,r1,r2,h,material,rot=[0,0,0]){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,32),material);m.name=name;m.position.set(...pos);m.rotation.set(...rot);parent.add(m);return m}
 function torus(parent,name,pos,r,t,material,rot=[0,0,0]){const m=new THREE.Mesh(new THREE.TorusGeometry(r,t,10,48),material);m.name=name;m.position.set(...pos);m.rotation.set(...rot);parent.add(m);return m}
@@ -282,10 +367,14 @@ function animate(){
   frame=requestAnimationFrame(animate);
   if(document.hidden){return}
   const t=clock.getElapsedTime(),now=performance.now();
+  if(laniMixer)laniMixer.update(clock.getDelta());
   const motionScale=reducedMotion?0.25:1;
   if(autoLook){target.x=Math.sin(t*.38)*.52;target.y=Math.sin(t*.57)*.22}
   smooth.x+=(target.x-smooth.x)*.075;smooth.y+=(target.y-smooth.y)*.075;
-  head.rotation.y=smooth.x*.3;head.rotation.x=-smooth.y*.16;root.rotation.y=smooth.x*.08+dragYaw*.12;
+  head.rotation.y=smooth.x*.3;head.rotation.x=-smooth.y*.16;
+  if(laniHeadBone){const rest=laniBoneRest.get(laniHeadBone);laniHeadBone.quaternion.copy(rest).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-smooth.y*.12,smooth.x*.22,0,'XYZ')))}
+  if(laniNeckBone){const rest=laniBoneRest.get(laniNeckBone);laniNeckBone.quaternion.copy(rest).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-smooth.y*.045,smooth.x*.09,0,'XYZ')))}
+  if(laniMorphTargets.length){setLaniExpression('blink',blink);setLaniExpression('jaw',speaking?(.15+.5*Math.abs(Math.sin(now*.024))):0);setLaniExpression('smile',delighted?.7:0)}root.rotation.y=smooth.x*.08+dragYaw*.12;
   root.rotation.y=smooth.x*.08;root.position.y=Math.sin(t*1.1)*.045*motionScale;
   torso.scale.y=1+Math.sin(t*1.1)*.008*motionScale;
   pony.rotation.z=-.12+Math.sin(t*.8)*.025*motionScale;

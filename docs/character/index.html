@@ -124,7 +124,7 @@ a{color:#e6d5f5}
 <button class="btn secondary" id="poseSurprise" type="button">Surprise pose</button>
 <button class="btn secondary" id="poseSmile" type="button">Smile</button>
 <button class="btn secondary" id="centerView" type="button">Reset gaze</button>
-<button class="btn secondary" id="autoLook" type="button" aria-pressed="false">Auto-look: off</button><button class="btn secondary" id="speakLani" type="button">Hear LANI speak</button><label class="btn secondary rig-upload" for="laniRigFile">Load LANI rig (.glb)</label><input id="laniRigFile" type="file" accept=".glb,model/gltf-binary" hidden><select id="rigAnimation" class="btn secondary" aria-label="Rig animation" disabled><option value="">Rig animations</option></select>
+<button class="btn secondary" id="autoLook" type="button" aria-pressed="false">Auto-look: off</button><button class="btn secondary" id="speakLani" type="button">Hear LANI speak</button><label class="btn secondary rig-upload" for="laniRigFile">Load rigged GLB</label><input id="laniRigFile" type="file" accept=".glb,model/gltf-binary" hidden><select id="rigAnimation" class="btn secondary" aria-label="Rig animation" disabled><option value="">Rig animations</option></select><label class="btn secondary rig-upload" for="laniRigFile">Load LANI rig (.glb)</label><input id="laniRigFile" type="file" accept=".glb,model/gltf-binary" hidden><select id="rigAnimation" class="btn secondary" aria-label="Rig animation" disabled><option value="">Rig animations</option></select>
 </div></div>
 <div class="panel"><h2>ACTIVE MISSIONS</h2><div class="quest"><b>01 · Renewable Energy Access</b><div class="hint">Data analysis · SDG 7</div></div><div class="quest" style="margin-top:9px"><b>02 · FMCG Sales Intelligence</b><div class="hint">Commercial analytics · BI</div></div><div class="quest" style="margin-top:9px"><b>03 · Care Sister × ACHOT</b><div class="hint">Early-stage prototype · engineering and validation in progress</div></div></div>
 <div class="panel"><h2>CURRENT QUEST</h2><p class="muted">Scaling ACHOT · Strengthening Care Sister · Building in public · Writing and sharing.</p><div class="actions"><button class="btn" id="unlock"><svg viewBox="0 0 24 24" class="ui-icon" aria-hidden="true"><path d="m12 2 1.9 7.1L21 12l-7.1 1.9L12 21l-1.9-7.1L3 12l7.1-2.9L12 2Z"/></svg>Unlock a surprise</button><a class="btn secondary" href="https://github.com/Rejoice-Nwocha">Explore GitHub ↗</a><a class="btn secondary" href="https://rejoice-nwocha.github.io/Rejoice-Nwocha/">Portfolio ↗</a></div><p class="hint">Move your pointer across the portrait, or use ← ↑ ↓ → to guide her gaze. Press 1 for surprise, 2 for smile and 0 to reset. Achievement badges trigger reactions too.</p></div>
@@ -143,90 +143,190 @@ const mat=(color,rough=.48,metal=0)=>new THREE.MeshStandardMaterial({color,rough
 const skin=mat('#a84d3d',.55),skinHi=mat('#bd6a55'),hair=mat('#21102e',.3,.16),hairHi=mat('#54266d',.32,.2),violet=mat('#713ca6',.3,.35),pink=mat('#f16be8',.28,.25),coat=mat('#d9c9f7',.38,.12),dark=mat('#24132f'),white=mat('#fff2ff',.22),iris=mat('#87435d',.25),gold=mat('#f3c86b',.25,.72);
 const root=new THREE.Group();scene.add(root);
 
-// GLTF / Mixamo-compatible character pipeline adapted from Three.js' skinning example.
-// Keep the procedural avatar as a fallback until a LANI-authored rigged GLB is supplied.
+// GLTF skeletal skinning and animation pipeline, adapted from the official Three.js example.
+// The procedural character remains the default until a LANI-authored rigged GLB is loaded.
 const gltfLoader = new GLTFLoader();
 let laniModel = null;
 let laniMixer = null;
 let laniAction = null;
+let laniClips = [];
 let laniHeadBone = null;
 let laniNeckBone = null;
 let laniMorphTargets = [];
-let laniClips = [];
+let laniModelBaseY = -2.35;
 const laniBoneRest = new Map();
-let laniFileUrl = null;
 const modelState = { loaded:false, clips:[], activeClip:-1, error:null };
-function fitRiggedModel(object, targetHeight=4.8) {
-  const bounds = new THREE.Box3().setFromObject(object);
-  const size = new THREE.Vector3(); bounds.getSize(size);
-  const center = new THREE.Vector3(); bounds.getCenter(center);
-  const height = Math.max(size.y, 0.001);
-  object.scale.setScalar(targetHeight / height);
-  object.position.set(-center.x * object.scale.x, -bounds.min.y * object.scale.y - 2.35, -center.z * object.scale.z);
-  object.updateMatrixWorld(true);
-}
-function findRigBones(object) {
-  const bones=[];
-  object.traverse(node=>{ if(node.isBone) bones.push(node); });
-  const find=(patterns)=>bones.find(b=>patterns.some(p=>p.test(b.name)))||null;
-  laniHeadBone=find([/^head$/i,/head\b/i,/mixamorig:head/i]);
-  laniNeckBone=find([/^neck$/i,/neck\b/i,/mixamorig:neck/i]);
-  [laniHeadBone,laniNeckBone].filter(Boolean).forEach(b=>laniBoneRest.set(b,b.quaternion.clone()));
-  laniMorphTargets=[];
-  object.traverse(node=>{
-    if(!node.isMesh||!node.morphTargetDictionary||!node.morphTargetInfluences)return;
-    const dict=node.morphTargetDictionary;
-    const names=Object.keys(dict);
-    const pick=patterns=>names.find(name=>patterns.some(p=>p.test(name)));
-    laniMorphTargets.push({mesh:node,blink:pick([/eye.?blink/i,/blink.?eye/i]),jaw:pick([/jaw.?open/i,/mouth.?open/i,/viseme.?aa/i]),smile:pick([/smile/i,/mouth.?smile/i])});
+
+function disposeLaniModel(object) {
+  if (!object) return;
+  object.traverse(node => {
+    if (node.geometry) node.geometry.dispose();
+    if (node.material) {
+      const materials = Array.isArray(node.material) ? node.material : [node.material];
+      materials.forEach(material => {
+        for (const value of Object.values(material)) {
+          if (value && value.isTexture) value.dispose();
+        }
+        material.dispose();
+      });
+    }
   });
 }
-function setLaniExpression(name, strength=1) {
-  for(const entry of laniMorphTargets){
-    const dict=entry.mesh.morphTargetDictionary, inf=entry.mesh.morphTargetInfluences;
-    const targetName=name==='blink'?entry.blink:name==='smile'?entry.smile:entry.jaw;
-    if(targetName!==undefined && targetName!==null) inf[dict[targetName]]=THREE.MathUtils.clamp(strength,0,1);
-  }
+
+function fitRiggedModel(object, targetHeight=4.8) {
+  const bounds = new THREE.Box3().setFromObject(object);
+  const size = new THREE.Vector3();
+  const center = new THREE.Vector3();
+  bounds.getSize(size);
+  bounds.getCenter(center);
+  const scale = targetHeight / Math.max(size.y, 0.001);
+  object.scale.setScalar(scale);
+  object.position.x = -center.x * scale;
+  object.position.y = -2.35 - bounds.min.y * scale;
+  object.position.z = -center.z * scale;
+  laniModelBaseY = object.position.y;
+  object.updateMatrixWorld(true);
 }
-function loadLaniModel(url, { animationIndex=0, autoplay=true }={}) {
-  status.textContent='CHARACTER RIG: LOADING GLTF…';
-  return new Promise((resolve,reject)=>{
-    gltfLoader.load(url,gltf=>{
-      if(laniModel){scene.remove(laniModel);}
-      laniModel=gltf.scene;
-      laniClips=gltf.animations||[];
-      fitRiggedModel(laniModel);
-      findRigBones(laniModel);
-      laniMixer=gltf.animations.length?new THREE.AnimationMixer(laniModel):null;
-      modelState.loaded=true;modelState.clips=laniClips.map(a=>a.name||'Untitled animation');modelState.error=null;
-      if(laniMixer&&autoplay&&gltf.animations.length){
-        const idx=Math.max(0,Math.min(animationIndex,gltf.animations.length-1));
-        laniAction=laniMixer.clipAction(gltf.animations[idx]);laniAction.play();modelState.activeClip=idx;
-      }
-      scene.add(laniModel);
-      root.visible=false;
-      status.textContent='LANI RIG: ONLINE　·　SKELETAL ANIMATION: READY';
-      speech.textContent='My character rig is online. Let’s make an entrance.';
-      resolve({scene:laniModel,animations:gltf.animations,bones:{head:laniHeadBone,neck:laniNeckBone},morphTargets:laniMorphTargets});
-    },xhr=>{
-      if(xhr.total)status.textContent='CHARACTER RIG: '+Math.round(xhr.loaded/xhr.total*100)+'%';
-    },error=>{
-      modelState.error=error;
-      status.textContent='RIG LOAD FAILED　·　PROCEDURAL FALLBACK ACTIVE';
-      reject(error);
+
+function findRigBones(object) {
+  const bones = [];
+  object.traverse(node => { if (node.isBone) bones.push(node); });
+  const find = patterns => bones.find(bone => patterns.some(pattern => pattern.test(bone.name))) || null;
+  laniHeadBone = find([/^head$/i,/head$/i,/mixamorig.*head/i]);
+  laniNeckBone = find([/^neck$/i,/neck$/i,/mixamorig.*neck/i]);
+  laniBoneRest.clear();
+  [laniHeadBone,laniNeckBone].filter(Boolean).forEach(bone => laniBoneRest.set(bone,bone.quaternion.clone()));
+
+  laniMorphTargets = [];
+  object.traverse(node => {
+    if (!node.isMesh || !node.morphTargetDictionary || !node.morphTargetInfluences) return;
+    const dictionary = node.morphTargetDictionary;
+    const names = Object.keys(dictionary);
+    const findAll = patterns => names.filter(name => patterns.some(pattern => pattern.test(name))).map(name => dictionary[name]);
+    laniMorphTargets.push({
+      mesh:node,
+      blink:findAll([/blink/i]),
+      jaw:findAll([/jaw.?open/i,/mouth.?open/i,/viseme.?aa/i]),
+      smile:findAll([/smile/i])
     });
   });
 }
-function playLaniAnimation(index, { loop=THREE.LoopRepeat, fade=0.25 }={}) {
-  if(!laniMixer||!laniModel)return false;
-  const clip=laniClips[index];
-  if(!clip)return false;
-  const next=laniMixer.clipAction(clip);
-  next.reset().setLoop(loop,Infinity).fadeIn(fade).play();
-  if(laniAction)laniAction.fadeOut(fade);
-  laniAction=next;modelState.activeClip=index;return true;
+
+function setLaniExpression(name, strength=1) {
+  const amount = THREE.MathUtils.clamp(strength,0,1);
+  for (const entry of laniMorphTargets) {
+    const indexes = name === 'blink' ? entry.blink : name === 'smile' ? entry.smile : entry.jaw;
+    indexes.forEach(index => { entry.mesh.morphTargetInfluences[index] = amount; });
+  }
 }
-window.LANICharacter={loadModel:loadLaniModel,playAnimation:playLaniAnimation,state:modelState};
+
+function attachLaniGltf(gltf) {
+  const nextModel = gltf.scene;
+  if (!nextModel) throw new Error('The GLB has no scene root.');
+  if (laniMixer) laniMixer.stopAllAction();
+  if (laniModel) {
+    scene.remove(laniModel);
+    disposeLaniModel(laniModel);
+  }
+
+  laniModel = nextModel;
+  laniClips = gltf.animations || [];
+  fitRiggedModel(laniModel);
+  findRigBones(laniModel);
+  laniMixer = laniClips.length ? new THREE.AnimationMixer(laniModel) : null;
+  laniAction = null;
+  modelState.loaded = true;
+  modelState.clips = laniClips.map(clip => clip.name || 'Untitled animation');
+  modelState.activeClip = -1;
+  modelState.error = null;
+
+  scene.add(laniModel);
+  root.visible = false;
+
+  if (laniMixer && laniClips.length) playLaniAnimation(0,{fade:0});
+  status.textContent = 'LANI RIG: ONLINE　·　SKELETAL SKINNING ACTIVE';
+  return {scene:laniModel,animations:laniClips,bones:{head:laniHeadBone,neck:laniNeckBone},morphTargets:laniMorphTargets};
+}
+
+function loadLaniModel(url) {
+  status.textContent = 'CHARACTER RIG: LOADING GLB…';
+  return new Promise((resolve,reject) => {
+    gltfLoader.load(url,gltf => {
+      try { resolve(attachLaniGltf(gltf)); }
+      catch (error) { reject(error); }
+    },xhr => {
+      if (xhr.total) status.textContent = 'CHARACTER RIG: ' + Math.round(xhr.loaded/xhr.total*100) + '%';
+    },reject);
+  });
+}
+
+function loadLaniFile(file) {
+  status.textContent = 'CHARACTER RIG: READING GLB…';
+  return file.arrayBuffer().then(buffer => new Promise((resolve,reject) => {
+    gltfLoader.parse(buffer,'',gltf => {
+      try { resolve(attachLaniGltf(gltf)); }
+      catch (error) { reject(error); }
+    },reject);
+  }));
+}
+
+function playLaniAnimation(index,{loop=THREE.LoopRepeat,fade=0.25}={}) {
+  if (!laniMixer || !laniModel || !laniClips[index]) return false;
+  const next = laniMixer.clipAction(laniClips[index]);
+  next.reset().setLoop(loop,Infinity).fadeIn(fade).play();
+  if (laniAction) laniAction.fadeOut(fade);
+  laniAction = next;
+  modelState.activeClip = index;
+  return true;
+}
+
+window.LANICharacter = {loadModel:loadLaniModel,loadFile:loadLaniFile,playAnimation:playLaniAnimation,state:modelState};
+
+const rigFileInput = document.querySelector('#laniRigFile');
+const rigAnimationSelect = document.querySelector('#rigAnimation');
+rigFileInput.addEventListener('change',async () => {
+  const file = rigFileInput.files && rigFileInput.files[0];
+  if (!file) return;
+  if (!/\\.glb$/i.test(file.name)) {
+    speech.textContent = 'Choose a binary .glb file exported from Blender or Mixamo.';
+    rigFileInput.value = '';
+    return;
+  }
+  try {
+    const rig = await loadLaniFile(file);
+    rigAnimationSelect.innerHTML = '<option value="">Choose animation…</option>';
+    rig.animations.forEach((clip,index) => {
+      const option = document.createElement('option');
+      option.value = String(index);
+      option.textContent = clip.name || ('Animation ' + (index+1));
+      rigAnimationSelect.appendChild(option);
+    });
+    rigAnimationSelect.disabled = !rig.animations.length;
+    if (!rig.animations.length) rigAnimationSelect.innerHTML = '<option value="">No embedded animations</option>';
+    speech.textContent = rig.animations.length ? 'Your character rig is ready. Choose an animation.' : 'Rig loaded, but no animation clips were embedded.';
+  } catch (error) {
+    modelState.loaded = false;
+    modelState.error = String(error);
+    laniModel = null;
+    laniMixer = null;
+    laniAction = null;
+    laniClips = [];
+    laniMorphTargets = [];
+    root.visible = true;
+    rigAnimationSelect.disabled = true;
+    status.textContent = 'RIG LOAD FAILED　·　PROCEDURAL CHARACTER RESTORED';
+    speech.textContent = 'That GLB could not be loaded. The original character is back.';
+  } finally {
+    rigFileInput.value = '';
+  }
+});
+
+rigAnimationSelect.addEventListener('change',() => {
+  const index = Number(rigAnimationSelect.value);
+  if (rigAnimationSelect.value !== '' && playLaniAnimation(index)) {
+    speech.textContent = 'Playing: ' + (laniClips[index].name || 'Untitled animation');
+  }
+});
 const torso=new THREE.Group();root.add(torso);
 function sphere(parent,name,pos,scale,material,seg=32){const m=new THREE.Mesh(new THREE.SphereGeometry(1,seg,seg),material);m.name=name;m.position.set(...pos);m.scale.set(...scale);parent.add(m);return m}
 function cylinder(parent,name,pos,r1,r2,h,material,rot=[0,0,0]){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,32),material);m.name=name;m.position.set(...pos);m.rotation.set(...rot);parent.add(m);return m}
@@ -374,27 +474,27 @@ function animate(){
   if(autoLook){target.x=Math.sin(t*.38)*.52;target.y=Math.sin(t*.57)*.22}
   smooth.x+=(target.x-smooth.x)*.075;smooth.y+=(target.y-smooth.y)*.075;
   head.rotation.y=smooth.x*.3;head.rotation.x=-smooth.y*.16;
-  if(laniHeadBone)laniHeadBone.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-smooth.y*.12,smooth.x*.22,0,'XYZ')));
-  if(laniNeckBone)laniNeckBone.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-smooth.y*.045,smooth.x*.09,0,'XYZ')));
+  
   root.position.y=Math.sin(t*1.1)*.045*motionScale;
   torso.scale.y=1+Math.sin(t*1.1)*.008*motionScale;
   pony.rotation.z=-.12+Math.sin(t*.8)*.025*motionScale;
   if(t>nextBlink){blinkStart=t;nextBlink=t+2.7+Math.random()*2.5}
   let blink=0;if(blinkStart>=0&&t-blinkStart<blinkDuration){blink=Math.sin(Math.PI*(t-blinkStart)/blinkDuration)}
   const px=smooth.x*.11+Math.sin(t*.42)*.012*motionScale,py=-smooth.y*.075+Math.sin(t*.7)*.008*motionScale;
-  for(const side of ['L','R']){
+  if(root.visible){for(const side of ['L','R']){
     const p=head.getObjectByName('pupil'+side),irisMesh=head.getObjectByName('iris'+side),eye=head.getObjectByName('eyeWhite'+side);
     p.position.x=(side==='L'?-0.32:.32)+px;p.position.y=.12+py;
     const openness=Math.max(.08,1-.96*blink);
     eye.scale.y=.145*openness;irisMesh.scale.y=.115*openness;p.scale.y=.078*openness;
     head.getObjectByName('brow'+side).position.y=now<reactionUntil?(reactionKind==='surprised'?.53:.43):.39;
-  }
+  }}
   const reacting=now<reactionUntil,surprised=reacting&&reactionKind==='surprised',delighted=reacting&&reactionKind==='delighted';
   if(laniMorphTargets.length){setLaniExpression('blink',blink);setLaniExpression('jaw',speaking?(.15+.5*Math.abs(Math.sin(now*.024))):0);setLaniExpression('smile',delighted?.7:0)}
-  const m=head.getObjectByName('mouth');const lipMotion=speaking?(.065+Math.abs(Math.sin(now*.024))*.12):.065;m.scale.y=surprised?.23:delighted?.105:lipMotion;m.scale.x=delighted?.27:speaking?.25:.22;m.position.y=surprised?-.36:delighted?-.405:-.42;
-  head.rotation.z=Math.sin(t*.8)*.018*motionScale+(reacting?(surprised?-.09:.055):0);
-  if(laniModel){laniModel.rotation.y=smooth.x*.08+dragYaw*.12;laniModel.position.y=-2.35+Math.sin(t*1.1)*.035*motionScale;}
-  pony.children.forEach(q=>{if(q.userData.swing){q.rotation.z=Math.sin(t*1.15+q.userData.phase)*q.userData.swing*motionScale}});
+  if(laniMorphTargets.length){setLaniExpression('blink',blink);setLaniExpression('jaw',speaking?(.15+.5*Math.abs(Math.sin(now*.024))):0);setLaniExpression('smile',delighted?.7:0)}
+  if(root.visible){const m=head.getObjectByName('mouth');const lipMotion=speaking?(.065+Math.abs(Math.sin(now*.024))*.12):.065;m.scale.y=surprised?.23:delighted?.105:lipMotion;m.scale.x=delighted?.27:speaking?.25:.22;m.position.y=surprised?-.36:delighted?-.405:-.42;}
+  if(root.visible){head.rotation.z=Math.sin(t*.8)*.018*motionScale+(reacting?(surprised?-.09:.055):0);}
+  if(laniModel){laniModel.rotation.y=smooth.x*.08+dragYaw*.12;laniModel.position.y=laniModelBaseY+Math.sin(t*1.1)*.035*motionScale;}
+  if(root.visible)pony.children.forEach(q=>{if(q.userData.swing){q.rotation.z=Math.sin(t*1.15+q.userData.phase)*q.userData.swing*motionScale}});
   particles.children.forEach(p=>{p.position.y+=Math.sin(t+p.userData.phase)*.0008*motionScale;p.rotation.y+=.002*motionScale});
   renderer.render(scene,camera);
 }

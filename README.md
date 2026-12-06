@@ -6,7 +6,7 @@
 
 Building intelligent systems, data-driven solutions and human-centred digital products.
 
-[Portfolio](https://rejoice-nwocha.github.io/Rejoice-Nwocha/) · [LinkedIn](https://www.linkedin.com/in/rejoice-nwocha/) · [GitHub](https://github.com/Rejoice-Nwocha)
+[Portfolio](https://rejoice-nwocha.github.io/Rejoice-Nwocha/) · [LinkedIn](https://www.linkedin.com/in/rejoice-nwocha/) · [GitHub](https://github.com/Rejoice-Nwocha) · [Medium](https://medium.com/@nwochag14)
 
 </div>
 

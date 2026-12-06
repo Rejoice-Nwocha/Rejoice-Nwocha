@@ -37,7 +37,7 @@ a{color:var(--cyan)}button{font:inherit;color:inherit;cursor:pointer}.shell{max-
 <button class="btn secondary" id="autoLook" type="button" aria-pressed="false">Auto-look: off</button>
 </div></div>
 <div class="panel"><h2>ACTIVE MISSIONS</h2><div class="quest"><b>01 · Renewable Energy Access</b><div class="hint">Data analysis · SDG 7</div></div><div class="quest" style="margin-top:9px"><b>02 · FMCG Sales Intelligence</b><div class="hint">Commercial analytics · BI</div></div><div class="quest" style="margin-top:9px"><b>03 · Care Sister × ACHOT</b><div class="hint">Early-stage prototype · engineering and validation in progress</div></div></div>
-<div class="panel"><h2>CURRENT QUEST</h2><p class="muted">Scaling ACHOT · Strengthening Care Sister · Building in public · Writing and sharing.</p><div class="actions"><button class="btn" id="unlock">✦ Unlock a surprise</button><a class="btn secondary" href="https://github.com/Rejoice-Nwocha">Explore GitHub ↗</a><a class="btn secondary" href="https://rejoice-nwocha.github.io/Rejoice-Nwocha/">Portfolio ↗</a></div><p class="hint">Move your pointer across the 3D portrait. Try the achievement badges.</p></div>
+<div class="panel"><h2>CURRENT QUEST</h2><p class="muted">Scaling ACHOT · Strengthening Care Sister · Building in public · Writing and sharing.</p><div class="actions"><button class="btn" id="unlock">✦ Unlock a surprise</button><a class="btn secondary" href="https://github.com/Rejoice-Nwocha">Explore GitHub ↗</a><a class="btn secondary" href="https://rejoice-nwocha.github.io/Rejoice-Nwocha/">Portfolio ↗</a></div><p class="hint">Move your pointer across the portrait, or use ← ↑ ↓ → to guide her gaze. Press 1 for surprise, 2 for smile and 0 to reset. Achievement badges trigger reactions too.</p></div>
 </section></div><footer>LANI THE DATA WEAPON · CHARACTER SELECT · BUILT WITH CURIOSITY ✦<br>Three.js procedural 3D character · pointer-reactive gaze, head movement and expression animations.</footer>
 </main>
 <script type="module">
@@ -138,6 +138,19 @@ document.querySelector('#poseSmile').addEventListener('click',()=>react('That’
 document.querySelector('#centerView').addEventListener('click',()=>{autoLook=false;target.x=0;target.y=0;document.querySelector('#autoLook').setAttribute('aria-pressed','false');document.querySelector('#autoLook').textContent='Auto-look: off';speech.textContent='Back to centre. What are we building next?'});
 document.querySelector('#autoLook').addEventListener('click',e=>{autoLook=!autoLook;e.currentTarget.setAttribute('aria-pressed',String(autoLook));e.currentTarget.textContent='Auto-look: '+(autoLook?'on':'off')});
 document.querySelectorAll('.achievement button').forEach(b=>b.addEventListener('click',()=>react(b.dataset.line,'surprised')));
+
+const keyStep=.22;
+window.addEventListener('keydown',e=>{
+  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+    e.preventDefault();autoLook=false;
+    target.x=Math.max(-1,Math.min(1,target.x+(e.key==='ArrowLeft'?-keyStep:e.key==='ArrowRight'?keyStep:0)));
+    target.y=Math.max(-1,Math.min(1,target.y+(e.key==='ArrowUp'?-keyStep:e.key==='ArrowDown'?keyStep:0)));
+    speech.textContent='I see you. Keep exploring.';
+  } else if(e.key==='1'){react('Whoa! A new challenge? I’m ready.','surprised')}
+  else if(e.key==='2'){react('That’s the energy. Let’s build something brilliant.','delighted')}
+  else if(e.key==='0'){target.x=0;target.y=0;autoLook=false;speech.textContent='Gaze reset. Ready for the next mission.'}
+});
+
 document.querySelectorAll('button').forEach(b=>{if(!b.hasAttribute('type'))b.setAttribute('type','button')});
 document.querySelector('#unlock').addEventListener('click',()=>react('NEW QUEST ENERGY! Achievement unlocked! ✨','delighted'));
 const clock=new THREE.Clock();let nextBlink=2.4,blinkStart=-1,blinkDuration=.16;const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;let frame=0;

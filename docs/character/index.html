@@ -57,23 +57,39 @@ a{color:#edc9a1}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.stage{height:min(760px,125vw);min-height:520px}}
 @media(max-width:460px){.shell{padding:10px}.top{padding:12px}.stage{height:540px;min-height:0}.title{font-size:2.45rem}.title .alias{font-size:.88rem}.bubble{max-width:155px;font-size:.74rem}.status{left:20px;right:20px;bottom:20px;font-size:.48rem}.panel{padding:16px}}
 @media(prefers-reduced-motion:reduce){.achievement,.btn{transition:none}}
+
+#laniPortrait{position:absolute;inset:auto 0 0;width:100%;height:94%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 20px 45px #07040a99);transform:translate3d(var(--px,0),var(--py,0),0) scale(1.015);transform-origin:50% 80%;transition:filter .45s ease;will-change:transform}
+.stage{overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#784052 0,#3a2031 43%,#160f18 78%);touch-action:pan-y}
+.stage:before{content:"✦ LANI / PLAYER ONE";letter-spacing:.24em}
+.stage:after{content:"";position:absolute;inset:5%;border:1px solid #e5c49c66;pointer-events:none;z-index:2}
+.stage .portrait-orbit{position:absolute;inset:12% 12% 9%;border:1px solid #e9c39b44;border-radius:50%;transform:rotate(-14deg);box-shadow:0 0 45px #efb1c21c,inset 0 0 40px #efb1c21a;pointer-events:none}
+.stage .portrait-orbit:before,.stage .portrait-orbit:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#f1d2a0;box-shadow:0 0 18px #f1d2a0;top:12%;left:15%}
+.stage .portrait-orbit:after{top:auto;left:auto;right:12%;bottom:18%;width:5px;height:5px}
+.stage .bubble,.stage .status{z-index:4}
+.stage .bubble{backdrop-filter:blur(12px)}
+.achievements{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.achievement button{width:100%;min-height:118px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:14px;text-align:left}
+.medal{display:inline-grid;place-items:center;width:35px;height:35px;border:1px solid #e3c18f;border-radius:50%;font-size:1rem;color:#f0d4a5;background:linear-gradient(145deg,#51303c,#251722);box-shadow:inset 0 0 12px #e3c18f22,0 0 18px #e3c18f18}
+.icon{width:17px;height:17px;display:inline-block;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+@media(max-width:560px){.achievements{grid-template-columns:1fr}.achievement button{min-height:76px;display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto}.achievement button .medal{grid-row:1/3}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head><body><main class="shell">
 <header class="top"><div><div class="brand">LANI <span style="color:var(--pink)">/ CHARACTER.EXE</span></div><div class="tag">MISSION CONTROL · PLAYER PROFILE</div></div><a href="https://github.com/Rejoice-Nwocha">↗ GITHUB</a></header>
 <div class="layout">
 <section class="panel stage" aria-label="Interactive 3D character portrait">
-<canvas id="avatar3d" aria-label="Three dimensional anime-inspired character. Move the pointer to make her look around."></canvas>
-<div class="bubble" id="speech" aria-live="polite">Oh, hey! You're here. Have a look around.</div>
+<canvas id="avatar3d" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></canvas><img id="laniPortrait" src="./lani-portrait.webp" alt="LANI, a glamorous retro-anime inspired character in burgundy couture and gold jewellery" />
+<div class="portrait-orbit" aria-hidden="true"></div><div class="bubble" id="speech" aria-live="polite">Oh, hey! You're here. Have a look around.</div>
 <div class="status" id="status">3D SCENE: ONLINE　·　EYE TRACKING: ACTIVE　·　MOOD: CURIOUS</div>
 </section>
 <section class="right">
-<div class="panel"><div class="eyebrow">✦ PLAYER ONE / HUMAN-CENTRED BUILDER</div><h1 class="title">REJOICE NWOCHA <span class="slash">/</span><span class="alias">LANI THE DATA WEAPON</span></h1><div class="role">AI &amp; Data Systems Specialist</div><p class="muted">Building intelligent systems, data products and human-centred technology for real-world impact.</p><div class="chips"><span class="chip">AI Systems</span><span class="chip">Data Analytics</span><span class="chip">LLM &amp; Evaluation</span><span class="chip">HealthTech / FemTech</span><span class="chip">Product Building</span></div></div>
+<div class="panel"><div class="eyebrow">✧ &nbsp; PLAYER ONE / HUMAN-CENTRED BUILDER</div><h1 class="title">REJOICE NWOCHA <span class="slash">/</span><span class="alias">LANI THE DATA WEAPON</span></h1><div class="role">AI &amp; Data Systems Specialist</div><p class="muted">Building intelligent systems, data products and human-centred technology for real-world impact.</p><div class="chips"><span class="chip">AI Systems</span><span class="chip">Data Analytics</span><span class="chip">LLM &amp; Evaluation</span><span class="chip">HealthTech / FemTech</span><span class="chip">Product Building</span></div></div>
 <div class="stats"><div class="stat"><b>07+</b><span>Project missions</span></div><div class="stat"><b>10+</b><span>Tools &amp; stacks</span></div><div class="stat"><b>∞</b><span>Ideas loading</span></div></div>
 <div class="panel"><h2>ACHIEVEMENT GALLERY <span class="hint">(tap a badge)</span></h2><div class="achievements">
-<div class="achievement"><button data-line="ALX Software Engineering — foundation unlocked."><span class="medal">♜</span><b>ALX</b><small>Software Engineering</small></button></div>
-<div class="achievement"><button data-line="Data Analytics — insight hunter achievement unlocked."><span class="medal">▥</span><b>Data Analytics</b><small>Insight hunter</small></button></div>
-<div class="achievement"><button data-line="AI & LLM Systems — curious systems builder achievement unlocked."><span class="medal">✧</span><b>AI &amp; LLM</b><small>Systems explorer</small></button></div>
+<div class="achievement"><button data-line="ALX Software Engineering — foundation unlocked."><span class="medal" aria-hidden="true">⌘</span><b>ALX</b><small>Software Engineering</small></button></div>
+<div class="achievement"><button data-line="Data Analytics — insight hunter achievement unlocked."><span class="medal" aria-hidden="true">▤</span><b>Data Analytics</b><small>Insight hunter</small></button></div>
+<div class="achievement"><button data-line="AI & LLM Systems — curious systems builder achievement unlocked."><span class="medal" aria-hidden="true">✳</span><b>AI &amp; LLM</b><small>Systems explorer</small></button></div>
 </div><p class="hint">Select an achievement to trigger her surprised reaction.</p>
 <div class="actions" style="margin-top:12px" aria-label="Character controls">
 <button class="btn secondary" id="poseSurprise" type="button">Surprise pose</button>
@@ -82,7 +98,7 @@ a{color:#edc9a1}
 <button class="btn secondary" id="autoLook" type="button" aria-pressed="false">Auto-look: off</button><button class="btn secondary" id="speakLani" type="button">Hear LANI speak</button>
 </div></div>
 <div class="panel"><h2>ACTIVE MISSIONS</h2><div class="quest"><b>01 · Renewable Energy Access</b><div class="hint">Data analysis · SDG 7</div></div><div class="quest" style="margin-top:9px"><b>02 · FMCG Sales Intelligence</b><div class="hint">Commercial analytics · BI</div></div><div class="quest" style="margin-top:9px"><b>03 · Care Sister × ACHOT</b><div class="hint">Early-stage prototype · engineering and validation in progress</div></div></div>
-<div class="panel"><h2>CURRENT QUEST</h2><p class="muted">Scaling ACHOT · Strengthening Care Sister · Building in public · Writing and sharing.</p><div class="actions"><button class="btn" id="unlock">✦ Unlock a surprise</button><a class="btn secondary" href="https://github.com/Rejoice-Nwocha">Explore GitHub ↗</a><a class="btn secondary" href="https://rejoice-nwocha.github.io/Rejoice-Nwocha/">Portfolio ↗</a></div><p class="hint">Move your pointer across the portrait, or use ← ↑ ↓ → to guide her gaze. Press 1 for surprise, 2 for smile and 0 to reset. Achievement badges trigger reactions too.</p></div>
+<div class="panel"><h2>CURRENT QUEST</h2><p class="muted">Scaling ACHOT · Strengthening Care Sister · Building in public · Writing and sharing.</p><div class="actions"><button class="btn" id="unlock">✧ Unlock a surprise</button><a class="btn secondary" href="https://github.com/Rejoice-Nwocha">Explore GitHub ↗</a><a class="btn secondary" href="https://rejoice-nwocha.github.io/Rejoice-Nwocha/">Portfolio ↗</a></div><p class="hint">Move your pointer across the portrait, or use ← ↑ ↓ → to guide her gaze. Press 1 for surprise, 2 for smile and 0 to reset. Achievement badges trigger reactions too.</p></div>
 </section></div><footer>LANI THE DATA WEAPON · CHARACTER SELECT · BUILT WITH CURIOSITY ✦<br>Three.js procedural 3D character · pointer-reactive gaze, head movement and expression animations.</footer>
 </main>
 <script type="module">
@@ -197,6 +213,19 @@ stage.addEventListener('pointerup',stopDrag);stage.addEventListener('pointercanc
 stage.addEventListener('pointerleave',()=>{ambientLight.intensity=0;if(!autoLook&&!dragging){target.x=0;target.y=0}});
 stage.addEventListener('dblclick',()=>react('Caught you looking. Shall we make something extraordinary?','delighted'));
 stage.addEventListener('wheel',e=>{e.preventDefault();camera.position.z=Math.max(7.1,Math.min(10.2,camera.position.z+e.deltaY*.003));},{passive:false});
+
+
+// The portrait artwork is the visible character. Pointer motion creates a gentle
+// parallax response while the legacy procedural canvas remains hidden for transition.
+const portraitEl=document.querySelector('#laniPortrait');
+stage.addEventListener('pointermove',e=>{
+ if(!portraitEl||dragging)return;
+ const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ portraitEl.style.setProperty('--px',(x*16).toFixed(1)+'px');
+ portraitEl.style.setProperty('--py',(y*10).toFixed(1)+'px');
+ portraitEl.style.transform='translate3d('+(x*16).toFixed(1)+'px,'+(y*10).toFixed(1)+'px,0) scale(1.035) rotateY('+(x*2.2).toFixed(2)+'deg)';
+});
+stage.addEventListener('pointerleave',()=>{if(portraitEl){portraitEl.style.transform='translate3d(0,0,0) scale(1.015)'}});
 
 const keyStep=.22;
 window.addEventListener('keydown',e=>{

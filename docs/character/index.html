@@ -183,5 +183,10 @@ function animate(){
   particles.children.forEach(p=>{p.position.y+=Math.sin(t+p.userData.phase)*.0008*motionScale;p.rotation.y+=.002*motionScale});
   renderer.render(scene,camera);
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)clock.start()});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){clock.stop();cancelAnimationFrame(frame)}
+  else{clock.start();animate()}
+});
+window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);renderer.dispose()});
+window.addEventListener('pageshow',()=>{if(!document.hidden){clock.start();animate()}});
 animate();</script></body></html>

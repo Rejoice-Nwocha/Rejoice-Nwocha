@@ -1,65 +1,63 @@
 <div align="center">
 
-```Rejoice Nwocha
-   01001100  01000001  01001110  01001001
-          █▀▀█ █▀▀█ █▀▀▄ █▀▀█ █▀▀█ 
-          █▄▄█ █░░█ █▀▀▄ █▄▄█ █░░█
-          █░░█ █▄▄█ █▄▄█ █░░█ █▄▄█
+# Rejoice Nwocha
 
-   ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
-   █  L A N I  •  T H E  D A T A  W E A P O N   █
-   ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+**AI & Data Systems Specialist**
 
-   10101010101010101010101010101010101010101010101010
-   Python • Rust • C++ • SQL • AI Systems • Intelligence
-   01010101010101010101010101010101010101010101010101
+Building intelligent systems, data-driven solutions and human-centred digital products.
 
-   > Extracting Signal • Building Intelligence • Ab
+[Portfolio](https://rejoice-nwocha.github.io/Rejoice-Nwocha/) · [LinkedIn](https://www.linkedin.com/in/rejoice-nwocha/) · [GitHub](https://github.com/Rejoice-Nwocha)
 
+</div>
 
+---
 
+## About
 
-📡 System Overview & Core Directives
-I am a Data Scientist, Business Intelligence Analyst, & AI Systems Engineer focused on engineering high-performance data architectures, training predictive models, and squeezing peak optimization out of low-level systems. I treat data not just as information, but as a strategic asset to be mined, weaponized, and deployed to uncover deep operational signals.
+I work across artificial intelligence and LLM systems, data engineering, analytics, business intelligence and software development. My approach combines technical exploration with evidence-led problem-solving and a focus on the people who use the systems being built.
 
-🤖 Current Focus: Deep diving into Large Language Models, Generative AI, and autonomous intelligence agents.
+With an academic foundation in Human Anatomy and continued work across software and data, I am particularly interested in practical technology for complex, human-centred challenges.
 
-⚡ Systems Engineering: Optimizing high-throughput data processing pipelines using Rust and C++.
+## Focus areas
 
-📊 Predictive Intelligence: Training advanced machine learning models, time-series forecasting frameworks, and deploying executive analytical dashboards.
+- **AI & conversational systems:** LLM applications, chatbot workflows, AI-enabled tools and safety-aware interaction design.
+- **Data & analytics:** data preparation, exploratory analysis, SQL, Python and evidence-led insight.
+- **Business intelligence:** Power BI, Excel, dashboards, performance analysis and decision support.
+- **Software & integration:** application logic, APIs, webhooks and practical system integration.
+- **Human-centred technology:** accessible digital experiences, inclusive design and responsible use of technology.
 
-🌐 Open Source: Actively contributing to the evolution of data science, AI infrastructure, and predictive tooling.
+## Selected work
 
-[Languages & Query Engines] ═════════════════════════════════════════════════════════════════
-  • Python          • Rust            • C++             • SQL (T-SQL / PL-SQL)
-  • DAX             • M Code          • Bash Scripting  • HTML/CSS (UI Injection)
+| Project | Focus | Explore |
+|---|---|---|
+| Renewable Energy Access Analysis | Global energy access, SDG 7 indicators and data analysis | [Case study](https://rejoice-nwocha.github.io/Rejoice-Nwocha/renewable-energy-case-study.html) |
+| FMCG Sales Performance | PostgreSQL, Excel, Power BI and commercial analytics | [Case study](https://rejoice-nwocha.github.io/Rejoice-Nwocha/fmcg-case-study.html) |
+| Care Sister · ACHOT | Early-stage postpartum support technology, conversational systems and safety-aware design | [Case study](https://rejoice-nwocha.github.io/Rejoice-Nwocha/care-sister.html) |
+| Call Centre Performance | Service operations and business intelligence | [Repository](https://github.com/Rejoice-Nwocha/call-center-analysis) |
+| Sprocket Business Analysis | Customer and commercial analytics | [Repository](https://github.com/Rejoice-Nwocha/sprocket-business-analysis) |
 
-[Data Science, ML & NLP Infrastructure] ═════════════════════════════════════════════════════
-  • Scikit-Learn    • TensorFlow      • PyTorch         • Pandas / NumPy
-  • NLP (VADER/NLTK)• LLM Engineering • Generative AI   • Synthetic Data (SMOTE)
-  • SciPy           • Statsmodels     • Feature Eng.    • Model Evaluation Metrics
+## Venture building
 
-[Strategic BI & Executive Analytics] ════════════════════════════════════════════════════════
-  • Power BI (Adv.) • Tableau         • Excel (VBA/Macros)• KPI Architecture Design
-  • Dynamic Dashboards• Automated Reporting• FinOps Tracking • Trend & Variance Analysis
+I am building **ACHOT (After Care & Optimal Therapy)**, a women’s health and FemTech initiative exploring culturally responsive postpartum care, recovery support and accessible digital experiences.
 
-[Data Engineering, Architecture & Orchestration] ════════════════════════════════════════════
-  • PostgreSQL      • MySQL / MS SQL  • SQLite          • Apache Airflow
-  • dbt (Data Build)• ETL/ELT Pipelines• Data Warehousing• Schema Design (Star/Snowflake)
+Care Sister is an early-stage technology initiative within ACHOT. It remains a prototype and engineering work in progress; it is not presented as a clinically validated or production-ready care product.
 
-[Systems, Devops & Cloud Infrastructure] ════════════════════════════════════════════════════
-  • Linux / Unix    • Docker Container• Git / Version Control • CI/CD Deployment
-  • Low-Level Systems• Memory Management• API Integration • Cloud Data Environments
+## Tools and technologies
 
-[Methodologies & Operational Frameworks] ════════════════════════════════════════════════════
-  • Predictive Analytics• Time-Series Forecasting• Competitor & Market Gap Analysis
-  • SEO & Keyword Research• Project Lifecycle Mgmt• Supply Chain Log. Optimization
+**Data & BI:** SQL, PostgreSQL, Python, Pandas, Excel, Power BI, Tableau, Power Query and DAX.
 
-📇 System Connections & Inbound Signals
-💬 Ask me about: Data Science Methodologies, Predictive Analytics, KPI Frameworks, or Low-Level Optimization
+**AI & software:** LLM application workflows, conversational systems, Flask, APIs, webhooks, Git and web technologies.
 
-📫 How to reach me: [Inbound Signal Matrix Initialized...]
+## Connect
 
-01010111  01101000  01100101  01110010  01100101
-   00100000  01100100  01100001  01110100  01100001  00100000
-         01100110  01101100  01101111  01110111  01110011
+- Portfolio: https://rejoice-nwocha.github.io/Rejoice-Nwocha/
+- LinkedIn: https://www.linkedin.com/in/rejoice-nwocha/
+- Email: nwochag14@gmail.com
+
+---
+
+<div align="center">
+
+*Evidence-led analysis. Thoughtful engineering. Technology grounded in human needs.*
+
+</div>

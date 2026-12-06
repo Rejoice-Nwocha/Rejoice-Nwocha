@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Rejoice-Nwocha/Rejoice-Nwocha/main/profile-banner.svg" width="100%" alt="Rejoice Nwocha anime-inspired profile banner"/>
+<img src="https://raw.githubusercontent.com/Rejoice-Nwocha/Rejoice-Nwocha/main/profile-banner.svg" width="100%" alt="Animated anime retro profile banner"/>
 
 ### ✦ MAIN CHARACTER ENERGY. SYSTEMS BUILDER MINDSET. ✦
 
@@ -8,14 +8,19 @@
 
 [PORTFOLIO](https://rejoice-nwocha.github.io/Rejoice-Nwocha/)　✧　[LINKEDIN](https://www.linkedin.com/in/rejoice-nwocha/)　✧　[MEDIUM](https://medium.com/@nwochag14)　✧　[SUBSTACK](https://rejoicenwocha.substack.com/)
 
-<img src="https://readme-typing-svg.demolab.com?font=Georgia&size=17&duration=2800&pause=900&color=E7A7C8&center=true&vCenter=true&width=650&lines=Turning+complexity+into+clarity.;Building+with+data%2C+curiosity+and+intention.;The+plot%3F+Make+technology+more+human." alt="Animated profile tagline"/>
+<img src="https://readme-typing-svg.demolab.com?font=Georgia&size=17&duration=2200&pause=700&color=E7A7C8&center=true&vCenter=true&width=720&lines=Turning+complexity+into+clarity.;Building+with+data%2C+curiosity+and+intention.;The+plot%3F+Make+technology+more+human.;New+quests+loading..." alt="Animated profile tagline"/>
+
+<br/>
+
+<a href="https://github.com/Rejoice-Nwocha?tab=repositories"><img src="https://img.shields.io/badge/▶_PRESS_START-Explore_my_repositories-34234f?style=for-the-badge&logo=github&logoColor=white" alt="Explore repositories"/></a>
+<a href="https://rejoice-nwocha.github.io/Rejoice-Nwocha/"><img src="https://img.shields.io/badge/✧_OPEN_WORLD-Visit_my_portfolio-9b477d?style=for-the-badge" alt="Visit portfolio"/></a>
 
 </div>
 
 ---
 
 <details open>
-<summary><b>♡ CHARACTER PROFILE — WHO'S BUILDING?</b></summary>
+<summary><b>♡ CHARACTER PROFILE — WHO'S BUILDING?</b>　<sub>CLICK TO TOGGLE</sub></summary>
 
 | FIELD | PROFILE |
 |:--|:--|
@@ -32,7 +37,7 @@ I work across AI and LLM systems, data engineering, analytics, business intellig
 
 ## ✧ QUEST BOARD / SELECTED PROJECTS
 
-*Choose a mission. Open its file. Explore the build.*
+*Pick a mission. Expand the panel. Explore the build.*
 
 <details open>
 <summary>🌙 <b>MISSION 01 — Renewable Energy Access Analysis</b>　/　DATA · SDG 7</summary>
@@ -98,7 +103,7 @@ Customer segmentation and business analysis to surface patterns that can inform 
 | **Human-centred design** | Accessibility, inclusion, responsible AI, practical digital experiences |
 
 <details>
-<summary><b>⌘ VIEW FULL INVENTORY</b></summary>
+<summary><b>⌘ OPEN THE INVENTORY — FULL TECH STACK</b></summary>
 
 `Python` `SQL` `PostgreSQL` `Pandas` `Power BI` `Excel` `Tableau` `DAX` `Power Query` `Flask` `APIs` `Webhooks` `Git` `LLM Systems`
 
@@ -128,19 +133,21 @@ Thoughts, essays and dispatches from the intersection of technology, culture and
 
 ---
 
-## ✧ NEXT EPISODE / WHAT I'M BUILDING TOWARD
+## ✧ NEXT EPISODE / QUEST LOG
 
 ```text
-╭───────────────────────────────╮
-│          QUEST LOG            │
-├───────────────────────────────┤
-│ [✓] Ask better questions      │
-│ [✓] Explore the problem       │
-│ [✓] Build the first version   │
-│ [ ] Test assumptions          │
-│ [ ] Refine the experience     │
-│ [ ] Ship something meaningful │
-╰───────────────────────────────╯
+╭────────────────────────────────────╮
+│       ✦ PLAYER PROGRESS: 03/06     │
+├────────────────────────────────────┤
+│ [██████████░░░░░░░░] 50%           │
+│                                    │
+│ [✓] Ask better questions           │
+│ [✓] Explore the problem            │
+│ [✓] Build the first version        │
+│ [ ] Test assumptions               │
+│ [ ] Refine the experience          │
+│ [ ] Ship something meaningful      │
+╰────────────────────────────────────╯
 ```
 
 <div align="center">
@@ -153,6 +160,6 @@ Thoughts, essays and dispatches from the intersection of technology, culture and
 
 <sub>REJOICE NWOCHA　·　AI &amp; DATA SYSTEMS　·　STILL IN THE MAKING</sub>
 
-<img src="https://raw.githubusercontent.com/Rejoice-Nwocha/Rejoice-Nwocha/main/profile-footer.svg" width="100%" alt="Decorative anime-inspired footer"/>
+<img src="https://raw.githubusercontent.com/Rejoice-Nwocha/Rejoice-Nwocha/main/profile-footer.svg" width="100%" alt="Animated retro arcade footer"/>
 
 </div>

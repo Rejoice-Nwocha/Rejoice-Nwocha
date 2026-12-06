@@ -50,6 +50,8 @@ I work across AI and LLM systems, data engineering, analytics, business intellig
 <details open>
 <summary>🌙 <b>MISSION 01 — RENEWABLE ENERGY ACCESS</b>　/　DATA · SDG 7</summary>
 
+<img src="https://raw.githubusercontent.com/Rejoice-Nwocha/Rejoice-Nwocha/main/docs/assets/mission-renewable-energy.svg" width="100%" alt="Neon retro renewable energy landscape"/>
+
 **Objective:** Explore global electricity access, renewable energy use and development disparities through public datasets and visual analysis.
 
 **Loadout:** <code>Excel</code> <code>Python</code> <code>Pandas</code> <code>Power BI</code>
@@ -61,6 +63,8 @@ I work across AI and LLM systems, data engineering, analytics, business intellig
 <details>
 <summary>⚡ <b>MISSION 02 — FMCG SALES PERFORMANCE</b>　/　COMMERCIAL INTELLIGENCE</summary>
 
+<img src="https://raw.githubusercontent.com/Rejoice-Nwocha/Rejoice-Nwocha/main/docs/assets/mission-fmcg-intelligence.svg" width="100%" alt="Neon retro commercial analytics dashboard"/>
+
 **Objective:** Investigate West African brewery sales, profitability, brand performance and regional trends across a three-year period.
 
 **Loadout:** <code>PostgreSQL</code> <code>Excel</code> <code>Power BI</code>
@@ -71,6 +75,8 @@ I work across AI and LLM systems, data engineering, analytics, business intellig
 
 <details>
 <summary>🌸 <b>MISSION 03 — CARE SISTER / ACHOT</b>　/　AI · FEMTECH · HUMAN-CENTRED SYSTEMS</summary>
+
+<img src="https://raw.githubusercontent.com/Rejoice-Nwocha/Rejoice-Nwocha/main/docs/assets/mission-care-sister.svg" width="100%" alt="Neon retro Care Sister and ACHOT care technology artwork"/>
 
 **Objective:** Explore conversational software, safety-aware design and accessible postpartum support technology within ACHOT (After Care & Optimal Therapy).
 

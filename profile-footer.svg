@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="110" viewBox="0 0 1200 110" role="img" aria-label="Decorative violet and rose anime-inspired footer">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#17152e"/><stop offset=".5" stop-color="#704879"/><stop offset="1" stop-color="#17152e"/></linearGradient></defs>
+<rect width="1200" height="110" rx="18" fill="url(#g)"/>
+<path d="M0 55 Q150 0 300 55 T600 55 T900 55 T1200 55" fill="none" stroke="#f1b9d9" stroke-opacity=".55" stroke-width="2"/>
+<g fill="#f8d9eb"><path d="M90 30l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path d="M1110 30l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/></g>
+<text x="600" y="68" fill="#fff4fb" text-anchor="middle" font-family="Georgia,serif" font-size="18" letter-spacing="5">STILL IN THE MAKING  ✦  ALWAYS IN MOTION</text>
+</svg>

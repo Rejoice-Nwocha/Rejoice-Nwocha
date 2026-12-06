@@ -6,7 +6,7 @@
 
 *An interdisciplinary builder navigating AI, data, software and human-centred innovation.*
 
-[PORTFOLIO](https://rejoice-nwocha.github.io/Rejoice-Nwocha/)　✧　[LINKEDIN](https://www.linkedin.com/in/rejoice-nwocha/)　✧　[MEDIUM](https://medium.com/@nwochag14)　✧　[SUBSTACK](https://rejoicenwocha.substack.com/)
+[INTERACTIVE CHARACTER ✦](https://rejoice-nwocha.github.io/Rejoice-Nwocha/character/)　✧　[PORTFOLIO](https://rejoice-nwocha.github.io/Rejoice-Nwocha/)　✧　[LINKEDIN](https://www.linkedin.com/in/rejoice-nwocha/)　✧　[MEDIUM](https://medium.com/@nwochag14)　✧　[SUBSTACK](https://rejoicenwocha.substack.com/)
 
 <img src="https://readme-typing-svg.demolab.com?font=Georgia&size=17&duration=2200&pause=700&color=E7A7C8&center=true&vCenter=true&width=720&lines=Turning+complexity+into+clarity.;Building+with+data%2C+curiosity+and+intention.;The+plot%3F+Make+technology+more+human.;New+quests+loading..." alt="Animated profile tagline"/>
 

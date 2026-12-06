@@ -78,6 +78,50 @@ for(let i=0;i<=18;i++){const t=-1.25+i*2.5/18; sphere(head,'headbandGem'+i,[.98*
 for(const side of [-1,1]){const x=side*1.03;const cup=cylinder(head,'headphoneCup'+side,[x,-.03,.02],.31,.31,.22,violet,[0,0,Math.PI/2]);sphere(head,'headphoneGlow'+side,[x*1.03,-.03,.16],[.22,.22,.06],pink);sphere(head,'headphoneCore'+side,[x*1.04,-.03,.21],[.15,.15,.035],violet);torus(head,'earring'+side,[side*.91,-.48,.15],.12,.025,gold,[Math.PI/2,0,0])}
 // small jacket patches
 sphere(torso,'patchL',[-.86,-1.27,.57],[.19,.19,.035],violet);sphere(torso,'patchStar',[-.86,-1.27,.61],[.08,.08,.02],gold);
+
+// Facial styling guided by the supplied character reference: warm deep-brown skin,
+// glossy plum curls, gold details, statement headphones and lavender streetwear.
+const cheek=mat('#a94e48',.68),lash=mat('#24101f',.32),freckle=mat('#54252b',.8);
+for(const side of [-1,1]){
+  // Soft cheek highlight and a small constellation of freckles.
+  sphere(head,'cheekGlow'+side,[side*.53,-.22,.585],[.18,.085,.018],skinHi);
+  for(let i=0;i<5;i++){
+    const fx=side*(.48+(i%3)*.065), fy=-.17-Math.floor(i/3)*.075+(i%2)*.012;
+    sphere(head,'freckle'+side+'_'+i,[fx,fy,.64],[.014,.014,.009],freckle,10);
+  }
+  // Fine upper lash line and outer lashes.
+  const lashLine=new THREE.Mesh(new THREE.TorusGeometry(.225,.018,6,32,Math.PI),lash);
+  lashLine.position.set(side*.32,.125,.665);lashLine.rotation.z=side*.06;head.add(lashLine);
+  for(let i=0;i<3;i++){
+    const lashTip=sphere(head,'lash'+side+'_'+i,[side*(.48+i*.025),.19+i*.035,.665],[.018,.075,.016],lash,12);
+    lashTip.rotation.z=side*-.38;
+  }
+}
+// A delicate gold hair chain across the front curls.
+for(let i=0;i<13;i++){
+  const x=-.54+i*.09, y=1.01-.22*Math.pow(x,2);
+  const bead=sphere(head,'goldHairChain'+i,[x,y,.66],[.028,.035,.025],gold,12);
+}
+// Layered necklaces and the signature crescent charm.
+torus(torso,'upperChain',[0,-.83,.66],.49,.018,gold,[.18,0,0]);
+torus(torso,'lowerChain',[0,-1.01,.65],.61,.016,gold,[.2,0,0]);
+const crescentShape=new THREE.Shape();
+crescentShape.moveTo(0,.18);crescentShape.quadraticCurveTo(.22,.22,.18,0);crescentShape.quadraticCurveTo(.12,-.2,-.08,-.16);crescentShape.quadraticCurveTo(.08,-.02,0,.18);
+const crescent=new THREE.Mesh(new THREE.ExtrudeGeometry(crescentShape,{depth:.035,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.012,bevelThickness:.01}),gold);
+crescent.position.set(.02,-1.34,.72);torso.add(crescent);
+// Jacket lapel piping and cuff-like shoulder details.
+for(const side of [-1,1]){
+  const seam=sphere(torso,'jacketSeam'+side,[side*.92,-1.52,.49],[.07,.46,.045],violet);
+  seam.rotation.z=side*.28;
+  torus(torso,'cuffAccent'+side,[side*1.25,-1.45,.35],.23,.035,pink,[0,Math.PI/2,side*.25]);
+}
+// Fine flyaway curls add depth around the silhouette.
+for(let i=0;i<8;i++){
+  const side=i%2===0?-1:1, x=side*(.78+(i%3)*.045), y=.54-Math.floor(i/2)*.23;
+  const strand=sphere(head,'flyaway'+i,[x,y,.22],[.055,.24,.06],i%3===0?hairHi:hair,18);
+  strand.rotation.z=side*.28;
+}
+
 const particles=new THREE.Group();scene.add(particles);for(let i=0;i<90;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.012+Math.random()*.018,8,8),i%3===0?pink:white);p.position.set((Math.random()-.5)*7,(Math.random()-.5)*6-0.1,-1-Math.random()*2);p.userData.phase=Math.random()*6.28;particles.add(p)}
 const target={x:0,y:0},smooth={x:0,y:0};let gaspUntil=0;function react(line){speech.textContent=line;gaspUntil=performance.now()+950;status.textContent='ACHIEVEMENT EVENT: DETECTED　·　REACTION: SURPRISED';setTimeout(()=>{speech.textContent='That achievement? We love to see it.';status.textContent='3D SCENE: ONLINE　·　EYE TRACKING: ACTIVE　·　MOOD: CURIOUS'},1600)}
 stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();target.x=((e.clientX-r.left)/r.width-.5)*2;target.y=((e.clientY-r.top)/r.height-.5)*2});
@@ -87,6 +131,6 @@ document.querySelector('#unlock').addEventListener('click',()=>react('NEW QUEST 
 const clock=new THREE.Clock();let nextBlink=2.4,blinkStart=-1,blinkDuration=.16;function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);
 function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime(),now=performance.now();smooth.x+=(target.x-smooth.x)*.075;smooth.y+=(target.y-smooth.y)*.075;head.rotation.y=smooth.x*.3;head.rotation.x=-smooth.y*.16;root.rotation.y=smooth.x*.08;root.position.y=Math.sin(t*1.1)*.045;torso.scale.y=1+Math.sin(t*1.1)*.008;pony.rotation.z=-.12+Math.sin(t*.8)*.025;if(t>nextBlink){blinkStart=t;nextBlink=t+2.7+Math.random()*2.5}let blink=0;if(blinkStart>=0&&t-blinkStart<blinkDuration){const k=(t-blinkStart)/blinkDuration;blink=Math.sin(Math.PI*k)}
 const px=smooth.x*.11,py=-smooth.y*.075;for(const side of ['L','R']){const p=head.getObjectByName('pupil'+side);p.position.x=(side==='L'?-0.32:.32)+px;p.position.y=.12+py}
-const surprised=now<gaspUntil;const m=head.getObjectByName('mouth');m.scale.y=surprised?.22:.065;m.position.y=surprised?-.36:-.42;for(const side of ['L','R']){const b=head.getObjectByName('brow'+side);b.position.y=surprised?.51:.39;const lid=head.getObjectByName('lid'+side);lid.scale.y=.004+blink*.145;lid.position.y=.12+blink*.012}
+const surprised=now<gaspUntil;const blinkPulse=Math.pow(Math.max(0,Math.cos(t*1.17+1.4)),42);eyeNames.forEach(n=>{const e=head.getObjectByName(n);e.scale.y=(n.startsWith('eyeWhite')?.145:n.startsWith('iris')?.115:.078)*(1-.88*blinkPulse)});const m=head.getObjectByName('mouth');m.scale.y=surprised?.22:.065;m.position.y=surprised?-.36:-.42;for(const side of ['L','R']){const b=head.getObjectByName('brow'+side);b.position.y=surprised?.51:.39;const lid=head.getObjectByName('lid'+side);lid.scale.y=.004+blink*.145;lid.position.y=.12+blink*.012}
 pony.children.forEach((q,i)=>{if(q.userData.swing){q.rotation.z=Math.sin(t*1.15+q.userData.phase)*q.userData.swing}});particles.children.forEach(p=>{p.position.y+=Math.sin(t+p.userData.phase)*.0008;p.rotation.y+=.002});renderer.render(scene,camera)}animate();
 </script></body></html>

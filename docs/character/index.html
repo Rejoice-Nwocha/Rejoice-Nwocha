@@ -34,7 +34,7 @@ a{color:var(--cyan)}button{font:inherit;color:inherit;cursor:pointer}.shell{max-
 <button class="btn secondary" id="poseSurprise" type="button">Surprise pose</button>
 <button class="btn secondary" id="poseSmile" type="button">Smile</button>
 <button class="btn secondary" id="centerView" type="button">Reset gaze</button>
-<button class="btn secondary" id="autoLook" type="button" aria-pressed="false">Auto-look: off</button>
+<button class="btn secondary" id="autoLook" type="button" aria-pressed="false">Auto-look: off</button><button class="btn secondary" id="speakLani" type="button">Hear LANI speak</button>
 </div></div>
 <div class="panel"><h2>ACTIVE MISSIONS</h2><div class="quest"><b>01 · Renewable Energy Access</b><div class="hint">Data analysis · SDG 7</div></div><div class="quest" style="margin-top:9px"><b>02 · FMCG Sales Intelligence</b><div class="hint">Commercial analytics · BI</div></div><div class="quest" style="margin-top:9px"><b>03 · Care Sister × ACHOT</b><div class="hint">Early-stage prototype · engineering and validation in progress</div></div></div>
 <div class="panel"><h2>CURRENT QUEST</h2><p class="muted">Scaling ACHOT · Strengthening Care Sister · Building in public · Writing and sharing.</p><div class="actions"><button class="btn" id="unlock">✦ Unlock a surprise</button><a class="btn secondary" href="https://github.com/Rejoice-Nwocha">Explore GitHub ↗</a><a class="btn secondary" href="https://rejoice-nwocha.github.io/Rejoice-Nwocha/">Portfolio ↗</a></div><p class="hint">Move your pointer across the portrait, or use ← ↑ ↓ → to guide her gaze. Press 1 for surprise, 2 for smile and 0 to reset. Achievement badges trigger reactions too.</p></div>
@@ -130,7 +130,7 @@ for(let i=0;i<8;i++){
 }
 
 const particles=new THREE.Group();scene.add(particles);for(let i=0;i<90;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.012+Math.random()*.018,8,8),i%3===0?pink:white);p.position.set((Math.random()-.5)*7,(Math.random()-.5)*6-0.1,-1-Math.random()*2);p.userData.phase=Math.random()*6.28;particles.add(p)}
-const target={x:0,y:0},smooth={x:0,y:0};let reactionUntil=0,reactionKind='idle',reactionTimer,autoLook=false;function react(line,kind='surprised'){speech.textContent=line;reactionKind=kind;reactionUntil=performance.now()+1250;status.textContent='ACHIEVEMENT EVENT: DETECTED　·　REACTION: '+kind.toUpperCase();clearTimeout(reactionTimer);reactionTimer=setTimeout(()=>{speech.textContent='That achievement? We love to see it.';status.textContent='3D SCENE: ONLINE　·　EYE TRACKING: ACTIVE　·　MOOD: CURIOUS';reactionKind='idle'},1800)}
+const target={x:0,y:0},smooth={x:0,y:0};let reactionUntil=0,reactionKind='idle',reactionTimer,autoLook=false,speaking=false,speechPulse=0;function react(line,kind='surprised'){speech.textContent=line;reactionKind=kind;reactionUntil=performance.now()+1250;status.textContent='ACHIEVEMENT EVENT: DETECTED　·　REACTION: '+kind.toUpperCase();clearTimeout(reactionTimer);reactionTimer=setTimeout(()=>{speech.textContent='That achievement? We love to see it.';status.textContent='3D SCENE: ONLINE　·　EYE TRACKING: ACTIVE　·　MOOD: CURIOUS';reactionKind='idle'},1800)}
 stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();target.x=((e.clientX-r.left)/r.width-.5)*2;target.y=((e.clientY-r.top)/r.height-.5)*2});
 stage.addEventListener('pointerleave',()=>{if(!autoLook){target.x=0;target.y=0}});
 document.querySelector('#poseSurprise').addEventListener('click',()=>react('Whoa! A new challenge? I’m ready.','surprised'));
@@ -150,6 +150,25 @@ window.addEventListener('keydown',e=>{
   else if(e.key==='2'){react('That’s the energy. Let’s build something brilliant.','delighted')}
   else if(e.key==='0'){target.x=0;target.y=0;autoLook=false;speech.textContent='Gaze reset. Ready for the next mission.'}
 });
+
+
+const voiceLine="I’m Rejoice Nwocha, also known as LANI THE DATA WEAPON. I build intelligent systems, data products and human-centred technology. Welcome to my mission control.";
+const speakButton=document.querySelector('#speakLani');
+function speakLani(){
+  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
+    speech.textContent='Speech playback is not supported in this browser.';return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(voiceLine);
+  utterance.rate=.94;utterance.pitch=1.08;utterance.volume=1;
+  const voices=window.speechSynthesis.getVoices();
+  const preferred=voices.find(v=>/^en(-|_)(GB|NG|US)/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
+  if(preferred)utterance.voice=preferred;
+  utterance.onstart=()=>{speaking=true;speech.textContent='Hey! I’m LANI. Welcome to my mission control.';status.textContent='VOICE SYSTEM: ACTIVE　·　LIP MOVEMENT: ACTIVE'};
+  utterance.onend=utterance.onerror=()=>{speaking=false;status.textContent='3D SCENE: ONLINE　·　EYE TRACKING: ACTIVE　·　MOOD: CURIOUS'};
+  window.speechSynthesis.speak(utterance);
+}
+speakButton.addEventListener('click',speakLani);
 
 document.querySelectorAll('button').forEach(b=>{if(!b.hasAttribute('type'))b.setAttribute('type','button')});
 document.querySelector('#unlock').addEventListener('click',()=>react('NEW QUEST ENERGY! Achievement unlocked! ✨','delighted'));
@@ -177,7 +196,7 @@ function animate(){
     head.getObjectByName('brow'+side).position.y=now<reactionUntil?(reactionKind==='surprised'?.53:.43):.39;
   }
   const reacting=now<reactionUntil,surprised=reacting&&reactionKind==='surprised',delighted=reacting&&reactionKind==='delighted';
-  const m=head.getObjectByName('mouth');m.scale.y=surprised?.23:delighted?.105:.065;m.scale.x=delighted?.27:.22;m.position.y=surprised?-.36:delighted?-.405:-.42;
+  const m=head.getObjectByName('mouth');const lipMotion=speaking?(.065+Math.abs(Math.sin(now*.024))*.12):.065;m.scale.y=surprised?.23:delighted?.105:lipMotion;m.scale.x=delighted?.27:speaking?.25:.22;m.position.y=surprised?-.36:delighted?-.405:-.42;
   head.rotation.z=Math.sin(t*.8)*.018*motionScale+(reacting?(surprised?-.09:.055):0);
   pony.children.forEach(q=>{if(q.userData.swing){q.rotation.z=Math.sin(t*1.15+q.userData.phase)*q.userData.swing*motionScale}});
   particles.children.forEach(p=>{p.position.y+=Math.sin(t+p.userData.phase)*.0008*motionScale;p.rotation.y+=.002*motionScale});
@@ -187,6 +206,6 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){clock.stop();cancelAnimationFrame(frame)}
   else{clock.start();animate()}
 });
-window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);renderer.dispose()});
+window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);if('speechSynthesis' in window)window.speechSynthesis.cancel();speaking=false;renderer.dispose()});
 window.addEventListener('pageshow',()=>{if(!document.hidden){clock.start();animate()}});
 animate();</script></body></html>

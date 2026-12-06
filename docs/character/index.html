@@ -57,10 +57,55 @@ a{color:#edc9a1}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.stage{height:min(760px,125vw);min-height:520px}}
 @media(max-width:460px){.shell{padding:10px}.top{padding:12px}.stage{height:540px;min-height:0}.title{font-size:2.45rem}.title .alias{font-size:.88rem}.bubble{max-width:155px;font-size:.74rem}.status{left:20px;right:20px;bottom:20px;font-size:.48rem}.panel{padding:16px}}
 @media(prefers-reduced-motion:reduce){.achievement,.btn{transition:none}}
-</style>
+
+/* ETHEREAL EDITION — page-only art direction; Three.js character stays intact */
+:root{color-scheme:dark;--bg:#100f22;--pink:#e9b9dc;--violet:#bba9f4;--cyan:#b7d9ed;--text:#f8f3ff;--muted:#c8c0dc;--pearl:#f5e9fa;--gold:#e7d4ad}
+body{font-family:"DM Sans",sans-serif;letter-spacing:.012em;background:radial-gradient(ellipse at 48% -12%,#695b91 0,transparent 42%),radial-gradient(ellipse at 4% 68%,#493d70 0,transparent 36%),radial-gradient(ellipse at 100% 86%,#51416f 0,transparent 36%),linear-gradient(145deg,#100f22,#1c1934 55%,#111124);color:var(--text)}
+body:before{opacity:.15;background-image:radial-gradient(#f7eaff 1px,transparent 1.4px);background-size:43px 43px}
+body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#f5e9fa08 50%,transparent 75%),radial-gradient(ellipse at 50% 50%,transparent 48%,#08081755 100%)}
+.shell{position:relative;z-index:1;max-width:1440px;padding:clamp(16px,3vw,42px)}
+.top{border:1px solid #d9c6f05c;border-radius:22px;background:linear-gradient(110deg,#ffffff12,#bca8e50b);backdrop-filter:blur(20px);box-shadow:0 16px 55px #09081755,inset 0 1px #fff3;padding:16px 22px}
+.brand{font-family:"Bodoni Moda",serif;font-size:1.18rem;letter-spacing:.13em;font-weight:700;color:#fff4ff;text-shadow:0 0 22px #e6c9ff55}
+.brand span{color:#e8c3e7!important}
+.tag,.eyebrow{font-family:"DM Sans",sans-serif;font-weight:600;font-size:.68rem;letter-spacing:.24em;color:#d9c9f5;text-transform:uppercase}
+.top>a{font:600 .7rem "DM Sans",sans-serif;letter-spacing:.15em;text-decoration:none;color:#ead8f7}
+.layout{grid-template-columns:minmax(320px,1.04fr) minmax(350px,.96fr);gap:clamp(16px,2.3vw,32px);margin-top:26px;align-items:stretch}
+.panel{position:relative;background:linear-gradient(145deg,#ffffff12,#c5b5ec08);border:1px solid #d9c8f04a;border-radius:24px;box-shadow:0 20px 65px #08071766,inset 0 1px #fff2;backdrop-filter:blur(16px);padding:clamp(18px,2.1vw,28px)}
+.panel:before{content:"";position:absolute;inset:7px;border:1px solid #f3eaff12;border-radius:18px;pointer-events:none}
+.stage{height:min(820px,78vw);min-height:590px;overflow:hidden;padding:0;border-radius:28px;border:1px solid #e3d2f088;background:radial-gradient(ellipse at 50% 32%,#786994 0,#484061 37%,#24223d 73%,#141329 100%);box-shadow:0 28px 90px #08071699,inset 0 0 100px #e6d6ff22;perspective:1200px}
+#avatar3d{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 32px #0b091b88)}
+.stage:before{content:"✧  LANI  ·  THE DATA WEAPON  ·  001";position:absolute;top:25px;left:28px;z-index:3;font:600 .62rem "DM Sans",sans-serif;letter-spacing:.22em;color:#f2e7ff;opacity:.9;pointer-events:none}
+.stage:after{content:"";position:absolute;inset:14px;border:1px solid #f4eaff55;border-radius:20px;box-shadow:inset 0 0 75px #e8d8ff18;pointer-events:none}
+.bubble{top:9%;right:7%;max-width:205px;background:#24213bdc;border:1px solid #e4d3f0;border-radius:18px;color:#fff7ff;box-shadow:0 12px 38px #0b091b66,0 0 30px #e7d4ff22;backdrop-filter:blur(16px);font:500 .82rem "DM Sans",sans-serif}
+.bubble:after{background:#302945;border-color:#e4d3f0}
+.status{bottom:24px;left:24px;right:24px;border:1px solid #d9c9f077;border-radius:14px;background:#17162bdc;color:#e1d8f3;font:500 .6rem "DM Sans",sans-serif;letter-spacing:.12em;padding:12px 15px;backdrop-filter:blur(14px)}
+.right{gap:16px}
+.title{font-family:"Bodoni Moda",serif;font-weight:600;font-size:clamp(2.1rem,4vw,4rem);line-height:1.04;letter-spacing:-.045em;margin:15px 0 18px;background:linear-gradient(115deg,#fffaff 5%,#e9c9e9 54%,#c9c0f6 100%);background-clip:text;color:transparent;text-shadow:0 8px 34px #d8c2ff22}
+.title .slash{color:#d9c5f2}
+.title .alias{display:block;font:600 clamp(.9rem,1.8vw,1.3rem)/1.5 "DM Sans",sans-serif;letter-spacing:.17em;margin-top:11px;color:#e9d8f4;text-shadow:0 0 20px #d9c4ff44}
+.role{display:inline-flex;border:1px solid #d9c8ed;border-radius:30px;padding:8px 14px;color:#fff8ff;background:#ffffff0b;box-shadow:0 0 22px #e4d4ff1c;font:600 .7rem "DM Sans",sans-serif;letter-spacing:.1em}
+.muted{color:#d2cbe2}.chips{gap:8px}.chip{border:1px solid #d5c4ec66;border-radius:30px;padding:6px 12px;color:#f0e8fb;font:500 .73rem "DM Sans",sans-serif;background:#ffffff0a}
+.stats{gap:10px}.stat{border:1px solid #d9c8ed55;border-radius:17px;background:linear-gradient(145deg,#ffffff12,#ffffff05);padding:15px;box-shadow:inset 0 1px #fff2}.stat b{font:600 1.55rem "Bodoni Moda",serif;color:#f6e8ff}.stat span{font:500 .68rem "DM Sans",sans-serif;color:#d0c6e2}
+h2{font:600 .68rem "DM Sans",sans-serif;letter-spacing:.19em;color:#e9d9f7;text-transform:uppercase;margin-bottom:16px}
+.achievements{gap:10px}.achievement{border:1px solid #d9c8ed55;background:linear-gradient(145deg,#ffffff10,#ffffff04);border-radius:17px;min-height:112px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.achievement:hover{transform:translateY(-5px);border-color:#eee0ff;box-shadow:0 14px 34px #09081755,0 0 22px #d9c4ff22}
+.achievement button{color:#fff8ff}.achievement b{font:600 .75rem "DM Sans",sans-serif;letter-spacing:.08em}.achievement small{color:#cfc5df;font-size:.7rem}
+.medal{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 7px;border:1px solid #e4d4ef99;border-radius:50%;color:#f2e4fa;background:radial-gradient(circle at 35% 25%,#fff3,transparent 65%),#ffffff0b;box-shadow:0 0 20px #e6d5ff22}
+.medal svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.quest{border-left:1px solid #dfc8ef;background:linear-gradient(90deg,#ffffff10,#ffffff04);border-radius:0 13px 13px 0;padding:12px 15px;color:#f8f1ff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #e1d1f0a8;border-radius:30px;padding:9px 15px;background:linear-gradient(110deg,#786b9d,#51476f);box-shadow:0 7px 24px #09081744;color:#fffaff;font:600 .7rem "DM Sans",sans-serif;letter-spacing:.04em;transition:transform .22s,box-shadow .22s,filter .22s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px #09081766,0 0 22px #e5d3ff33;filter:brightness(1.12)}
+.btn.secondary{background:#ffffff08;border-color:#d9c8ed77;color:#f1e9fb}
+.hint{font-size:.76rem;color:#c8bfd9}
+footer{font:500 .62rem "DM Sans",sans-serif;letter-spacing:.14em;color:#bdb2d4;line-height:2}
+a{color:#e6d5f5}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.stage{height:min(760px,120vw);min-height:510px}}
+@media(max-width:460px){.shell{padding:11px}.top{padding:13px 15px}.stage{height:540px;min-height:0}.title{font-size:2.55rem}.title .alias{font-size:.84rem}.bubble{max-width:155px;font-size:.74rem}.status{left:18px;right:18px;bottom:18px;font-size:.53rem}.panel{padding:16px}.stats{gap:6px}.stat{padding:10px}}
+@media(prefers-reduced-motion:reduce){.achievement,.btn{transition:none}}
+<style>.ui-icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}</style></style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head><body><main class="shell">
-<header class="top"><div><div class="brand">LANI <span style="color:var(--pink)">/ CHARACTER.EXE</span></div><div class="tag">MISSION CONTROL · PLAYER PROFILE</div></div><a href="https://github.com/Rejoice-Nwocha">↗ GITHUB</a></header>
+<header class="top"><div><div class="brand">LANI <span style="color:var(--pink)">/ CHARACTER.EXE</span></div><div class="tag">MISSION CONTROL · PLAYER PROFILE</div></div><a href="https://github.com/Rejoice-Nwocha"><svg class="medal" style="display:inline-grid;width:22px;height:22px;margin:0 6px 0 0;vertical-align:middle" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6H4V5h6"/></svg>GITHUB</a></header>
 <div class="layout">
 <section class="panel stage" aria-label="Interactive 3D character portrait">
 <canvas id="avatar3d" aria-label="Three dimensional anime-inspired character. Move the pointer to make her look around."></canvas>
@@ -68,12 +113,12 @@ a{color:#edc9a1}
 <div class="status" id="status">3D SCENE: ONLINE　·　EYE TRACKING: ACTIVE　·　MOOD: CURIOUS</div>
 </section>
 <section class="right">
-<div class="panel"><div class="eyebrow">✦ PLAYER ONE / HUMAN-CENTRED BUILDER</div><h1 class="title">REJOICE NWOCHA <span class="slash">/</span><span class="alias">LANI THE DATA WEAPON</span></h1><div class="role">AI &amp; Data Systems Specialist</div><p class="muted">Building intelligent systems, data products and human-centred technology for real-world impact.</p><div class="chips"><span class="chip">AI Systems</span><span class="chip">Data Analytics</span><span class="chip">LLM &amp; Evaluation</span><span class="chip">HealthTech / FemTech</span><span class="chip">Product Building</span></div></div>
+<div class="panel"><div class="eyebrow">✧ &nbsp; PLAYER ONE / HUMAN-CENTRED BUILDER</div><h1 class="title">REJOICE NWOCHA <span class="slash">/</span><span class="alias">LANI THE DATA WEAPON</span></h1><div class="role">AI &amp; Data Systems Specialist</div><p class="muted">Building intelligent systems, data products and human-centred technology for real-world impact.</p><div class="chips"><span class="chip">AI Systems</span><span class="chip">Data Analytics</span><span class="chip">LLM &amp; Evaluation</span><span class="chip">HealthTech / FemTech</span><span class="chip">Product Building</span></div></div>
 <div class="stats"><div class="stat"><b>07+</b><span>Project missions</span></div><div class="stat"><b>10+</b><span>Tools &amp; stacks</span></div><div class="stat"><b>∞</b><span>Ideas loading</span></div></div>
 <div class="panel"><h2>ACHIEVEMENT GALLERY <span class="hint">(tap a badge)</span></h2><div class="achievements">
-<div class="achievement"><button data-line="ALX Software Engineering — foundation unlocked."><span class="medal">♜</span><b>ALX</b><small>Software Engineering</small></button></div>
-<div class="achievement"><button data-line="Data Analytics — insight hunter achievement unlocked."><span class="medal">▥</span><b>Data Analytics</b><small>Insight hunter</small></button></div>
-<div class="achievement"><button data-line="AI & LLM Systems — curious systems builder achievement unlocked."><span class="medal">✧</span><b>AI &amp; LLM</b><small>Systems explorer</small></button></div>
+<div class="achievement"><button data-line="ALX Software Engineering — foundation unlocked."><span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 12 5l7 14M8 14h8M4 19h16"/></svg></span><b>ALX</b><small>Software Engineering</small></button></div>
+<div class="achievement"><button data-line="Data Analytics — insight hunter achievement unlocked."><span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 16v-4m4 4V8m4 8v-6m4 6V5"/></svg></span><b>Data Analytics</b><small>Insight hunter</small></button></div>
+<div class="achievement"><button data-line="AI & LLM Systems — curious systems builder achievement unlocked."><span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></span><b>AI &amp; LLM</b><small>Systems explorer</small></button></div>
 </div><p class="hint">Select an achievement to trigger her surprised reaction.</p>
 <div class="actions" style="margin-top:12px" aria-label="Character controls">
 <button class="btn secondary" id="poseSurprise" type="button">Surprise pose</button>
@@ -82,8 +127,8 @@ a{color:#edc9a1}
 <button class="btn secondary" id="autoLook" type="button" aria-pressed="false">Auto-look: off</button><button class="btn secondary" id="speakLani" type="button">Hear LANI speak</button>
 </div></div>
 <div class="panel"><h2>ACTIVE MISSIONS</h2><div class="quest"><b>01 · Renewable Energy Access</b><div class="hint">Data analysis · SDG 7</div></div><div class="quest" style="margin-top:9px"><b>02 · FMCG Sales Intelligence</b><div class="hint">Commercial analytics · BI</div></div><div class="quest" style="margin-top:9px"><b>03 · Care Sister × ACHOT</b><div class="hint">Early-stage prototype · engineering and validation in progress</div></div></div>
-<div class="panel"><h2>CURRENT QUEST</h2><p class="muted">Scaling ACHOT · Strengthening Care Sister · Building in public · Writing and sharing.</p><div class="actions"><button class="btn" id="unlock">✦ Unlock a surprise</button><a class="btn secondary" href="https://github.com/Rejoice-Nwocha">Explore GitHub ↗</a><a class="btn secondary" href="https://rejoice-nwocha.github.io/Rejoice-Nwocha/">Portfolio ↗</a></div><p class="hint">Move your pointer across the portrait, or use ← ↑ ↓ → to guide her gaze. Press 1 for surprise, 2 for smile and 0 to reset. Achievement badges trigger reactions too.</p></div>
-</section></div><footer>LANI THE DATA WEAPON · CHARACTER SELECT · BUILT WITH CURIOSITY ✦<br>Three.js procedural 3D character · pointer-reactive gaze, head movement and expression animations.</footer>
+<div class="panel"><h2>CURRENT QUEST</h2><p class="muted">Scaling ACHOT · Strengthening Care Sister · Building in public · Writing and sharing.</p><div class="actions"><button class="btn" id="unlock"><svg viewBox="0 0 24 24" class="ui-icon" aria-hidden="true"><path d="m12 2 1.9 7.1L21 12l-7.1 1.9L12 21l-1.9-7.1L3 12l7.1-2.9L12 2Z"/></svg>Unlock a surprise</button><a class="btn secondary" href="https://github.com/Rejoice-Nwocha">Explore GitHub ↗</a><a class="btn secondary" href="https://rejoice-nwocha.github.io/Rejoice-Nwocha/">Portfolio ↗</a></div><p class="hint">Move your pointer across the portrait, or use ← ↑ ↓ → to guide her gaze. Press 1 for surprise, 2 for smile and 0 to reset. Achievement badges trigger reactions too.</p></div>
+</section></div><footer>LANI THE DATA WEAPON · CHARACTER SELECT · BUILT WITH CURIOSITY ✧<br>Three.js procedural 3D character · pointer-reactive gaze, head movement and expression animations.</footer>
 </main>
 <script type="module">
 import * as THREE from 'three';

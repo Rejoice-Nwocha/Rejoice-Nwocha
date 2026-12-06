@@ -79,7 +79,7 @@ a{color:#edc9a1}
 <header class="top"><div><div class="brand">LANI <span style="color:var(--pink)">/ CHARACTER.EXE</span></div><div class="tag">MISSION CONTROL · PLAYER PROFILE</div></div><a href="https://github.com/Rejoice-Nwocha">↗ GITHUB</a></header>
 <div class="layout">
 <section class="panel stage" aria-label="Interactive 3D character portrait">
-<canvas id="avatar3d" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></canvas><img id="laniPortrait" src="./lani-portrait.webp" alt="LANI, a glamorous retro-anime inspired character in burgundy couture and gold jewellery" />
+<canvas id="avatar3d" aria-label="Three dimensional anime-inspired character. Move the pointer to make her look around."></canvas>
 <div class="portrait-orbit" aria-hidden="true"></div><div class="bubble" id="speech" aria-live="polite">Oh, hey! You're here. Have a look around.</div>
 <div class="status" id="status">3D SCENE: ONLINE　·　EYE TRACKING: ACTIVE　·　MOOD: CURIOUS</div>
 </section>
@@ -217,7 +217,7 @@ stage.addEventListener('wheel',e=>{e.preventDefault();camera.position.z=Math.max
 
 // The portrait artwork is the visible character. Pointer motion creates a gentle
 // parallax response while the legacy procedural canvas remains hidden for transition.
-const portraitEl=document.querySelector('#laniPortrait');
+const portraitEl=null;
 stage.addEventListener('pointermove',e=>{
  if(!portraitEl||dragging)return;
  const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;

@@ -124,7 +124,7 @@ a{color:#e6d5f5}
 <button class="btn secondary" id="poseSurprise" type="button">Surprise pose</button>
 <button class="btn secondary" id="poseSmile" type="button">Smile</button>
 <button class="btn secondary" id="centerView" type="button">Reset gaze</button>
-<button class="btn secondary" id="autoLook" type="button" aria-pressed="false">Auto-look: off</button><button class="btn secondary" id="speakLani" type="button">Hear LANI speak</button><label class="btn secondary rig-upload" for="laniRigFile">Load rigged GLB</label><input id="laniRigFile" type="file" accept=".glb,model/gltf-binary" hidden><select id="rigAnimation" class="btn secondary" aria-label="Rig animation" disabled><option value="">Rig animations</option></select><label class="btn secondary rig-upload" for="laniRigFile">Load LANI rig (.glb)</label><input id="laniRigFile" type="file" accept=".glb,model/gltf-binary" hidden><select id="rigAnimation" class="btn secondary" aria-label="Rig animation" disabled><option value="">Rig animations</option></select>
+<button class="btn secondary" id="autoLook" type="button" aria-pressed="false">Auto-look: off</button><button class="btn secondary" id="speakLani" type="button">Hear LANI speak</button><label class="btn secondary rig-upload" for="laniRigFile">Load rigged GLB</label><input id="laniRigFile" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" hidden><select id="rigAnimation" class="btn secondary" aria-label="Rig animation" disabled><option value="">Rig animations</option></select><label class="btn secondary rig-upload" for="laniRigFile">Load LANI rig (.glb)</label><input id="laniRigFile" type="file" accept=".glb,model/gltf-binary" hidden><select id="rigAnimation" class="btn secondary" aria-label="Rig animation" disabled><option value="">Rig animations</option></select>
 </div></div>
 <div class="panel"><h2>ACTIVE MISSIONS</h2><div class="quest"><b>01 · Renewable Energy Access</b><div class="hint">Data analysis · SDG 7</div></div><div class="quest" style="margin-top:9px"><b>02 · FMCG Sales Intelligence</b><div class="hint">Commercial analytics · BI</div></div><div class="quest" style="margin-top:9px"><b>03 · Care Sister × ACHOT</b><div class="hint">Early-stage prototype · engineering and validation in progress</div></div></div>
 <div class="panel"><h2>CURRENT QUEST</h2><p class="muted">Scaling ACHOT · Strengthening Care Sister · Building in public · Writing and sharing.</p><div class="actions"><button class="btn" id="unlock"><svg viewBox="0 0 24 24" class="ui-icon" aria-hidden="true"><path d="m12 2 1.9 7.1L21 12l-7.1 1.9L12 21l-1.9-7.1L3 12l7.1-2.9L12 2Z"/></svg>Unlock a surprise</button><a class="btn secondary" href="https://github.com/Rejoice-Nwocha">Explore GitHub ↗</a><a class="btn secondary" href="https://rejoice-nwocha.github.io/Rejoice-Nwocha/">Portfolio ↗</a></div><p class="hint">Move your pointer across the portrait, or use ← ↑ ↓ → to guide her gaze. Press 1 for surprise, 2 for smile and 0 to reset. Achievement badges trigger reactions too.</p></div>
@@ -152,6 +152,7 @@ let laniAction = null;
 let laniClips = [];
 let laniHeadBone = null;
 let laniNeckBone = null;
+let laniJawBone = null;
 let laniMorphTargets = [];
 let laniModelBaseY = -2.35;
 const laniBoneRest = new Map();
@@ -194,8 +195,9 @@ function findRigBones(object) {
   const find = patterns => bones.find(bone => patterns.some(pattern => pattern.test(bone.name))) || null;
   laniHeadBone = find([/^head$/i,/head$/i,/mixamorig.*head/i]);
   laniNeckBone = find([/^neck$/i,/neck$/i,/mixamorig.*neck/i]);
+  laniJawBone = find([/^jaw$/i,/jaw$/i,/mixamorig.*jaw/i]);
   laniBoneRest.clear();
-  [laniHeadBone,laniNeckBone].filter(Boolean).forEach(bone => laniBoneRest.set(bone,bone.quaternion.clone()));
+  [laniHeadBone,laniNeckBone,laniJawBone].filter(Boolean).forEach(bone => laniBoneRest.set(bone,bone.quaternion.clone()));
 
   laniMorphTargets = [];
   object.traverse(node => {
@@ -252,9 +254,10 @@ function applyRigGaze(bone, restQuaternion, yaw, pitch, weight) {
   if (!bone || !restQuaternion) return;
   const activeClip = laniClips[modelState.activeClip];
   const animatedByClip = activeClip && activeClip.tracks.some(track => track.name.toLowerCase().includes(bone.name.toLowerCase()));
-  if (animatedByClip) return;
+  // Use the mixer-updated pose when a clip animates this joint; otherwise use bind pose.
+  const base = animatedByClip ? bone.quaternion.clone() : restQuaternion;
   const offset = new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch * weight, yaw * weight, 0, 'XYZ'));
-  bone.quaternion.copy(restQuaternion).multiply(offset);
+  bone.quaternion.copy(base).multiply(offset);
 }
 
 function loadLaniModel(url) {
@@ -270,9 +273,13 @@ function loadLaniModel(url) {
 }
 
 function loadLaniFile(file) {
-  status.textContent = 'CHARACTER RIG: READING GLB…';
-  return file.arrayBuffer().then(buffer => new Promise((resolve,reject) => {
-    gltfLoader.parse(buffer,'',gltf => {
+  const isGlb = /\.glb$/i.test(file.name);
+  const isGltf = /\.gltf$/i.test(file.name);
+  if (!isGlb && !isGltf) return Promise.reject(new Error('Choose a .glb or self-contained .gltf model.'));
+  status.textContent = 'CHARACTER RIG: READING ' + (isGlb ? 'GLB' : 'GLTF') + '…';
+  const sourcePromise = isGlb ? file.arrayBuffer() : file.text();
+  return sourcePromise.then(source => new Promise((resolve,reject) => {
+    gltfLoader.parse(source,'',gltf => {
       try { resolve(attachLaniGltf(gltf)); }
       catch (error) { reject(error); }
     },reject);
@@ -296,8 +303,8 @@ const rigAnimationSelect = document.querySelector('#rigAnimation');
 rigFileInput.addEventListener('change',async () => {
   const file = rigFileInput.files && rigFileInput.files[0];
   if (!file) return;
-  if (!/\.glb$/i.test(file.name)) {
-    speech.textContent = 'Choose a binary .glb file exported from Blender or Mixamo.';
+  if (!/\.(glb|gltf)$/i.test(file.name)) {
+    speech.textContent = 'Choose a .glb or self-contained .gltf character export.';
     rigFileInput.value = '';
     return;
   }
@@ -482,7 +489,7 @@ function animate(){
   const motionScale=reducedMotion?0.25:1;
   if(autoLook){target.x=Math.sin(t*.38)*.52;target.y=Math.sin(t*.57)*.22}
   smooth.x+=(target.x-smooth.x)*.075;smooth.y+=(target.y-smooth.y)*.075;
-  if(laniModel){applyRigGaze(laniHeadBone,laniBoneRest.get(laniHeadBone),smooth.x*.22,-smooth.y*.12,1);applyRigGaze(laniNeckBone,laniBoneRest.get(laniNeckBone),smooth.x*.09,-smooth.y*.045,1)}
+  if(laniModel){applyRigGaze(laniHeadBone,laniBoneRest.get(laniHeadBone),smooth.x*.22,-smooth.y*.12,1);applyRigGaze(laniNeckBone,laniBoneRest.get(laniNeckBone),smooth.x*.09,-smooth.y*.045,1);const jawBase=laniClips[modelState.activeClip]?.tracks.some(track=>track.name.toLowerCase().includes('jaw'))?laniJawBone?.quaternion.clone():laniBoneRest.get(laniJawBone);if(laniJawBone&&jawBase){const jawOpen=speaking?.12+.12*Math.abs(Math.sin(now*.024)):surprised?.12:delighted?.025:0;laniJawBone.quaternion.copy(jawBase).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(jawOpen,0,0,'XYZ')))}}
   head.rotation.y=smooth.x*.3;head.rotation.x=-smooth.y*.16;
   
   root.position.y=Math.sin(t*1.1)*.045*motionScale;

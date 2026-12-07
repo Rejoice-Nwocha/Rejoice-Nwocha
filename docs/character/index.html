@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#10091d">
 <title>Rejoice Nwocha / LANI THE DATA WEAPON | Character.EXE</title>
 <meta name="description" content="Meet LANI THE DATA WEAPON: the interactive character identity of Rejoice Nwocha, AI & Data Systems Specialist.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700&display=swap');
 :root{color-scheme:dark;--bg:#080912;--panel:#111321;--panel2:#171a2c;--ink:#f8f4ff;--muted:#a8a5ba;--pink:#ed78c6;--cyan:#87e8f2;--violet:#a99aff;--gold:#e8c7a0;--line:#cbbde733;--serif:"Bodoni Moda",Georgia,serif;--sans:"Manrope",Arial,sans-serif;--mono:"DM Mono",monospace;--display:"Orbitron",sans-serif}
@@ -162,25 +162,83 @@ footer{font:500 .53rem/2.1 var(--mono);color:#a8a2ba;letter-spacing:.14em}
 @media(max-width:620px){.stage{height:610px;min-height:0}.stage-meta{top:23px;left:23px}.stage-index{top:23px;right:23px}.status{left:18px;right:18px;bottom:17px}.title{font-size:clamp(2.2rem,10vw,3.25rem)}}
 @media(hover:none){.stage{cursor:pointer}.portrait-light{opacity:.46}}
 @media(prefers-reduced-motion:reduce){.orbit-ring{animation:none!important}.portrait-light{transition:none}.stage.is-reacting .reaction-stamp,.spark{animation:none!important}}
+
+/* LANI — vintage editorial type with a neo-noir frame */
+:root{--bg:#090811;--panel:#15111d;--panel2:#201728;--ink:#fbf3ed;--muted:#c2b4bd;--pink:#ee8fc0;--cyan:#9edee5;--violet:#b6a0d8;--gold:#e5c29c;--line:#e6c6db30;--serif:"Cormorant Garamond",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--mono:"IBM Plex Mono",monospace;--display:"Cormorant Garamond",Georgia,serif}
+body{font-family:var(--sans);background:radial-gradient(ellipse at 12% 12%,#7a385c44,transparent 35%),radial-gradient(ellipse at 88% 8%,#27485b44,transparent 33%),radial-gradient(ellipse at 50% 104%,#39224172,transparent 48%),#090811}
+body:before{opacity:.09;background-image:linear-gradient(#f7d9e51a 1px,transparent 1px),linear-gradient(90deg,#f7d9e51a 1px,transparent 1px);background-size:58px 58px}
+body:after{opacity:.02}
+.brand{font-family:var(--sans);letter-spacing:.1em}
+.tag,.eyebrow,.stage-meta strong,.stage-meta span,.stage-index,.status,.stage-guide,h2,.chip,.role,.btn,.achievement b,.stat span{font-family:var(--mono)}
+.top{border-radius:4px 18px 4px 18px;border-color:#e5c6dc40;background:linear-gradient(110deg,#201424e8,#101824de)}
+.top:after{background:linear-gradient(var(--pink),var(--cyan))}
+.layout{grid-template-columns:minmax(330px,1.06fr) minmax(350px,.94fr)}
+.panel{border-radius:5px 22px 5px 22px;border-color:#e0c6d52f;background:linear-gradient(145deg,#211728dc,#131522ed 60%,#16111d)}
+.panel:before{border-radius:3px 15px 3px 15px}
+.stage{perspective:1250px;transform-style:preserve-3d;border-color:#e9b8d77a;background:radial-gradient(ellipse at 50% 35%,#76506b 0,#392c43 42%,#171824 76%,#0a0b13 100%);box-shadow:0 34px 105px #000b,0 0 58px #ed8fc01c,inset 0 0 100px #d5a3d41a;cursor:crosshair}
+.stage:before{border-color:#f1d2df7d;box-shadow:inset 0 0 75px #edb8d01c}
+.portrait-wrap{inset:0;overflow:visible;transform-style:preserve-3d;perspective:1250px}
+.portrait-glow{z-index:0;inset:7% 7% 2%;background:radial-gradient(ellipse,#f3a0cb3d 0,#a38bc72a 44%,transparent 72%);filter:blur(32px)}
+.orbit-ring{z-index:1;opacity:.6}
+.portrait-light{z-index:3;opacity:.48;background:radial-gradient(circle at var(--pointer-x,50%) var(--pointer-y,40%),#fff9 0,#f3a0cb30 9%,transparent 36%);mix-blend-mode:screen}
+#laniPortrait{position:relative;z-index:2;display:block;width:100%;height:100%;transform-style:preserve-3d;transform-origin:50% 55%;will-change:transform;filter:drop-shadow(0 32px 55px #020209d9)}
+#laniPortrait:focus-visible{outline:2px solid var(--cyan);outline-offset:-10px}
+.face-layer{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;opacity:0;transition:opacity .18s ease;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.face-layer.is-active{opacity:1}
+.stage.is-gasping #laniPortrait{filter:drop-shadow(0 35px 64px #f06ebd68) saturate(1.12) brightness(1.055)}
+.stage.is-delighted #laniPortrait{filter:drop-shadow(0 34px 60px #89e6f052) saturate(1.12) brightness(1.04)}
+.stage-meta{z-index:5}
+.stage-index{z-index:5}
+.bubble{border-radius:4px 15px 4px 15px;background:#17111fe8;border-color:#edadd36e;font-family:var(--sans);font-size:.78rem;box-shadow:0 15px 48px #0009,0 0 25px #ec8bbd20}
+.bubble:after{background:#17111f}
+.status{z-index:5;border-radius:3px;border-color:#a2dce36a;background:#0e111de8;color:#d7f8f4}
+.stage-guide{z-index:5;color:#f3d9e7bd}
+.title{margin:12px 0 12px;font:600 clamp(2.75rem,5.1vw,5rem)/.91 var(--serif);letter-spacing:-.045em;background:none;color:#fbf0e7;text-shadow:0 10px 42px #e99ac61a;overflow-wrap:anywhere}
+.title .slash{color:#e9a9c9;font-size:.72em;padding-left:.08em}
+.title .alias{display:block;margin-top:9px;font:italic 600 clamp(1.55rem,2.8vw,2.5rem)/1.06 var(--serif);letter-spacing:-.015em;color:#edbfd5;text-shadow:none}
+.role{border-radius:2px;border-color:#9bdce36e;background:#9bdce30c;color:#d7f3f2;font:500 .59rem var(--mono);letter-spacing:.1em}
+.muted{color:#d8cbd3}
+.chip{border-radius:2px;border-color:#d8a7c64b;color:#f3e6eb;background:#fff8}
+h2{font:600 .64rem var(--mono);letter-spacing:.13em;color:#f1dce6}
+h2 .hint{font:400 .52rem var(--mono);color:#bdaeb8}
+.stat{border-radius:3px 12px 3px 12px;border-color:#d8b7d43a;background:linear-gradient(145deg,#ffffff10,#ffffff03)}
+.stat b{font:600 1.9rem var(--serif);color:#f7e6ec}
+.achievement{border-radius:3px 13px 3px 13px;border-color:#d9b7ce40;background:linear-gradient(145deg,#ffffff0c,#ffffff03)}
+.achievement:hover,.achievement:focus-within{border-color:#f0aaca;box-shadow:0 14px 32px #0008,0 0 24px #f08ebc1e}
+.medal{border-radius:3px 50% 50%;border-color:#e7b9d28a;color:#efbdd7}
+.quest{border-left-color:#ee8fbe;background:linear-gradient(90deg,#ee8fbe20,#fff2)}
+.btn{border-radius:3px 10px 3px 10px;border-color:#e6a6c58c;background:linear-gradient(110deg,#70405f,#394c5c)}
+.btn.secondary{border-color:#d0aec65e;background:#ffffff08;color:#f2e5ec}
+footer{color:#c1aebc}
+@media(max-width:900px){.stage{height:min(840px,112vw);min-height:600px}}
+@media(max-width:620px){.title{font-size:clamp(2.55rem,12vw,3.75rem)}.title .alias{font-size:1.68rem}.stage{height:610px}}
+@media(prefers-reduced-motion:reduce){.face-layer{transition:none}.portrait-light{transition:none}}
 </style>
 </head><body><main class="shell">
 <header class="top"><div><div class="brand">LANI <span style="color:var(--pink)">/ CHARACTER.EXE</span></div><div class="tag">REJOICE NWOCHA · NEO-NOIR IDENTITY SYSTEM</div></div><a href="https://github.com/Rejoice-Nwocha"><svg class="medal" style="display:inline-grid;width:22px;height:22px;margin:0 6px 0 0;vertical-align:middle" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6H4V5h6"/></svg>GITHUB</a></header>
 <div class="layout">
-<section class="panel stage is-idle" aria-label="Character portrait of LANI">
+<section class="panel stage is-idle" aria-label="Interactive portrait of LANI, Rejoice Nwocha's digital character">
 <div class="portrait-wrap" id="portraitWrap">
 <div class="portrait-glow"></div><div class="orbit-ring" aria-hidden="true"></div><div class="portrait-light" aria-hidden="true"></div>
-<img id="laniPortrait" src="./assets/lani-portrait.webp" alt="Interactive character portrait of Rejoice Nwocha, inspired by her uploaded photograph" fetchpriority="high" draggable="false" tabindex="0" role="button" aria-label="Interact with LANI portrait">
+<div id="laniPortrait" class="portrait-stack" tabindex="0" role="button" aria-label="Interact with LANI portrait" aria-describedby="portraitHint">
+<img class="face-layer is-active" data-face="front" src="./assets/lani-front.webp" alt="Rejoice Nwocha character portrait, looking forward" fetchpriority="high" draggable="false">
+<img class="face-layer" data-face="left" src="./assets/lani-look-left.webp" alt="" aria-hidden="true" draggable="false">
+<img class="face-layer" data-face="right" src="./assets/lani-look-right.webp" alt="" aria-hidden="true" draggable="false">
+<img class="face-layer" data-face="amazed" src="./assets/lani-amazed.webp" alt="" aria-hidden="true" draggable="false">
+<img class="face-layer" data-face="smile" src="./assets/lani-smile.webp" alt="" aria-hidden="true" draggable="false">
+<img class="face-layer" data-face="blink" src="./assets/lani-blink.webp" alt="" aria-hidden="true" draggable="false">
+</div>
 </div>
 <div class="stage-meta"><strong>LANI / CHARACTER 001</strong><span>REJOICE NWOCHA · DIGITAL ALTER EGO</span></div>
-<div class="stage-index">SIGNAL: CONNECTED <small>HUMAN × MACHINE · LAGOS / EVERYWHERE</small></div>
-<div class="bubble" id="speech" aria-live="polite">Oh, hey. Welcome to my little corner of the future.</div>
+<div class="stage-index">SIGNAL: CONNECTED <small>HUMAN × MACHINE · ALWAYS BECOMING</small></div>
+<div class="bubble" id="speech" aria-live="polite">Oh, there you are. I was waiting for you.</div>
 <div class="reaction-stamp" id="reactionStamp">ACHIEVEMENT UNLOCKED</div>
 <div class="burst" aria-hidden="true"><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i></div>
-<div class="stage-guide" aria-hidden="true">MOVE TO SHIFT THE LIGHT · CLICK THE PORTRAIT TO CONNECT</div>
-<div class="status" id="status" role="status">PORTRAIT ONLINE　·　POINTER PARALLAX ACTIVE　·　MOOD: CURIOUS</div>
+<div class="stage-guide" id="portraitHint">MOVE YOUR POINTER · WATCH HER GAZE · TAP TO SAY HELLO</div>
+<div class="status" id="status" role="status">PORTRAIT ONLINE　·　GAZE TRACKING ACTIVE　·　MOOD: CURIOUS</div>
 </section>
 <section class="right">
-<div class="panel"><div class="eyebrow">✧ &nbsp; PLAYER ONE / HUMAN-CENTRED BUILDER</div><h1 class="title">REJOICE NWOCHA <span class="slash">/</span><span class="alias">LANI THE DATA WEAPON</span></h1><div class="role">AI &amp; Data Systems Specialist</div><p class="muted">Building intelligent systems, data products and human-centred technology for real-world impact.</p><div class="chips"><span class="chip">AI Systems</span><span class="chip">Data Analytics</span><span class="chip">LLM &amp; Evaluation</span><span class="chip">HealthTech / FemTech</span><span class="chip">Product Building</span></div></div>
+<div class="panel"><div class="eyebrow">✧ &nbsp; A CREATIVE MIND IN A DIGITAL WORLD</div><h1 class="title">Rejoice Nwocha <span class="slash">✦</span><span class="alias">Lani, the Data Weapon</span></h1><div class="role">AI &amp; Data Systems Specialist</div><p class="muted">Building intelligent systems, data products and human-centred technology for real-world impact.</p><div class="chips"><span class="chip">AI Systems</span><span class="chip">Data Analytics</span><span class="chip">LLM &amp; Evaluation</span><span class="chip">HealthTech / FemTech</span><span class="chip">Product Building</span></div></div>
 <div class="stats"><div class="stat"><b>07+</b><span>Project missions</span></div><div class="stat"><b>10+</b><span>Tools &amp; stacks</span></div><div class="stat"><b>∞</b><span>Ideas loading</span></div></div>
 <div class="panel"><h2>ACHIEVEMENT GALLERY <span class="hint">(tap a badge)</span></h2><div class="achievements">
 <div class="achievement"><button data-line="ALX Software Engineering — foundation unlocked."><span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 12 5l7 14M8 14h8M4 19h16"/></svg></span><b>ALX</b><small>Software Engineering</small></button></div>
@@ -197,61 +255,88 @@ footer{font:500 .53rem/2.1 var(--mono);color:#a8a2ba;letter-spacing:.14em}
 <div class="panel"><h2>CURRENT QUEST</h2><p class="muted">Scaling ACHOT · Strengthening Care Sister · Building in public · Writing and sharing.</p><div class="actions"><button class="btn" id="unlock"><svg viewBox="0 0 24 24" class="ui-icon" aria-hidden="true"><path d="m12 2 1.9 7.1L21 12l-7.1 1.9L12 21l-1.9-7.1L3 12l7.1-2.9L12 2Z"/></svg>Unlock a surprise</button><a class="btn secondary" href="https://github.com/Rejoice-Nwocha">Explore GitHub ↗</a><a class="btn secondary" href="https://rejoice-nwocha.github.io/Rejoice-Nwocha/">Portfolio ↗</a></div><p class="hint">Move your pointer across the portrait, or use ← ↑ ↓ → to guide her gaze. Press 1 for surprise, 2 for smile and 0 to reset. Achievement badges trigger reactions too.</p></div>
 </section></div><footer>LANI THE DATA WEAPON · CHARACTER SELECT · BUILT WITH CURIOSITY ✧<br>Interactive portrait · pointer-reactive light and parallax · tap-to-connect reactions.</footer>
 </main>
-<script>
-const stage=document.querySelector('.stage');
+<script>const stage=document.querySelector('.stage');
 const portrait=document.querySelector('#laniPortrait');
+const portraitWrap=document.querySelector('#portraitWrap');
+const faceLayers=[...portrait.querySelectorAll('.face-layer')];
 const speech=document.querySelector('#speech');
 const status=document.querySelector('#status');
 const reactionStamp=document.querySelector('#reactionStamp');
 const target={x:0,y:0},current={x:0,y:0};
-let autoLook=false,reactTimer=null,raf=0,lastTime=0;
+let autoLook=false,reactTimer=null,raf=0,lastTime=0,nextBlinkAt=0,faceOverride=null;
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+function showFace(name){
+ const chosen=faceLayers.find(img=>img.dataset.face===name)||faceLayers[0];
+ faceLayers.forEach(img=>img.classList.toggle('is-active',img===chosen));
+ portrait.dataset.face=name;
+}
 function aimAt(x,y){target.x=clamp(x,-1,1);target.y=clamp(y,-1,1)}
+function updateGaze(){
+ if(faceOverride)return;
+ const x=current.x;
+ showFace(x>.2?'right':x<-.2?'left':'front');
+}
 function pointerAim(event){
  const rect=stage.getBoundingClientRect();
  const px=clamp((event.clientX-rect.left)/rect.width,0,1)*100;
  const py=clamp((event.clientY-rect.top)/rect.height,0,1)*100;
- stage.style.setProperty('--pointer-x',px+'%');stage.style.setProperty('--pointer-y',py+'%');
- if(autoLook||stage.classList.contains('is-reacting'))return;
+ stage.style.setProperty('--pointer-x',px+'%');
+ stage.style.setProperty('--pointer-y',py+'%');
+ if(autoLook||faceOverride)return;
  aimAt((px/100-.5)*2,(py/100-.5)*2);
 }
 stage.addEventListener('pointermove',pointerAim);
-stage.addEventListener('pointerleave',()=>{if(!autoLook&&!stage.classList.contains('is-reacting'))aimAt(0,0);stage.style.setProperty('--pointer-x','50%');stage.style.setProperty('--pointer-y','40%')});
-const portraitLines=['There you are. I was wondering when you’d show up.','A little curiosity looks good on you. Stay a while.','New ideas, late nights, impossible things. That’s my kind of story.','Main character energy. Always building, always becoming.'];
+stage.addEventListener('pointerleave',()=>{
+ if(!autoLook&&!faceOverride)aimAt(0,0);
+ stage.style.setProperty('--pointer-x','50%');
+ stage.style.setProperty('--pointer-y','40%');
+});
+const portraitLines=[
+ 'There you are. I was wondering when you’d show up.',
+ 'A little curiosity looks good on you. Stay a while.',
+ 'New ideas, late nights, impossible things. That’s my kind of story.',
+ 'Main character energy. Always building, always becoming.'
+];
 function portraitConnect(){react(portraitLines[Math.floor(Math.random()*portraitLines.length)],'delighted')}
 portrait.addEventListener('click',portraitConnect);
-portrait.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();portraitConnect()}});
+portrait.addEventListener('keydown',event=>{
+ if(event.key==='Enter'||event.key===' '){event.preventDefault();portraitConnect()}
+});
 function react(line,kind='surprised',focusElement=null){
  clearTimeout(reactTimer);
+ faceOverride=kind==='delighted'?'smile':'amazed';
+ showFace(faceOverride);
  speech.textContent=line;
  stage.classList.remove('is-reacting','is-gasping','is-delighted');
  void stage.offsetWidth;
  stage.classList.add('is-reacting',kind==='delighted'?'is-delighted':'is-gasping');
- reactionStamp.textContent=kind==='delighted'?'NEW QUEST ENERGY':'ACHIEVEMENT UNLOCKED';
+ reactionStamp.textContent=kind==='delighted'?'THAT’S THE ENERGY':'WELL, LOOK AT YOU!';
  if(focusElement){
   const sr=stage.getBoundingClientRect(),fr=focusElement.getBoundingClientRect();
   aimAt(clamp(((fr.left+fr.width/2)-(sr.left+sr.width/2))/(sr.width/2),-1,1),clamp(-((fr.top+fr.height/2)-(sr.top+sr.height/2))/(sr.height/2),-1,1));
  }
- status.textContent=kind==='delighted'?'MILESTONE DETECTED　·　MOOD: DELIGHTED':'ACHIEVEMENT DETECTED　·　REACTION: SURPRISED';
+ status.textContent=kind==='delighted'?'MILESTONE DETECTED　·　MOOD: DELIGHTED':'ACHIEVEMENT DETECTED　·　MOOD: AMAZED';
  reactTimer=setTimeout(()=>{
+  faceOverride=null;
   stage.classList.remove('is-reacting','is-gasping','is-delighted');
+  updateGaze();
   speech.textContent='That achievement? We love to see it.';
-  status.textContent='PORTRAIT ONLINE　·　POINTER PARALLAX ACTIVE　·　MOOD: CURIOUS';
+  status.textContent='PORTRAIT ONLINE　·　GAZE TRACKING ACTIVE　·　MOOD: CURIOUS';
   if(!autoLook)aimAt(0,0);
- },1600);
+ },1900);
 }
 document.querySelectorAll('.achievement button').forEach(button=>{
  button.addEventListener('click',()=>react(button.dataset.line,'surprised',button));
 });
-document.querySelector('#poseSurprise').addEventListener('click',()=>react('Whoa. A new challenge? I’m ready.','surprised'));
-document.querySelector('#poseSmile').addEventListener('click',()=>react('That’s the energy. Let’s build something brilliant.','delighted'));
+document.querySelector('#poseSurprise').addEventListener('click',()=>react('Wait—what? That is incredible.','surprised'));
+document.querySelector('#poseSmile').addEventListener('click',()=>react('Mmm. We do love a little progress.','delighted'));
 document.querySelector('#centerView').addEventListener('click',()=>{
- autoLook=false;
+ autoLook=false;faceOverride=null;clearTimeout(reactTimer);
+ stage.classList.remove('is-reacting','is-gasping','is-delighted');
  const toggle=document.querySelector('#autoLook');
- toggle.setAttribute('aria-pressed','false');
- toggle.textContent='Auto-look: off';
- aimAt(0,0);
+ toggle.setAttribute('aria-pressed','false');toggle.textContent='Auto-look: off';
+ aimAt(0,0);updateGaze();
  speech.textContent='Back to centre. What are we building next?';
  status.textContent='GAZE RESET　·　PORTRAIT CENTRED';
 });
@@ -261,56 +346,71 @@ document.querySelector('#autoLook').addEventListener('click',event=>{
  event.currentTarget.textContent='Auto-look: '+(autoLook?'on':'off');
  if(!autoLook)aimAt(0,0);
  speech.textContent=autoLook?'Taking a little look around.':'I’m right here. What’s next?';
- status.textContent=autoLook?'AMBIENT MODE　·　SLOW MOTION ACTIVE':'PORTRAIT ONLINE　·　POINTER PARALLAX ACTIVE';
+ status.textContent=autoLook?'AMBIENT MODE　·　SLOW GAZE ACTIVE':'PORTRAIT ONLINE　·　GAZE TRACKING ACTIVE';
 });
-const voiceLine="I’m Rejoice Nwocha, also known as LANI THE DATA WEAPON. I build intelligent systems, data products and human-centred technology. Welcome to my mission control.";
+const voiceLine="I’m Rejoice Nwocha, also known as LANI, my digital alter ego. I build intelligent systems, data products and human-centred technology. Welcome to my mission control.";
 function speakLani(){
  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
   speech.textContent='Speech playback is not supported in this browser.';return;
  }
  window.speechSynthesis.cancel();
  const utterance=new SpeechSynthesisUtterance(voiceLine);
- utterance.rate=.94;utterance.pitch=1.04;utterance.volume=1;
+ utterance.rate=.92;utterance.pitch=1.08;utterance.volume=1;
  const voices=window.speechSynthesis.getVoices();
  const preferred=voices.find(v=>/^en(-|_)(GB|NG|US)/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
  if(preferred)utterance.voice=preferred;
- utterance.onstart=()=>{speech.textContent='Hey. I’m LANI. Welcome to my mission control.';status.textContent='VOICE SYSTEM ACTIVE　·　INTRODUCTION PLAYING'};
- utterance.onend=utterance.onerror=()=>{status.textContent='PORTRAIT ONLINE　·　POINTER PARALLAX ACTIVE　·　MOOD: CURIOUS'};
+ utterance.onstart=()=>{speech.textContent='Hey. I’m LANI. Welcome to my little world.';status.textContent='VOICE SYSTEM ACTIVE　·　INTRODUCTION PLAYING'};
+ utterance.onend=utterance.onerror=()=>{status.textContent='PORTRAIT ONLINE　·　GAZE TRACKING ACTIVE　·　MOOD: CURIOUS'};
  window.speechSynthesis.speak(utterance);
 }
 document.querySelector('#speakLani').addEventListener('click',speakLani);
-document.querySelector('#unlock').addEventListener('click',event=>react('New quest energy. Achievement unlocked.','delighted',event.currentTarget));
+document.querySelector('#unlock').addEventListener('click',event=>react('Wait—new quest energy. Achievement unlocked.','delighted',event.currentTarget));
 window.addEventListener('keydown',event=>{
  if(event.target instanceof HTMLInputElement||event.target instanceof HTMLTextAreaElement||event.target instanceof HTMLSelectElement)return;
  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)){
   event.preventDefault();autoLook=false;
-  const dx=event.key==='ArrowLeft'?-0.22:event.key==='ArrowRight'?0.22:0;
+  const dx=event.key==='ArrowLeft'?-0.28:event.key==='ArrowRight'?0.28:0;
   const dy=event.key==='ArrowUp'?0.22:event.key==='ArrowDown'?-0.22:0;
   aimAt(current.x+dx,current.y+dy);
   speech.textContent='I see you. Keep exploring.';
- }else if(event.key==='1')react('Whoa. A new challenge? I’m ready.','surprised');
- else if(event.key==='2')react('That’s the energy. Let’s build something brilliant.','delighted');
- else if(event.key==='0'){aimAt(0,0);autoLook=false;stage.classList.remove('is-reacting','is-gasping','is-delighted');speech.textContent='Gaze reset. Ready for the next mission.'}
+ }else if(event.key==='1')react('Wait—what? That is incredible.','surprised');
+ else if(event.key==='2')react('Mmm. We do love a little progress.','delighted');
+ else if(event.key==='0'){
+  autoLook=false;faceOverride=null;clearTimeout(reactTimer);aimAt(0,0);
+  stage.classList.remove('is-reacting','is-gasping','is-delighted');updateGaze();
+  speech.textContent='Gaze reset. Ready for the next mission.';
+ }
 });
 function animate(time){
  raf=requestAnimationFrame(animate);
- const dt=Math.min(40,time-lastTime||16);lastTime=time;
+ lastTime=time;
  if(document.hidden)return;
- if(autoLook&&!reducedMotion){const t=time*.0003;aimAt(Math.sin(t)*.26,Math.sin(t*.73)*.14)}
- const ease=reducedMotion ? .24 : .09;
+ if(autoLook&&!reducedMotion){
+  const t=time*.00032;aimAt(Math.sin(t)*.4,Math.sin(t*.73)*.2);
+ }
+ const ease=reducedMotion?.2:.085;
  current.x+=(target.x-current.x)*ease;
  current.y+=(target.y-current.y)*ease;
  const x=current.x,y=current.y;
+ if(!faceOverride)updateGaze();
  const gasp=stage.classList.contains('is-gasping'),delight=stage.classList.contains('is-delighted');
- const floatY=reducedMotion?0:Math.sin(time*.00125)*2.2;
- const lift=gasp?-7:delight?-4:0;
- const scale=1.015+Math.abs(x)*.007+Math.abs(y)*.004+(gasp ? .035 : delight ? .02 : 0);
- portrait.style.transform='translate3d('+(-x*7)+'px,'+(y*5-1.5+floatY+lift)+'px,0) scale('+scale+') rotateY('+(x*1.65)+'deg) rotateX('+(-y*1.1)+'deg)';
+ const floatY=reducedMotion?0:Math.sin(time*.0012)*2.8;
+ const lift=gasp?-10:delight?-6:0;
+ const scale=1.06+Math.abs(x)*.025+Math.abs(y)*.012+(gasp?.025:delight?.015:0);
+ portraitWrap.style.transform='translate3d('+(-x*13)+'px,'+(y*8+floatY+lift)+'px,32px) rotateX('+(-y*8)+'deg) rotateY('+(x*11)+'deg) scale('+scale+')';
+ if(!reducedMotion&&!faceOverride&&time>nextBlinkAt){
+  faceOverride='blink';showFace('blink');
+  setTimeout(()=>{
+   if(faceOverride==='blink'){faceOverride=null;updateGaze()}
+  },145);
+  nextBlinkAt=time+3800+Math.random()*2600;
+ }
 }
+nextBlinkAt=performance.now()+2200;
 raf=requestAnimationFrame(animate);
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){cancelAnimationFrame(raf);if('speechSynthesis' in window)window.speechSynthesis.cancel()}
- else{lastTime=0;raf=requestAnimationFrame(animate)}
+ else{lastTime=0;nextBlinkAt=performance.now()+1500;raf=requestAnimationFrame(animate)}
 });
 window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);if('speechSynthesis' in window)window.speechSynthesis.cancel()});
 </script></body></html>

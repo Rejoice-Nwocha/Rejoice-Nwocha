@@ -422,15 +422,16 @@ for(let i=0;i<8;i++){
   strand.rotation.z=side*.28;
 }
 
+const gaspBurst=new THREE.Group();head.add(gaspBurst);gaspBurst.visible=false;const burstMaterials=[gold,pink,violet,white];for(let i=0;i<12;i++){const spark=new THREE.Mesh(new THREE.OctahedronGeometry(.075,0),burstMaterials[i%burstMaterials.length]);const angle=-Math.PI/2+i*Math.PI*2/12;spark.userData.angle=angle;spark.position.set(Math.cos(angle)*1.18,Math.sin(angle)*1.18,.82);spark.rotation.set(angle*.3,angle*.2,angle);gaspBurst.add(spark)}
 const particles=new THREE.Group();scene.add(particles);for(let i=0;i<90;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.012+Math.random()*.018,8,8),i%3===0?pink:white);p.position.set((Math.random()-.5)*7,(Math.random()-.5)*6-0.1,-1-Math.random()*2);p.userData.phase=Math.random()*6.28;particles.add(p)}
-const target={x:0,y:0},smooth={x:0,y:0};let reactionUntil=0,reactionKind='idle',reactionTimer,autoLook=false,speaking=false,speechPulse=0;function react(line,kind='surprised'){speech.textContent=line;reactionKind=kind;reactionUntil=performance.now()+1550;status.textContent='ACHIEVEMENT EVENT: DETECTED　·　REACTION: '+kind.toUpperCase();if(laniMixer&&laniClips.length>1)playLaniAnimation(1,{loop:THREE.LoopOnce,fade:.16});if(laniAction)laniAction.clampWhenFinished=true;clearTimeout(reactionTimer);reactionTimer=setTimeout(()=>{speech.textContent='That achievement? We love to see it.';status.textContent='3D SCENE: ONLINE　·　EYE TRACKING: ACTIVE　·　MOOD: CURIOUS';reactionKind='idle'},1800)}
+const target={x:0,y:0},smooth={x:0,y:0};let reactionUntil=0,reactionStart=0,reactionKind='idle',reactionTimer,autoLook=false,speaking=false,speechPulse=0;function react(line,kind='surprised',focusElement=null){speech.textContent=line;reactionKind=kind;reactionStart=performance.now();reactionUntil=reactionStart+1550;if(focusElement){const stageRect=stage.getBoundingClientRect(),focusRect=focusElement.getBoundingClientRect();target.x=THREE.MathUtils.clamp(((focusRect.left+focusRect.width/2)-(stageRect.left+stageRect.width/2))/(stageRect.width/2),-1,1);target.y=THREE.MathUtils.clamp(-((focusRect.top+focusRect.height/2)-(stageRect.top+stageRect.height/2))/(stageRect.height/2),-1,1)}status.textContent='ACHIEVEMENT EVENT: DETECTED　·　REACTION: '+kind.toUpperCase();if(laniMixer&&laniClips.length>1)playLaniAnimation(1,{loop:THREE.LoopOnce,fade:.16});if(laniAction)laniAction.clampWhenFinished=true;clearTimeout(reactionTimer);reactionTimer=setTimeout(()=>{speech.textContent='That achievement? We love to see it.';status.textContent='3D SCENE: ONLINE　·　EYE TRACKING: ACTIVE　·　MOOD: CURIOUS';reactionKind='idle'},1800)}
 stage.addEventListener('pointermove',e=>{if(dragging)return;const r=stage.getBoundingClientRect();target.x=((e.clientX-r.left)/r.width-.5)*2;target.y=((e.clientY-r.top)/r.height-.5)*2});
 stage.addEventListener('pointerleave',()=>{if(!autoLook&&!dragging){target.x=0;target.y=0}});
 document.querySelector('#poseSurprise').addEventListener('click',()=>react('Whoa! A new challenge? I’m ready.','surprised'));
 document.querySelector('#poseSmile').addEventListener('click',()=>react('That’s the energy. Let’s build something brilliant.','delighted'));
 document.querySelector('#centerView').addEventListener('click',()=>{autoLook=false;target.x=0;target.y=0;document.querySelector('#autoLook').setAttribute('aria-pressed','false');document.querySelector('#autoLook').textContent='Auto-look: off';speech.textContent='Back to centre. What are we building next?'});
 document.querySelector('#autoLook').addEventListener('click',e=>{autoLook=!autoLook;e.currentTarget.setAttribute('aria-pressed',String(autoLook));e.currentTarget.textContent='Auto-look: '+(autoLook?'on':'off')});
-document.querySelectorAll('.achievement button').forEach(b=>b.addEventListener('click',()=>react(b.dataset.line,'surprised')));
+document.querySelectorAll('.achievement button').forEach(b=>b.addEventListener('click',()=>react(b.dataset.line,'surprised',b)));
 
 
 let dragging=false,lastX=0,lastY=0,dragYaw=0,dragPitch=0;
@@ -442,7 +443,7 @@ stage.addEventListener('pointermove',e=>{
 });
 function stopDrag(){dragging=false;stage.classList.remove('is-dragging')}
 stage.addEventListener('pointerup',stopDrag);stage.addEventListener('pointercancel',stopDrag);
-stage.addEventListener('pointerleave',()=>{ambientLight.intensity=0;if(!autoLook&&!dragging){target.x=0;target.y=0}});
+stage.addEventListener('pointerleave',()=>{ambientLight.intensity=0;if(!autoLook&&!dragging&&performance.now()>=reactionUntil){target.x=0;target.y=0}});
 stage.addEventListener('dblclick',()=>react('Caught you looking. Shall we make something extraordinary?','delighted'));
 stage.addEventListener('wheel',e=>{e.preventDefault();camera.position.z=Math.max(7.1,Math.min(10.2,camera.position.z+e.deltaY*.003));},{passive:false});
 
@@ -478,7 +479,7 @@ function speakLani(){
 speakButton.addEventListener('click',speakLani);
 
 document.querySelectorAll('button').forEach(b=>{if(!b.hasAttribute('type'))b.setAttribute('type','button')});
-document.querySelector('#unlock').addEventListener('click',()=>react('NEW QUEST ENERGY! Achievement unlocked! ✨','delighted'));
+document.querySelector('#unlock').addEventListener('click',e=>react('NEW QUEST ENERGY! Achievement unlocked! ✨','delighted',e.currentTarget));
 const clock=new THREE.Clock();let nextBlink=2.4,blinkStart=-1,blinkDuration=.16;const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;let frame=0;
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);
 function animate(){
@@ -487,15 +488,21 @@ function animate(){
   const delta=clock.getDelta(),t=clock.elapsedTime,now=performance.now();
   if(laniMixer)laniMixer.update(delta);
   const reacting=now<reactionUntil,surprised=reacting&&reactionKind==='surprised',delighted=reacting&&reactionKind==='delighted';
+  const reactionProgress=reacting?THREE.MathUtils.clamp((now-reactionStart)/1550,0,1):1;
+  const reactionPulse=reacting?Math.sin(Math.PI*reactionProgress):0;
+  const gaspAmount=surprised?reactionPulse:0;
   const motionScale=reducedMotion?0.25:1;
   if(autoLook){target.x=Math.sin(t*.38)*.52;target.y=Math.sin(t*.57)*.22}
   smooth.x+=(target.x-smooth.x)*.075;smooth.y+=(target.y-smooth.y)*.075;
-  if(laniModel){applyRigGaze(laniHeadBone,laniBoneRest.get(laniHeadBone),smooth.x*.22,-smooth.y*.12,1);applyRigGaze(laniNeckBone,laniBoneRest.get(laniNeckBone),smooth.x*.09,-smooth.y*.045,1);const jawBase=laniClips[modelState.activeClip]?.tracks.some(track=>track.name.toLowerCase().includes('jaw'))?laniJawBone?.quaternion.clone():laniBoneRest.get(laniJawBone);if(laniJawBone&&jawBase){const jawOpen=speaking?.12+.12*Math.abs(Math.sin(now*.024)):surprised?.12:delighted?.025:0;laniJawBone.quaternion.copy(jawBase).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(jawOpen,0,0,'XYZ')))}}
+  if(laniModel){applyRigGaze(laniHeadBone,laniBoneRest.get(laniHeadBone),smooth.x*.22,-smooth.y*.12,1);applyRigGaze(laniNeckBone,laniBoneRest.get(laniNeckBone),smooth.x*.09,-smooth.y*.045,1);const jawBase=laniClips[modelState.activeClip]?.tracks.some(track=>track.name.toLowerCase().includes('jaw'))?laniJawBone?.quaternion.clone():laniBoneRest.get(laniJawBone);if(laniJawBone&&jawBase){const jawOpen=speaking ? 0.12+0.12*Math.abs(Math.sin(now*.024)) : surprised ? 0.12+gaspAmount*0.08 : delighted ? 0.025 : 0;laniJawBone.quaternion.copy(jawBase).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(jawOpen,0,0,'XYZ')))}}
   head.rotation.y=smooth.x*.3;head.rotation.x=-smooth.y*.16;
   
   root.position.y=Math.sin(t*1.1)*.045*motionScale;
-  torso.scale.y=1+Math.sin(t*1.1)*.008*motionScale;
-  pony.rotation.z=-.12+Math.sin(t*.8)*.025*motionScale;
+  torso.scale.y=1+Math.sin(t*1.1)*.008*motionScale+gaspAmount*.018;
+  torso.position.y=gaspAmount*.065;
+  torso.rotation.x=-gaspAmount*.055;
+  head.scale.set(1+gaspAmount*.035,1+gaspAmount*.055,1+gaspAmount*.015);
+  pony.rotation.z=-.12+Math.sin(t*.8)*.025*motionScale-gaspAmount*.055;
   if(t>nextBlink){blinkStart=t;nextBlink=t+2.7+Math.random()*2.5}
   let blink=0;if(blinkStart>=0&&t-blinkStart<blinkDuration){blink=Math.sin(Math.PI*(t-blinkStart)/blinkDuration)}
   const px=smooth.x*.11+Math.sin(t*.42)*.012*motionScale,py=-smooth.y*.075+Math.sin(t*.7)*.008*motionScale;
@@ -503,12 +510,13 @@ function animate(){
     const p=head.getObjectByName('pupil'+side),irisMesh=head.getObjectByName('iris'+side),eye=head.getObjectByName('eyeWhite'+side);
     p.position.x=(side==='L'?-0.32:.32)+px;p.position.y=.12+py;
     const openness=Math.max(.08,1-.96*blink);
-    const surpriseOpen=surprised?1.28:1;eye.scale.y=.145*openness*surpriseOpen;irisMesh.scale.y=.115*openness*(surprised?1.12:1);p.scale.y=.078*openness*(surprised?1.12:1);
-    head.getObjectByName('brow'+side).position.y=now<reactionUntil?(reactionKind==='surprised'?.53:.43):.39;
+    const surpriseOpen=surprised?1.28+gaspAmount*.12:1;eye.scale.y=.145*openness*surpriseOpen;irisMesh.scale.y=.115*openness*(surprised?1.12+gaspAmount*.06:1);p.scale.y=.078*openness*(surprised?1.12+gaspAmount*.06:1);
+    head.getObjectByName('brow'+side).position.y=now<reactionUntil?(reactionKind==='surprised'?.53+gaspAmount*.06:.43+reactionPulse*.025):.39;
   }}
   if(laniMorphTargets.length){setLaniExpression('blink',blink);setLaniExpression('jaw',speaking?(.15+.5*Math.abs(Math.sin(now*.024))):0);setLaniExpression('smile',delighted?.7:0)}
-  if(root.visible){const m=head.getObjectByName('mouth');const lipMotion=speaking?(.065+Math.abs(Math.sin(now*.024))*.12):.065;m.scale.y=surprised?.23:delighted?.105:lipMotion;m.scale.x=delighted?.27:speaking?.25:.22;m.position.y=surprised?-.36:delighted?-.405:-.42;}
-  if(root.visible){head.rotation.z=Math.sin(t*.8)*.018*motionScale+(reacting?(surprised?-.09:.055):0);}
+  if(root.visible){const m=head.getObjectByName('mouth');const lipMotion=speaking?(.065+Math.abs(Math.sin(now*.024))*.12):.065;m.scale.y=surprised?.23+gaspAmount*.085:delighted?.105:lipMotion;m.scale.x=delighted?.27:speaking?.25:surprised?.245:.22;m.position.y=surprised?-.36-gaspAmount*.018:delighted?-.405:-.42;}
+  if(root.visible){head.rotation.z=Math.sin(t*.8)*.018*motionScale+(surprised?-.09*reactionPulse:delighted?.055*reactionPulse:0);}
+  gaspBurst.visible=reacting;gaspBurst.children.forEach((spark,i)=>{const angle=spark.userData.angle,radius=1.18+reactionPulse*.24;spark.position.set(Math.cos(angle)*radius,Math.sin(angle)*radius,.82);spark.scale.setScalar(.2+reactionPulse*.9);spark.rotation.z+=.025*motionScale});
   if(laniModel){laniModel.rotation.y=smooth.x*.08+dragYaw*.12;laniModel.position.y=laniModelBaseY+Math.sin(t*1.1)*.035*motionScale;}
   if(root.visible)pony.children.forEach(q=>{if(q.userData.swing){q.rotation.z=Math.sin(t*1.15+q.userData.phase)*q.userData.swing*motionScale}});
   particles.children.forEach(p=>{p.position.y+=Math.sin(t+p.userData.phase)*.0008*motionScale;p.rotation.y+=.002*motionScale});

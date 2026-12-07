@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#10091d">
 <title>Rejoice Nwocha / LANI THE DATA WEAPON | Character.EXE</title>
 <meta name="description" content="Meet LANI THE DATA WEAPON: the interactive character identity of Rejoice Nwocha, AI & Data Systems Specialist.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,500;1,6..96,600&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500;1,6..96,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#080912;--panel:#111321;--panel2:#171a2c;--ink:#f8f4ff;--muted:#a8a5ba;--pink:#ed78c6;--cyan:#87e8f2;--violet:#a99aff;--gold:#e8c7a0;--line:#cbbde733;--serif:"Bodoni Moda",Georgia,serif;--sans:"Manrope",Arial,sans-serif;--mono:"DM Mono",monospace;--display:"Orbitron",sans-serif}
 *{box-sizing:border-box}
@@ -320,9 +320,189 @@ footer{font-family:var(--sans);font-size:.62rem;letter-spacing:.09em;color:#bcae
   .portrait-wrap{inset:-1.2% -1% 0}
 }
 
+
+/* LANI — complete editorial typography system */
+:root{
+ --serif:"Bodoni Moda", "Didot", "Times New Roman", serif;
+ --display:"Bodoni Moda", "Didot", "Times New Roman", serif;
+ --sans:"DM Sans", "Avenir Next", Arial, sans-serif;
+ --mono:"DM Sans", "Avenir Next", Arial, sans-serif;
+}
+html,body,button,input,select,textarea{
+ font-family:var(--sans);
+}
+body{
+ font-size:15px;
+ line-height:1.75;
+ letter-spacing:-.012em;
+}
+.masthead{display:flex;flex-direction:column;gap:2px}
+.brand{
+ display:flex;
+ align-items:baseline;
+ gap:7px;
+ font:italic 600 clamp(2rem,3.4vw,2.75rem)/.9 var(--serif);
+ letter-spacing:-.065em;
+ text-transform:none;
+ color:#fbf0e9;
+ text-shadow:0 5px 25px #e99ac61c;
+}
+.brand-flourish{
+ display:inline-block;
+ color:#d3a0a2;
+ font:400 .8em var(--serif);
+ transform:translateY(-.08em);
+}
+.tag{
+ margin:8px 0 0;
+ color:#c7b8b5;
+ font:600 .58rem/1.4 var(--sans);
+ letter-spacing:.16em;
+}
+.top{
+ align-items:center;
+ border-radius:5px 22px 5px 22px;
+ padding:15px 22px;
+ background:linear-gradient(110deg,#241823e8,#101824e8);
+}
+.top-link{
+ font:600 .65rem var(--sans)!important;
+ letter-spacing:.08em!important;
+}
+.title{
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ gap:0;
+ margin:19px 0 18px;
+ color:#fbf0e7;
+ font-family:var(--serif);
+ font-weight:500;
+ background:none;
+ -webkit-text-fill-color:currentColor;
+ text-shadow:0 8px 30px #0002;
+ overflow-wrap:normal;
+}
+.title-name,.title-surname{
+ display:block;
+ font:500 clamp(3.25rem,5.35vw,5.15rem)/.82 var(--serif);
+ letter-spacing:-.085em;
+ white-space:nowrap;
+}
+.title-surname{position:relative;color:#f4e8e0}
+.title .slash{
+ display:inline-block;
+ margin-left:7px;
+ color:#cb929c;
+ font:400 .35em var(--serif);
+ vertical-align:top;
+ transform:translateY(-.36em);
+}
+.title .alias{
+ display:block;
+ margin-top:17px;
+ font:italic 500 clamp(1.65rem,2.8vw,2.45rem)/1.06 var(--serif);
+ letter-spacing:-.035em;
+ color:#d9b3ad;
+ text-shadow:none;
+}
+.eyebrow{
+ color:#d7a9ad;
+ font:600 .64rem/1.55 var(--sans);
+ letter-spacing:.14em;
+}
+.role{
+ border-radius:30px;
+ padding:8px 14px;
+ font:600 .65rem var(--sans);
+ letter-spacing:.09em;
+}
+.muted{
+ color:#d2c4c0;
+ font:400 .9rem/1.8 var(--sans);
+ letter-spacing:-.012em;
+}
+.chips{gap:9px}
+.chip{
+ padding:7px 12px;
+ border-radius:30px;
+ font:500 .64rem var(--sans);
+ letter-spacing:0;
+}
+h2{
+ color:#ead7c8;
+ font:600 .75rem/1.4 var(--sans);
+ letter-spacing:.105em;
+}
+h2 .hint{
+ font:400 .62rem var(--sans);
+ letter-spacing:0;
+}
+.stat b{
+ font:500 2.1rem/.95 var(--serif);
+ letter-spacing:-.04em;
+}
+.stat span{
+ font:600 .57rem/1.45 var(--sans);
+ letter-spacing:.08em;
+}
+.achievement b{
+ font:600 .68rem var(--sans);
+ letter-spacing:0;
+}
+.achievement small{
+ font:400 .66rem/1.45 var(--sans);
+}
+.medal{
+ color:#e3bfc0;
+}
+.quest{
+ font-family:var(--sans);
+ line-height:1.5;
+}
+.quest b{
+ font:600 .8rem/1.45 var(--sans);
+ letter-spacing:-.01em;
+}
+.hint{
+ font:400 .74rem/1.65 var(--sans);
+ color:#bfb0b1;
+}
+.btn{
+ font:600 .65rem var(--sans);
+ letter-spacing:.015em;
+}
+.bubble{
+ font:500 .82rem/1.65 var(--sans);
+ letter-spacing:-.01em;
+}
+.stage-meta strong,.stage-meta span,.stage-index,.stage-index small,.status,.stage-guide{
+ font-family:var(--sans);
+ letter-spacing:.095em;
+}
+.stage-meta strong{font-weight:700;font-size:.63rem}
+.stage-meta span{font-weight:500;font-size:.56rem}
+.stage-index{font-weight:600;font-size:.58rem}
+.stage-index small{font-weight:400;font-size:.53rem}
+.status{font-weight:600;font-size:.58rem}
+.stage-guide{font-weight:600;font-size:.53rem}
+footer{
+ font:500 .62rem/2 var(--sans);
+ letter-spacing:.095em;
+ color:#bcaeb0;
+}
+@media(max-width:620px){
+ .top{padding:13px 15px}
+ .brand{font-size:2rem}
+ .tag{max-width:225px;font-size:.52rem;letter-spacing:.12em}
+ .top-link{font-size:.58rem!important;padding:7px 9px!important}
+ .title-name,.title-surname{font-size:clamp(3rem,13.3vw,4rem)}
+ .title .alias{font-size:1.8rem}
+}
+
 </style>
 </head><body><main class="shell">
-<header class="top"><div><div class="brand">LANI <span style="color:var(--pink)">/ CHARACTER.EXE</span></div><div class="tag">REJOICE NWOCHA · NEO-NOIR IDENTITY SYSTEM</div></div><a href="https://github.com/Rejoice-Nwocha"><svg class="medal" style="display:inline-grid;width:22px;height:22px;margin:0 6px 0 0;vertical-align:middle" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6H4V5h6"/></svg>GITHUB</a></header>
+<header class="top"><div class="masthead"><div class="brand">Lani<span class="brand-flourish" aria-hidden="true">✦</span></div><div class="tag">REJOICE NWOCHA <span aria-hidden="true">·</span> THE HUMAN BEHIND THE SYSTEMS</div></div><a class="top-link" href="https://github.com/Rejoice-Nwocha"><svg class="medal" style="display:inline-grid;width:22px;height:22px;margin:0 6px 0 0;vertical-align:middle" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6H4V5h6"/></svg>VISIT GITHUB</a></header>
 <div class="layout">
 <section class="panel stage is-idle" aria-label="Interactive portrait of LANI, Rejoice Nwocha's digital character">
 <div class="portrait-wrap" id="portraitWrap">
@@ -345,7 +525,7 @@ footer{font-family:var(--sans);font-size:.62rem;letter-spacing:.09em;color:#bcae
 <div class="status" id="status" role="status">PORTRAIT ONLINE　·　GAZE TRACKING ACTIVE　·　MOOD: CURIOUS</div>
 </section>
 <section class="right">
-<div class="panel"><div class="eyebrow">✧ &nbsp; A CREATIVE MIND IN A DIGITAL WORLD</div><h1 class="title">Rejoice Nwocha <span class="slash">✦</span><span class="alias">Lani, the Data Weapon</span></h1><div class="role">AI &amp; Data Systems Specialist</div><p class="muted">Building intelligent systems, data products and human-centred technology for real-world impact.</p><div class="chips"><span class="chip">AI Systems</span><span class="chip">Data Analytics</span><span class="chip">LLM &amp; Evaluation</span><span class="chip">HealthTech / FemTech</span><span class="chip">Product Building</span></div></div>
+<div class="panel"><div class="eyebrow">✧ &nbsp; A CREATIVE MIND IN A DIGITAL WORLD</div><h1 class="title"><span class="title-name">Rejoice</span><span class="title-surname">Nwocha<span class="slash" aria-hidden="true">✦</span></span><span class="alias">Lani, the Data Weapon</span></h1><div class="role">AI &amp; Data Systems Specialist</div><p class="muted">Building intelligent systems, data products and human-centred technology for real-world impact.</p><div class="chips"><span class="chip">AI Systems</span><span class="chip">Data Analytics</span><span class="chip">LLM &amp; Evaluation</span><span class="chip">HealthTech / FemTech</span><span class="chip">Product Building</span></div></div>
 <div class="stats"><div class="stat"><b>07+</b><span>Project missions</span></div><div class="stat"><b>10+</b><span>Tools &amp; stacks</span></div><div class="stat"><b>∞</b><span>Ideas loading</span></div></div>
 <div class="panel"><h2>ACHIEVEMENT GALLERY <span class="hint">(tap a badge)</span></h2><div class="achievements">
 <div class="achievement"><button data-line="ALX Software Engineering — foundation unlocked."><span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 12 5l7 14M8 14h8M4 19h16"/></svg></span><b>ALX</b><small>Software Engineering</small></button></div>
@@ -490,19 +670,36 @@ document.querySelector('#autoLook').addEventListener('click',event=>{
  speech.textContent=autoLook?'Taking a little look around.':'I’m right here. What’s next?';
  status.textContent=autoLook?'AMBIENT MODE　·　SLOW GAZE ACTIVE':'PORTRAIT ONLINE　·　GAZE TRACKING ACTIVE';
 });
-const voiceLine="I’m Rejoice Nwocha, also known as LANI, my digital alter ego. I build intelligent systems, data products and human-centred technology. Welcome to my mission control.";
+const voiceLine="Hey, I’m Lani. Rejoice Nwocha’s digital alter ego. I love a beautiful idea, a clever system, and a little curiosity. Take your time, darling. There’s plenty to discover.";
+const feminineVoiceNames=/\b(aria|ava|jenny|salli|joanna|michelle|samantha|zira|allison|victoria|kendra|kimberly|tessa|serena|natasha|monica|susan|karen|moira|hazel|libby|olivia|emma|sara)\b/i;
+function chooseLaniVoice(voices){
+ const englishUS=voices.filter(voice=>/^en[-_]US$/i.test(voice.lang));
+ return englishUS.find(voice=>feminineVoiceNames.test(voice.name))
+  ||englishUS.find(voice=>!/(male|david|mark|guy|richard)/i.test(voice.name))
+  ||voices.find(voice=>/^en[-_](NG|ZA|GB)$/i.test(voice.lang)&&feminineVoiceNames.test(voice.name))
+  ||voices.find(voice=>/^en[-_](NG|ZA|GB)$/i.test(voice.lang))
+  ||voices.find(voice=>/^en/i.test(voice.lang))
+  ||null;
+}
 function speakLani(){
  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
   speech.textContent='Speech playback is not supported in this browser.';return;
  }
  window.speechSynthesis.cancel();
  const utterance=new SpeechSynthesisUtterance(voiceLine);
- utterance.rate=.92;utterance.pitch=1.08;utterance.volume=1;
- const voices=window.speechSynthesis.getVoices();
- const preferred=voices.find(v=>/^en(-|_)(GB|NG|US)/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
+ utterance.lang='en-US';
+ utterance.rate=.88;
+ utterance.pitch=.96;
+ utterance.volume=1;
+ const preferred=chooseLaniVoice(window.speechSynthesis.getVoices());
  if(preferred)utterance.voice=preferred;
- utterance.onstart=()=>{speech.textContent='Hey. I’m LANI. Welcome to my little world.';status.textContent='VOICE SYSTEM ACTIVE　·　INTRODUCTION PLAYING'};
- utterance.onend=utterance.onerror=()=>{status.textContent='PORTRAIT ONLINE　·　GAZE TRACKING ACTIVE　·　MOOD: CURIOUS'};
+ utterance.onstart=()=>{
+  speech.textContent='Hey, darling. I’m Lani. Welcome in.';
+  status.textContent='VOICE ONLINE　·　WARM, UNHURRIED INTRODUCTION';
+ };
+ utterance.onend=utterance.onerror=()=>{
+  status.textContent='PORTRAIT ONLINE　·　GAZE TRACKING ACTIVE　·　MOOD: CURIOUS';
+ };
  window.speechSynthesis.speak(utterance);
 }
 document.querySelector('#speakLani').addEventListener('click',speakLani);

@@ -27,9 +27,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:start;gap:clamp(30px,4.6vw,66px);margin-top:clamp(28px,4vw,50px)}
 .panel{position:relative;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
 .panel:before{display:none!important}
-.stage{height:min(700px,calc(100vh - 135px));min-height:560px;width:100%;position:sticky;top:22px;z-index:2;padding:0;overflow:visible;isolation:isolate;perspective:1100px;border:0;border-radius:9px;background:#382a36;box-shadow:0 17px 44px rgba(47,30,40,.13);cursor:default}
+.stage{height:min(700px,calc(100vh - 135px));min-height:560px;width:100%;position:sticky;top:22px;z-index:2;padding:0;overflow:hidden;isolation:isolate;perspective:none;border:0;border-radius:9px;background:#382a36;box-shadow:0 17px 44px rgba(47,30,40,.13);cursor:default}
 .stage:before,.stage:after{display:none!important}
-.portrait-wrap{position:absolute;inset:0;display:block;overflow:visible;border-radius:inherit;transform-style:preserve-3d;perspective:1100px;will-change:transform}
+.portrait-wrap{position:absolute;inset:0;display:block;overflow:hidden;border-radius:inherit;transform:none!important;transform-style:flat;perspective:none;will-change:auto}
 .portrait-wrap:before{display:none!important}
 .portrait-glow{position:absolute;z-index:0;inset:7% 7% 2%;border-radius:50%;background:radial-gradient(ellipse,rgba(211,154,169,.20),transparent 70%);filter:blur(24px);pointer-events:none}
 #laniPortrait{position:relative;z-index:2;display:block;width:100%;height:100%;transform-style:preserve-3d;transform-origin:50% 55%;will-change:transform;filter:drop-shadow(0 20px 34px rgba(16,8,14,.30))}
@@ -95,7 +95,7 @@ h2 .hint{display:inline-block;margin-left:7px;color:#89777b;font:400 .8rem var(-
 .right>.panel:last-child .actions{margin-top:14px}
 footer{margin-top:42px;padding:18px 0 0;border-top:1px solid var(--line);color:#806f75;font:400 .78rem/1.65 var(--sans);letter-spacing:0;text-align:left;text-transform:none}
 @media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.stage{height:min(660px,calc(100vh - 145px));min-height:520px}.title{font-size:clamp(2.75rem,5.1vw,3.8rem)}}
-@media(max-width:760px){.shell{padding:18px 20px 30px}.layout{grid-template-columns:1fr;gap:32px;margin-top:26px}.stage{position:relative;top:auto;z-index:auto;height:min(720px,115vw);min-height:490px;overflow:hidden}.portrait-wrap{overflow:hidden}.right{gap:24px}.right>.panel:first-child{padding-bottom:22px}.right>.panel:nth-child(4),.right>.panel:last-child{padding-top:18px}}
+@media(max-width:760px){.shell{padding:18px 20px 30px}.layout{grid-template-columns:1fr;gap:32px;margin-top:26px}.stage{position:relative;top:auto;z-index:auto;height:min(720px,115vw);min-height:490px;overflow:hidden}.portrait-wrap{overflow:hidden;transform:none!important}.right{gap:24px}.right>.panel:first-child{padding-bottom:22px}.right>.panel:nth-child(4),.right>.panel:last-child{padding-top:18px}}
 @media(max-width:520px){.shell{padding:14px 15px 25px}.top{padding:7px 0 14px}.brand{font-size:2rem}.tag{font-size:.62rem;letter-spacing:.045em}.top-link{font-size:.76rem!important}.layout{margin-top:20px;gap:25px}.stage{height:560px;min-height:0;border-radius:7px}.stage-meta{top:17px;left:17px}.stage-meta strong{font-size:.72rem}.stage-meta span{font-size:.66rem}.bubble{top:13%;right:4%;max-width:155px;padding:9px 11px;font-size:.78rem}.stage-guide{left:17px;bottom:18px;font-size:.72rem}.title{font-size:clamp(2.75rem,12vw,3.55rem)}.title .alias{font-size:1.75rem}.muted{font-size:.98rem}.stats{gap:8px;padding-bottom:19px}.stat b{font-size:2.15rem}.stat span{font-size:.59rem}.achievements{gap:7px}.achievement{padding:10px 4px}.achievement b{font-size:.75rem}.achievement small{font-size:.68rem}.actions{gap:7px}.btn{padding:8px 10px;font-size:.74rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.face-layer,.portrait-light,.btn,.achievement{transition:none!important}}
 
@@ -489,14 +489,8 @@ function animate(time){
  current.y+=(target.y-current.y)*ease;
  const x=current.x,y=current.y;
  if(!faceOverride)updateGaze();
- const gasp=stage.classList.contains('is-gasping'),delight=stage.classList.contains('is-delighted');
- const floatY=reducedMotion?0:Math.sin(time*.0012)*2.8;
- const lift=gasp?-13:delight?-8:0;
- const radius=Math.min(1,Math.hypot(x,y));
- const proximity=1-radius;
- const scale=1.075+proximity*.024+Math.abs(x)*.018+Math.abs(y)*.012+(gasp?.035:delight?.02:0);
- const depth=46+proximity*24+(gasp?14:delight?8:0);
- portraitWrap.style.transform='translate3d('+(-x*20)+'px,'+(y*13+floatY+lift)+'px,'+depth+'px) rotateX('+(-y*12)+'deg) rotateY('+(x*17)+'deg) scale('+scale+')';
+ // Keep the portrait anchored; gaze changes use the expression layers, not frame movement.
+
  if(!reducedMotion&&!faceOverride&&time>nextBlinkAt){
   faceOverride='blink';showFace('blink');
   setTimeout(()=>{

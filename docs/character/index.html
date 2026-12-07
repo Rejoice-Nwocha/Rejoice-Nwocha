@@ -1,504 +1,103 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10091d">
-<title>Rejoice Nwocha / LANI THE DATA WEAPON | Character.EXE</title>
-<meta name="description" content="Meet LANI THE DATA WEAPON: the interactive character identity of Rejoice Nwocha, AI & Data Systems Specialist.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500;1,6..96,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#eee7df">
+<title>Rejoice Nwocha — Lani, the Data Weapon</title>
+<meta name="description" content="Meet Lani, the expressive digital alter ego of Rejoice Nwocha — AI and Data Systems Specialist.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#080912;--panel:#111321;--panel2:#171a2c;--ink:#f8f4ff;--muted:#a8a5ba;--pink:#ed78c6;--cyan:#87e8f2;--violet:#a99aff;--gold:#e8c7a0;--line:#cbbde733;--serif:"Bodoni Moda",Georgia,serif;--sans:"Manrope",Arial,sans-serif;--mono:"DM Mono",monospace;--display:"Orbitron",sans-serif}
+
+:root{color-scheme:light;--page:#eee7df;--paper:#f7f2ec;--ink:#2b2026;--muted:#6c5d63;--line:#d7c9c0;--wine:#784655;--rose:#b77982;--plum:#2b202b;--serif:"Newsreader",Georgia,serif;--sans:"Source Sans 3","Avenir Next",Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;color:var(--ink);font:400 15px/1.7 var(--sans);letter-spacing:.005em;background:radial-gradient(ellipse at 9% 8%,#54294c66,transparent 32%),radial-gradient(ellipse at 86% 20%,#293c6766,transparent 30%),radial-gradient(ellipse at 48% 100%,#30214966,transparent 44%),var(--bg);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,#000,transparent 80%)}
-body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.045;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px,transparent 5px);mix-blend-mode:screen}
-a{color:var(--cyan);text-decoration:none}
-a:hover{color:#fff}
+body{margin:0;min-height:100vh;background:var(--page);color:var(--ink);font:400 16px/1.7 var(--sans);letter-spacing:0;overflow-x:hidden}
+body:before,body:after{display:none!important}
+a{color:var(--wine);text-decoration:none}
+a:hover{color:#4e2d39}
 button{font:inherit;color:inherit;cursor:pointer}
-.shell{width:min(1460px,100%);margin:0 auto;padding:clamp(16px,3vw,42px)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 19px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(115deg,#ffffff0c,#ffffff03);box-shadow:0 18px 55px #0007,inset 0 1px #ffffff1b;backdrop-filter:blur(18px)}
-.brand{font:700 1.02rem var(--display);letter-spacing:.14em;color:#fff;text-shadow:0 0 24px #e879cf66}
-.brand span{color:var(--pink)!important}
-.tag,.eyebrow{margin-top:4px;color:var(--cyan);font:500 .61rem var(--mono);letter-spacing:.17em;text-transform:uppercase}
-.top>a{display:flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #8de8f255;border-radius:30px;color:#daf9ff;font:500 .62rem var(--mono);letter-spacing:.12em;background:#87e8f20a}
-.top>a .medal{width:22px;height:22px;margin:0;border-color:#87e8f288;color:var(--cyan);background:transparent}
-.layout{display:grid;grid-template-columns:minmax(330px,1.04fr) minmax(350px,.96fr);gap:clamp(17px,2.3vw,32px);margin-top:25px;align-items:stretch}
-.panel{position:relative;padding:clamp(19px,2.2vw,29px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#ffffff10,#ffffff04);box-shadow:0 24px 70px #0007,inset 0 1px #ffffff18;backdrop-filter:blur(18px)}
-.panel:before{content:"";position:absolute;inset:7px;border:1px solid #ffffff0c;border-radius:16px;pointer-events:none}
-.stage{height:min(820px,78vw);min-height:620px;position:relative;overflow:hidden;padding:0;border-color:#e5c7e944;background:radial-gradient(ellipse at 50% 20%,#4b395b 0,#1f2035 42%,#0b0d19 85%);box-shadow:0 30px 95px #0009,inset 0 0 100px #d18ad51a;isolation:isolate;perspective:1000px}
-.stage:before{content:"";position:absolute;inset:15px;z-index:3;border:1px solid #e4d5f044;border-radius:15px;pointer-events:none;box-shadow:inset 0 0 55px #c9afff0d}
-.stage:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#06071372 0%,transparent 23%,transparent 63%,#070813e8 100%),linear-gradient(90deg,#0809142b,transparent 23%,transparent 75%,#08091433)}
-.portrait-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;transform-style:preserve-3d}
-.portrait-glow{position:absolute;inset:8% 5% 4%;border-radius:50%;background:radial-gradient(ellipse,#e88acb30 0,transparent 68%);filter:blur(25px);transform:translateZ(-20px)}
-#laniPortrait{position:relative;z-index:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform:translate3d(0,0,0) scale(1.015);transform-origin:50% 60%;filter:drop-shadow(0 22px 45px #02030bc7);transition:transform .38s cubic-bezier(.2,.72,.22,1),filter .35s;will-change:transform}
-.stage.is-gasping #laniPortrait{transform:translate3d(0,-7px,0) scale(1.055);filter:drop-shadow(0 22px 48px #e878ce35) contrast(1.025)}
-.stage.is-delighted #laniPortrait{transform:translate3d(0,-4px,0) scale(1.035);filter:drop-shadow(0 22px 48px #87e8f233)}
-.stage.is-idle #laniPortrait{animation:none}
-.stage-meta{position:absolute;z-index:4;top:28px;left:31px;display:flex;flex-direction:column;gap:5px;pointer-events:none}
-.stage-meta strong{font:500 .63rem var(--mono);letter-spacing:.18em;color:#f4eaff}
-.stage-meta span{font:400 .55rem var(--mono);letter-spacing:.12em;color:#a8a4c1}
-.stage-index{position:absolute;z-index:4;right:30px;top:28px;text-align:right;color:#f0e6ff;font:500 .59rem var(--mono);letter-spacing:.16em;pointer-events:none}
-.stage-index small{display:block;margin-top:5px;color:#9f9cb4;font-size:.53rem}
-.bubble{position:absolute;z-index:5;right:7%;top:12%;max-width:210px;padding:12px 15px;border:1px solid #e6c9e866;border-radius:13px;background:#111323d9;color:#fff7ff;box-shadow:0 12px 42px #02030b88,0 0 28px #e879cf14;backdrop-filter:blur(16px);font:500 .75rem/1.6 var(--sans);pointer-events:none;transition:transform .28s,opacity .28s}
-.bubble:after{content:"";position:absolute;bottom:-7px;left:24px;width:12px;height:12px;transform:rotate(45deg);border-right:1px solid #e6c9e866;border-bottom:1px solid #e6c9e866;background:#111323}
-.status{position:absolute;z-index:5;left:28px;right:28px;bottom:27px;padding:11px 14px;border:1px solid #b3a5cd55;border-radius:11px;background:#090b18d9;color:#d6cde9;backdrop-filter:blur(16px);font:400 .55rem var(--mono);letter-spacing:.1em;pointer-events:none}
-.stage-guide{position:absolute;z-index:4;left:50%;bottom:77px;transform:translateX(-50%);width:max-content;max-width:80%;text-align:center;color:#d4cae5a8;font:400 .48rem var(--mono);letter-spacing:.14em;pointer-events:none}
-.reaction-stamp{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%) scale(.86);padding:10px 16px;border:1px solid #f2d4f0;border-radius:3px;background:#151427cf;color:#fff7ff;font:500 .63rem var(--display);letter-spacing:.18em;opacity:0;pointer-events:none;white-space:nowrap;box-shadow:0 0 35px #e879cf55;backdrop-filter:blur(12px)}
-.stage.is-reacting .reaction-stamp{animation:stampIn 1.5s ease both}
-@keyframes stampIn{0%{opacity:0;transform:translate(-50%,-42%) scale(.84)}18%,72%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-56%) scale(1.04)}}
-.burst{position:absolute;z-index:5;inset:0;pointer-events:none;opacity:0}
-.stage.is-reacting .burst{opacity:1}
-.spark{position:absolute;left:50%;top:48%;width:5px;height:5px;border:1px solid var(--pink);transform:translate(-50%,-50%);box-shadow:0 0 14px var(--pink);animation:sparkOut .9s ease-out both}
-.spark:nth-child(2n){border-color:var(--cyan);box-shadow:0 0 14px var(--cyan)}
-.spark:nth-child(3n){width:3px;height:3px}
-.spark:nth-child(1){--dx:-120px;--dy:-130px}.spark:nth-child(2){--dx:130px;--dy:-100px}.spark:nth-child(3){--dx:175px;--dy:25px}.spark:nth-child(4){--dx:90px;--dy:145px}.spark:nth-child(5){--dx:-120px;--dy:130px}.spark:nth-child(6){--dx:-175px;--dy:20px}.spark:nth-child(7){--dx:15px;--dy:-175px}.spark:nth-child(8){--dx:-20px;--dy:170px}
-@keyframes sparkOut{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.7)}}
-.right{display:flex;flex-direction:column;gap:16px}
-.title{margin:15px 0 17px;font:600 clamp(2.05rem,4.05vw,4.1rem)/1.02 var(--serif);letter-spacing:-.06em;background:linear-gradient(112deg,#fff 5%,#f2c5e6 54%,#a8d6ee 100%);background-clip:text;color:transparent;text-shadow:0 10px 35px #e9a7dd1c;overflow-wrap:anywhere}
-.title .slash{color:var(--cyan)}
-.title .alias{display:block;margin-top:12px;font:600 clamp(.82rem,1.65vw,1.14rem)/1.5 var(--display);letter-spacing:.15em;color:#d8c8ff;text-shadow:0 0 22px #bda7ff55}
-.role{display:inline-flex;padding:8px 13px;border:1px solid #bcdff088;border-radius:3px;background:#87e8f20a;color:#d8f8ff;font:500 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.muted{color:#c5c1d5}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
-.chip{padding:6px 10px;border:1px solid #a69acb55;border-radius:3px;background:#ffffff08;color:#e9e1f7;font:400 .58rem var(--mono);letter-spacing:.055em}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{min-width:0;padding:14px 12px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#ffffff10,#ffffff04);box-shadow:inset 0 1px #ffffff12}
-.stat b{display:block;color:#f4e8ff;font:600 1.55rem var(--serif)}
-.stat span{display:block;margin-top:3px;color:#aaa6bd;font:400 .53rem var(--mono);letter-spacing:.065em;text-transform:uppercase}
-h2{margin:0 0 15px;color:#e8dbff;font:500 .65rem var(--display);letter-spacing:.15em;text-transform:uppercase}
-h2 .hint{font:400 .55rem var(--mono);letter-spacing:.04em;text-transform:none;color:#a7a4ba}
-.achievements{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.achievement{min-width:0;min-height:112px;padding:10px 5px;border:1px solid #c9bbdf44;border-radius:13px;background:linear-gradient(145deg,#ffffff0d,#ffffff03);transition:transform .3s,border-color .3s,box-shadow .3s}
-.achievement:hover,.achievement:focus-within{transform:translateY(-4px);border-color:#dcaee7;box-shadow:0 12px 30px #0006,0 0 20px #e879cf18}
-.achievement button{width:100%;height:100%;border:0;background:transparent;color:#fff6ff}
-.achievement b{display:block;font:500 .62rem var(--mono);letter-spacing:.05em}
-.achievement small{display:block;margin-top:4px;color:#aaa6bd;font-size:.62rem}
-.medal{display:grid;place-items:center;width:35px;height:35px;margin:0 auto 8px;border:1px solid #cdbbe988;border-radius:50%;background:#ffffff08;color:#eacbe9;box-shadow:0 0 18px #d7c1ff22}
-.medal svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.quest{padding:11px 14px;border-left:2px solid var(--pink);border-radius:0 10px 10px 0;background:linear-gradient(90deg,#e879cf14,#ffffff04);color:#eee7fa}
-.quest b{font-size:.78rem;font-weight:700}
-.actions{display:flex;flex-wrap:wrap;gap:9px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border:1px solid #d5a6dc99;border-radius:3px;background:linear-gradient(110deg,#6d3d75,#34445e);box-shadow:0 8px 24px #0005;color:#fff7ff;font:500 .59rem var(--mono);letter-spacing:.045em;transition:transform .22s,box-shadow .22s,filter .22s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px #0007,0 0 20px #e879cf25;filter:brightness(1.14)}
-.btn.secondary{background:#ffffff07;border-color:#c5b6dc66;color:#e5dff2}
-.btn:focus-visible,.achievement button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.ui-icon{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.hint{color:#aaa6bd;font-size:.74rem;line-height:1.6}
-footer{padding:27px 10px 10px;text-align:center;color:#9895ae;font:400 .55rem/2 var(--mono);letter-spacing:.12em;text-transform:uppercase}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.stage{height:min(830px,110vw);min-height:570px}.right{display:grid;grid-template-columns:1fr 1fr}.right>.panel:first-child,.right>.panel:nth-last-child(1){grid-column:1/-1}}
-@media(max-width:620px){.shell{padding:12px}.top{padding:12px 14px;border-radius:13px}.brand{font-size:.82rem}.tag{font-size:.49rem}.layout{margin-top:15px;gap:14px}.stage{height:590px;min-height:0;border-radius:16px}.stage:before{inset:9px}.stage-meta{top:20px;left:21px}.stage-meta strong{font-size:.52rem}.stage-index{top:20px;right:21px;font-size:.48rem}.bubble{top:12%;right:6%;max-width:155px;padding:9px 11px;font-size:.67rem}.stage-guide{bottom:70px;font-size:.42rem}.status{left:17px;right:17px;bottom:17px;font-size:.48rem}.right{display:flex;gap:13px}.panel{padding:17px;border-radius:16px}.title{font-size:clamp(2.05rem,10vw,3.2rem)}.title .alias{font-size:.77rem}.stats{gap:7px}.stat{padding:10px 8px}.stat b{font-size:1.3rem}.stat span{font-size:.46rem}.achievements{gap:7px}.achievement{min-height:105px}.achievement b{font-size:.55rem}.achievement small{font-size:.55rem}.btn{font-size:.53rem;padding:8px 10px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage.is-idle #laniPortrait{animation:none}.spark,.reaction-stamp{animation:none!important}.achievement,.btn,#laniPortrait{transition:none}}
-
-/* LANI / Rejoice signature interface — neo-noir, soft chrome, electric orchid */
-:root{--bg:#070710;--panel:#10111f;--panel2:#17172a;--ink:#fff9ff;--muted:#b3adbf;--pink:#ff63c8;--cyan:#76efff;--violet:#a88cff;--gold:#e5c79c;--line:#d8c6f02d;--serif:"Bodoni Moda",Georgia,serif;--sans:"Space Grotesk",Arial,sans-serif;--mono:"IBM Plex Mono",monospace;--display:"Oxanium",sans-serif}
-body{font-family:var(--sans);font-size:15px;line-height:1.68;letter-spacing:.008em;background:radial-gradient(ellipse at 13% 13%,#74224f66,transparent 34%),radial-gradient(ellipse at 88% 6%,#163b5b77,transparent 34%),radial-gradient(ellipse at 50% 105%,#4b257766,transparent 48%),#070710}
-body:before{opacity:.12;background-image:linear-gradient(#d6c8ff24 1px,transparent 1px),linear-gradient(90deg,#d6c8ff24 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to bottom,#000,transparent 82%)}
-body:after{opacity:.025}
-.shell{width:min(1500px,100%);padding:clamp(14px,3.1vw,44px)}
-.top{position:relative;overflow:hidden;padding:14px 20px;border-radius:4px 18px 4px 18px;border-color:#d8c6f044;background:linear-gradient(100deg,#171324d9,#0b1521ce);box-shadow:0 18px 65px #0009,inset 0 1px #fff2}
-.top:after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--pink),var(--cyan));box-shadow:0 0 22px var(--pink)}
-.brand{font:700 1.04rem var(--display);letter-spacing:.17em;text-shadow:0 0 18px #ff63c855}
-.tag,.eyebrow{font:500 .6rem var(--mono);letter-spacing:.19em;color:var(--cyan)}
-.top>a{border-radius:3px;border-color:#76efff77;background:#76efff0d;font:500 .62rem var(--mono);letter-spacing:.13em}
-.layout{grid-template-columns:minmax(340px,1.08fr) minmax(360px,.92fr);gap:clamp(17px,2.5vw,34px);margin-top:28px}
-.panel{border-radius:5px 22px 5px 22px;border-color:#d3c5e52b;background:linear-gradient(140deg,#171526db,#101422e3 55%,#11101b);box-shadow:0 26px 76px #0008,inset 0 1px #fff2}
-.panel:before{inset:8px;border-radius:3px 15px 3px 15px;border-color:#fff1}
-.stage{height:min(850px,80vw);min-height:650px;border-radius:5px 26px 5px 26px;border:1px solid #ff8cdb77;background:radial-gradient(ellipse at 50% 34%,#744567 0,#342b48 38%,#17192c 69%,#090b14 100%);box-shadow:0 30px 100px #000b,0 0 55px #e55aba1c,inset 0 0 90px #b08aff17;cursor:crosshair}
-.stage:before{inset:13px;border-radius:3px 20px 3px 20px;border-color:#f4d9ef80;box-shadow:inset 0 0 55px #c9afff12}
-.stage:after{background:linear-gradient(180deg,#08091488 0%,transparent 18%,transparent 62%,#070813e8 100%),linear-gradient(90deg,#08091436,transparent 20%,transparent 78%,#08091436)}
-.portrait-wrap{inset:2%;border-radius:3px 22px 3px 22px;overflow:hidden}
-.portrait-wrap:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#090b1644,transparent 18%,transparent 82%,#090b1644),linear-gradient(0deg,#090b16a8,transparent 28%,transparent 76%,#090b1666)}
-.portrait-glow{inset:9% 8% 8%;background:radial-gradient(ellipse,#ff70d333 0,#9e8cff1d 36%,transparent 71%);filter:blur(34px)}
-#laniPortrait{width:100%;height:100%;object-fit:contain;object-position:center bottom;transform-origin:50% 52%;filter:drop-shadow(0 27px 58px #02030be0) saturate(1.06);transition:filter .4s;cursor:crosshair;user-select:none;-webkit-user-drag:none}
-#laniPortrait:focus-visible{outline:2px solid var(--cyan);outline-offset:-8px}
-.stage.is-gasping #laniPortrait{filter:drop-shadow(0 27px 58px #ff63c84d) saturate(1.12) brightness(1.04)}
-.stage.is-delighted #laniPortrait{filter:drop-shadow(0 27px 58px #76efff44) saturate(1.13) brightness(1.035)}
-.portrait-light{position:absolute;inset:-10%;z-index:2;pointer-events:none;opacity:.78;background:radial-gradient(circle at var(--pointer-x,50%) var(--pointer-y,40%),#fff8 0,#ff8bd326 8%,transparent 31%);mix-blend-mode:screen;transition:opacity .4s}
-.stage:hover .portrait-light{opacity:1}
-.orbit-ring{position:absolute;z-index:1;left:50%;top:43%;width:min(76%,500px);aspect-ratio:1;border:1px solid #d4a7e82c;border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg) rotateZ(-18deg);pointer-events:none;box-shadow:0 0 30px #b38dff12,inset 0 0 20px #f26cc412}
-.orbit-ring:before,.orbit-ring:after{content:"";position:absolute;inset:9%;border:1px dashed #76efff34;border-radius:50%}
-.orbit-ring:after{inset:19%;border-style:solid;border-color:#f18aca2c}
-.orbit-ring{animation:orbitPulse 7.5s ease-in-out infinite}
-@keyframes orbitPulse{0%,100%{opacity:.55;filter:brightness(.88);box-shadow:0 0 20px #b38dff0e,inset 0 0 12px #f26cc40d}50%{opacity:1;filter:brightness(1.28);box-shadow:0 0 42px #b38dff25,inset 0 0 28px #f26cc41c}}
-.stage:focus-within .orbit-ring{opacity:1;filter:brightness(1.35)}
-
-.stage-meta{top:32px;left:35px;gap:6px}
-.stage-meta strong{font:600 .65rem var(--mono);letter-spacing:.16em;color:#fff}
-.stage-meta span{font:400 .55rem var(--mono);letter-spacing:.15em;color:#b6b0d0}
-.stage-index{right:34px;top:33px;font:500 .58rem var(--mono);color:#d9d5f1}
-.stage-index small{font:400 .5rem var(--mono);letter-spacing:.13em;color:#91cbd4}
-.bubble{right:6%;top:13%;max-width:220px;padding:13px 16px;border:1px solid #ff91d766;border-radius:4px 15px 4px 15px;background:#100f20dd;box-shadow:0 14px 45px #0009,0 0 30px #ed78c61d;font:500 .78rem/1.58 var(--sans);letter-spacing:.012em}
-.bubble:after{background:#100f20}
-.status{left:30px;right:30px;bottom:28px;padding:12px 15px;border-radius:3px;border-color:#76efff55;background:#080d19e8;color:#d6faff;font:500 .56rem var(--mono);letter-spacing:.095em}
-.stage-guide{bottom:82px;color:#f2dafaaf;font:500 .5rem var(--mono);letter-spacing:.16em}
-.reaction-stamp{border-radius:2px;border-color:#ff9bdd;background:#100c1edb;color:white;font:600 .63rem var(--display);letter-spacing:.2em;box-shadow:0 0 40px #ff63c866}
-.spark{border-color:var(--pink);box-shadow:0 0 18px var(--pink)}
-.right{gap:17px}
-.title{font:600 clamp(2.3rem,4.25vw,4.25rem)/.98 var(--serif);letter-spacing:-.065em;margin:17px 0 19px;background:linear-gradient(105deg,#fff 8%,#f7c8e8 48%,#9de8f1 90%);background-clip:text;color:transparent}
-.title .slash{color:var(--pink)}
-.title .alias{font:600 clamp(.8rem,1.6vw,1.05rem)/1.5 var(--display);letter-spacing:.17em;color:#d4c6ff;text-shadow:0 0 25px #ba95ff5c}
-.role{border-radius:2px;border-color:#76efff70;background:#76efff0d;color:#bffaff;font:500 .62rem var(--mono);letter-spacing:.13em}
-.muted{color:#d0c9dc}
-.chip{border-radius:2px;border-color:#bb9ce64a;background:#ffffff07;color:#efe4f8;font:400 .57rem var(--mono);letter-spacing:.04em}
-.stats{gap:9px}
-.stat{border-radius:3px 12px 3px 12px;border-color:#cbb3e633;background:linear-gradient(145deg,#ffffff0e,#ffffff03)}
-.stat b{color:#ffe7f7;font:600 1.7rem var(--serif)}
-.stat span{font:500 .5rem var(--mono);letter-spacing:.09em;color:#b5afc4}
-h2{color:#f1dcfa;font:600 .65rem var(--display);letter-spacing:.17em}
-h2 .hint{font:400 .53rem var(--mono);color:#b5b0c4}
-.achievement{border-radius:3px 13px 3px 13px;border-color:#c8b1e53b;background:linear-gradient(145deg,#ffffff0b,#ffffff02)}
-.achievement:hover,.achievement:focus-within{border-color:#ff8cda;box-shadow:0 12px 32px #0008,0 0 23px #ff63c81c}
-.achievement b{font:600 .62rem var(--mono);color:#fff}
-.achievement small{color:#b9b1c7;font-family:var(--sans)}
-.medal{border-radius:3px 50% 50%;border-color:#e5b6db88;color:#ffc4ec;background:#ff8bd20d;box-shadow:0 0 22px #ff63c81c}
-.quest{border-left-color:var(--pink);border-radius:0 3px 3px 0;background:linear-gradient(90deg,#ff63c81b,#ffffff04);color:#f1e5f5}
-.btn{border-radius:2px 10px 2px 10px;border-color:#ed8ad58f;background:linear-gradient(110deg,#7d315e,#2d4660);font:600 .58rem var(--mono);letter-spacing:.04em}
-.btn.secondary{border-color:#9d91bf65;background:#ffffff08;color:#eee6fa}
-.btn:hover{box-shadow:0 12px 30px #0008,0 0 22px #ff63c828}
-.hint{color:#b9b2c7}
-footer{font:500 .53rem/2.1 var(--mono);color:#a8a2ba;letter-spacing:.14em}
-@media(max-width:900px){.stage{height:min(840px,112vw);min-height:600px}}
-@media(max-width:620px){.stage{height:610px;min-height:0}.stage-meta{top:23px;left:23px}.stage-index{top:23px;right:23px}.status{left:18px;right:18px;bottom:17px}.title{font-size:clamp(2.2rem,10vw,3.25rem)}}
-@media(hover:none){.stage{cursor:pointer}.portrait-light{opacity:.46}}
-@media(prefers-reduced-motion:reduce){.orbit-ring{animation:none!important}.portrait-light{transition:none}.stage.is-reacting .reaction-stamp,.spark{animation:none!important}}
-
-/* LANI — vintage editorial type with a neo-noir frame */
-:root{--bg:#090811;--panel:#15111d;--panel2:#201728;--ink:#fbf3ed;--muted:#c2b4bd;--pink:#ee8fc0;--cyan:#9edee5;--violet:#b6a0d8;--gold:#e5c29c;--line:#e6c6db30;--serif:"Cormorant Garamond",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--mono:"IBM Plex Mono",monospace;--display:"Cormorant Garamond",Georgia,serif}
-body{font-family:var(--sans);background:radial-gradient(ellipse at 12% 12%,#7a385c44,transparent 35%),radial-gradient(ellipse at 88% 8%,#27485b44,transparent 33%),radial-gradient(ellipse at 50% 104%,#39224172,transparent 48%),#090811}
-body:before{opacity:.09;background-image:linear-gradient(#f7d9e51a 1px,transparent 1px),linear-gradient(90deg,#f7d9e51a 1px,transparent 1px);background-size:58px 58px}
-body:after{opacity:.02}
-.brand{font-family:var(--sans);letter-spacing:.1em}
-.tag,.eyebrow,.stage-meta strong,.stage-meta span,.stage-index,.status,.stage-guide,h2,.chip,.role,.btn,.achievement b,.stat span{font-family:var(--mono)}
-.top{border-radius:4px 18px 4px 18px;border-color:#e5c6dc40;background:linear-gradient(110deg,#201424e8,#101824de)}
-.top:after{background:linear-gradient(var(--pink),var(--cyan))}
-.layout{grid-template-columns:minmax(330px,1.06fr) minmax(350px,.94fr)}
-.panel{border-radius:5px 22px 5px 22px;border-color:#e0c6d52f;background:linear-gradient(145deg,#211728dc,#131522ed 60%,#16111d)}
-.panel:before{border-radius:3px 15px 3px 15px}
-.stage{perspective:1250px;transform-style:preserve-3d;border-color:#e9b8d77a;background:radial-gradient(ellipse at 50% 35%,#76506b 0,#392c43 42%,#171824 76%,#0a0b13 100%);box-shadow:0 34px 105px #000b,0 0 58px #ed8fc01c,inset 0 0 100px #d5a3d41a;cursor:crosshair}
-.stage:before{border-color:#f1d2df7d;box-shadow:inset 0 0 75px #edb8d01c}
-.portrait-wrap{inset:0;overflow:visible;transform-style:preserve-3d;perspective:1250px}
-.portrait-glow{z-index:0;inset:7% 7% 2%;background:radial-gradient(ellipse,#f3a0cb3d 0,#a38bc72a 44%,transparent 72%);filter:blur(32px)}
-.orbit-ring{z-index:1;opacity:.6}
-.portrait-light{z-index:3;opacity:.48;background:radial-gradient(circle at var(--pointer-x,50%) var(--pointer-y,40%),#fff9 0,#f3a0cb30 9%,transparent 36%);mix-blend-mode:screen}
-#laniPortrait{position:relative;z-index:2;display:block;width:100%;height:100%;transform-style:preserve-3d;transform-origin:50% 55%;will-change:transform;filter:drop-shadow(0 32px 55px #020209d9)}
-#laniPortrait:focus-visible{outline:2px solid var(--cyan);outline-offset:-10px}
-.face-layer{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;opacity:0;transition:opacity .18s ease;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.shell{width:min(1320px,100%);margin:0 auto;padding:26px clamp(18px,4vw,54px) 36px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:10px 0 19px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;position:relative}
+.top:after{display:none}
+.masthead{display:flex;flex-direction:column;gap:3px}
+.brand{display:flex;align-items:baseline;gap:9px;color:var(--ink);font:500 2.4rem/.92 var(--serif);letter-spacing:-.045em;text-transform:none;text-shadow:none}
+.brand-flourish{color:var(--wine);font:400 1.1rem var(--serif)}
+.tag{margin:5px 0 0;color:#796970;font:600 .72rem/1.4 var(--sans);letter-spacing:.075em;text-transform:uppercase}
+.top-link{display:inline-flex;align-items:center;gap:8px;padding:8px 0 8px 14px;border:0!important;border-radius:0!important;background:transparent!important;color:var(--wine)!important;font:600 .82rem var(--sans)!important;letter-spacing:.035em!important}
+.top-link .medal{display:none!important}
+.layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:start;gap:clamp(30px,4.6vw,66px);margin-top:clamp(28px,4vw,50px)}
+.panel{position:relative;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+.panel:before{display:none!important}
+.stage{height:min(700px,calc(100vh - 135px));min-height:560px;width:100%;position:sticky;top:22px;padding:0;overflow:hidden;isolation:isolate;perspective:1100px;border:0;border-radius:9px;background:#382a36;box-shadow:0 17px 44px rgba(47,30,40,.13);cursor:default}
+.stage:before,.stage:after{display:none!important}
+.portrait-wrap{position:absolute;inset:0;display:block;overflow:hidden;border-radius:inherit;transform-style:preserve-3d;perspective:1100px;will-change:transform}
+.portrait-wrap:before{display:none!important}
+.portrait-glow{position:absolute;z-index:0;inset:7% 7% 2%;border-radius:50%;background:radial-gradient(ellipse,rgba(211,154,169,.20),transparent 70%);filter:blur(24px);pointer-events:none}
+#laniPortrait{position:relative;z-index:2;display:block;width:100%;height:100%;transform-style:preserve-3d;transform-origin:50% 55%;will-change:transform;filter:drop-shadow(0 20px 34px rgba(16,8,14,.30))}
+#laniPortrait:focus-visible{outline:2px solid #f4d9df;outline-offset:-10px}
+.face-layer{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:0;transition:opacity .25s ease;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .face-layer.is-active{opacity:1}
-.stage.is-gasping #laniPortrait{filter:drop-shadow(0 35px 64px #f06ebd68) saturate(1.12) brightness(1.055)}
-.stage.is-delighted #laniPortrait{filter:drop-shadow(0 34px 60px #89e6f052) saturate(1.12) brightness(1.04)}
-.stage-meta{z-index:5}
-.stage-index{z-index:5}
-.bubble{border-radius:4px 15px 4px 15px;background:#17111fe8;border-color:#edadd36e;font-family:var(--sans);font-size:.78rem;box-shadow:0 15px 48px #0009,0 0 25px #ec8bbd20}
-.bubble:after{background:#17111f}
-.status{z-index:5;border-radius:3px;border-color:#a2dce36a;background:#0e111de8;color:#d7f8f4}
-.stage-guide{z-index:5;color:#f3d9e7bd}
-.title{margin:12px 0 12px;font:600 clamp(2.75rem,5.1vw,5rem)/.91 var(--serif);letter-spacing:-.045em;background:none;color:#fbf0e7;text-shadow:0 10px 42px #e99ac61a;overflow-wrap:anywhere}
-.title .slash{color:#e9a9c9;font-size:.72em;padding-left:.08em}
-.title .alias{display:block;margin-top:9px;font:italic 600 clamp(1.55rem,2.8vw,2.5rem)/1.06 var(--serif);letter-spacing:-.015em;color:#edbfd5;text-shadow:none}
-.role{border-radius:2px;border-color:#9bdce36e;background:#9bdce30c;color:#d7f3f2;font:500 .59rem var(--mono);letter-spacing:.1em}
-.muted{color:#d8cbd3}
-.chip{border-radius:2px;border-color:#d8a7c64b;color:#f3e6eb;background:#fff8}
-h2{font:600 .64rem var(--mono);letter-spacing:.13em;color:#f1dce6}
-h2 .hint{font:400 .52rem var(--mono);color:#bdaeb8}
-.stat{border-radius:3px 12px 3px 12px;border-color:#d8b7d43a;background:linear-gradient(145deg,#ffffff10,#ffffff03)}
-.stat b{font:600 1.9rem var(--serif);color:#f7e6ec}
-.achievement{border-radius:3px 13px 3px 13px;border-color:#d9b7ce40;background:linear-gradient(145deg,#ffffff0c,#ffffff03)}
-.achievement:hover,.achievement:focus-within{border-color:#f0aaca;box-shadow:0 14px 32px #0008,0 0 24px #f08ebc1e}
-.medal{border-radius:3px 50% 50%;border-color:#e7b9d28a;color:#efbdd7}
-.quest{border-left-color:#ee8fbe;background:linear-gradient(90deg,#ee8fbe20,#fff2)}
-.btn{border-radius:3px 10px 3px 10px;border-color:#e6a6c58c;background:linear-gradient(110deg,#70405f,#394c5c)}
-.btn.secondary{border-color:#d0aec65e;background:#ffffff08;color:#f2e5ec}
-footer{color:#c1aebc}
-@media(max-width:900px){.stage{height:min(840px,112vw);min-height:600px}}
-@media(max-width:620px){.title{font-size:clamp(2.55rem,12vw,3.75rem)}.title .alias{font-size:1.68rem}.stage{height:610px}}
-@media(prefers-reduced-motion:reduce){.face-layer{transition:none}.portrait-light{transition:none}}
-
-/* LANI — editorial typography and a more dimensional portrait */
-:root{
-  --serif:"Bodoni Moda",Georgia,serif;
-  --display:"Bodoni Moda",Georgia,serif;
-  --sans:"DM Sans",Arial,sans-serif;
-  --mono:"IBM Plex Mono",monospace;
-  --pink:#c98d9d;
-  --cyan:#d7bea0;
-  --gold:#d8b995;
-  --violet:#b8a0b0;
-}
-.title{
-  margin:14px 0 16px;
-  font:600 clamp(2.85rem,5.05vw,4.9rem)/.96 var(--serif);
-  letter-spacing:-.055em;
-  color:#f7eee7;
-  background:none;
-  -webkit-text-fill-color:currentColor;
-  text-shadow:0 8px 30px #0002;
-  overflow-wrap:anywhere;
-}
-.title .slash{color:#c88f9b;font-size:.68em;padding-left:.08em}
-.title .alias{
-  display:block;
-  margin-top:11px;
-  font:italic 500 clamp(1.65rem,2.85vw,2.45rem)/1.08 var(--serif);
-  letter-spacing:-.025em;
-  color:#d8b2ac;
-  text-shadow:none;
-}
-.role{
-  border-radius:30px;
-  border-color:#d5b9a16b;
-  background:#d5b9a10d;
-  color:#e8d7c7;
-  font:600 .62rem var(--sans);
-  letter-spacing:.105em;
-}
-.muted{color:#d2c4c0;font-family:var(--sans)}
-.chip{
-  border-radius:20px;
-  border-color:#d8b9a14a;
-  background:#fff8;
-  color:#f0e3dc;
-  font:500 .62rem var(--sans);
-  letter-spacing:.015em;
-}
-h2{
-  color:#ead7c8;
-  font:600 .72rem var(--sans);
-  letter-spacing:.12em;
-}
-h2 .hint{font:400 .57rem var(--sans);color:#bcaeaa;letter-spacing:.02em}
-.stat b{font:500 2rem var(--serif);color:#f5e8df}
-.stat span{font:500 .54rem var(--sans);letter-spacing:.075em;color:#c4b4ad}
-.achievement b{font:600 .66rem var(--sans);letter-spacing:.015em}
-.achievement small{font:400 .65rem var(--sans)}
-.btn{
-  border-radius:4px 12px 4px 12px;
-  border-color:#d6a6a77a;
-  background:linear-gradient(110deg,#684457,#394653);
-  font:600 .62rem var(--sans);
-  letter-spacing:.025em;
-}
-.btn.secondary{border-color:#cdb9ae66;background:#ffffff08;color:#f0e5df}
-footer{font-family:var(--sans);font-size:.62rem;letter-spacing:.09em;color:#bcaeb0}
-
-/* Pointer interaction: layered depth, expressive entrance, and a softer frame */
-.stage{
-  overflow:visible;
-  cursor:grab;
-  z-index:1;
-}
-.stage:active{cursor:grabbing}
-.stage:after{border-radius:inherit}
-.portrait-wrap{
-  inset:-2.2% -1.6% -1%;
-  z-index:4;
-  transform-style:preserve-3d;
-}
-#laniPortrait{
-  z-index:4;
-  transform-style:preserve-3d;
-  filter:drop-shadow(0 34px 58px #020209d9);
-}
-.face-layer{transition:opacity .28s cubic-bezier(.2,.7,.25,1)}
-.portrait-light{z-index:5;opacity:.58}
-.stage.is-pointer-present .portrait-glow{
-  opacity:1;
-  filter:blur(38px);
-}
-.stage.is-pointer-present .portrait-light{opacity:.82}
-.stage.is-pointer-present #laniPortrait{
-  filter:drop-shadow(0 38px 66px #020209c9) saturate(1.07);
-}
-.stage.is-gasping #laniPortrait{
-  filter:drop-shadow(0 40px 72px #df9bbd55) saturate(1.13) brightness(1.06);
-}
-.stage.is-delighted #laniPortrait{
-  filter:drop-shadow(0 38px 68px #c5b1a055) saturate(1.1) brightness(1.045);
-}
-@media(max-width:620px){
-  .title{font-size:clamp(2.45rem,11vw,3.6rem)}
-  .title .alias{font-size:1.8rem}
-  .portrait-wrap{inset:-1.2% -1% 0}
-}
-
-
-/* LANI — complete editorial typography system */
-:root{
- --serif:"Bodoni Moda", "Didot", "Times New Roman", serif;
- --display:"Bodoni Moda", "Didot", "Times New Roman", serif;
- --sans:"DM Sans", "Avenir Next", Arial, sans-serif;
- --mono:"DM Sans", "Avenir Next", Arial, sans-serif;
-}
-html,body,button,input,select,textarea{
- font-family:var(--sans);
-}
-body{
- font-size:15px;
- line-height:1.75;
- letter-spacing:-.012em;
-}
-.masthead{display:flex;flex-direction:column;gap:2px}
-.brand{
- display:flex;
- align-items:baseline;
- gap:7px;
- font:italic 600 clamp(2rem,3.4vw,2.75rem)/.9 var(--serif);
- letter-spacing:-.065em;
- text-transform:none;
- color:#fbf0e9;
- text-shadow:0 5px 25px #e99ac61c;
-}
-.brand-flourish{
- display:inline-block;
- color:#d3a0a2;
- font:400 .8em var(--serif);
- transform:translateY(-.08em);
-}
-.tag{
- margin:8px 0 0;
- color:#c7b8b5;
- font:600 .58rem/1.4 var(--sans);
- letter-spacing:.16em;
-}
-.top{
- align-items:center;
- border-radius:5px 22px 5px 22px;
- padding:15px 22px;
- background:linear-gradient(110deg,#241823e8,#101824e8);
-}
-.top-link{
- font:600 .65rem var(--sans)!important;
- letter-spacing:.08em!important;
-}
-.title{
- display:flex;
- flex-direction:column;
- align-items:flex-start;
- gap:0;
- margin:19px 0 18px;
- color:#fbf0e7;
- font-family:var(--serif);
- font-weight:500;
- background:none;
- -webkit-text-fill-color:currentColor;
- text-shadow:0 8px 30px #0002;
- overflow-wrap:normal;
-}
-.title-name,.title-surname{
- display:block;
- font:500 clamp(3.25rem,5.35vw,5.15rem)/.82 var(--serif);
- letter-spacing:-.085em;
- white-space:nowrap;
-}
-.title-surname{position:relative;color:#f4e8e0}
-.title .slash{
- display:inline-block;
- margin-left:7px;
- color:#cb929c;
- font:400 .35em var(--serif);
- vertical-align:top;
- transform:translateY(-.36em);
-}
-.title .alias{
- display:block;
- margin-top:17px;
- font:italic 500 clamp(1.65rem,2.8vw,2.45rem)/1.06 var(--serif);
- letter-spacing:-.035em;
- color:#d9b3ad;
- text-shadow:none;
-}
-.eyebrow{
- color:#d7a9ad;
- font:600 .64rem/1.55 var(--sans);
- letter-spacing:.14em;
-}
-.role{
- border-radius:30px;
- padding:8px 14px;
- font:600 .65rem var(--sans);
- letter-spacing:.09em;
-}
-.muted{
- color:#d2c4c0;
- font:400 .9rem/1.8 var(--sans);
- letter-spacing:-.012em;
-}
-.chips{gap:9px}
-.chip{
- padding:7px 12px;
- border-radius:30px;
- font:500 .64rem var(--sans);
- letter-spacing:0;
-}
-h2{
- color:#ead7c8;
- font:600 .75rem/1.4 var(--sans);
- letter-spacing:.105em;
-}
-h2 .hint{
- font:400 .62rem var(--sans);
- letter-spacing:0;
-}
-.stat b{
- font:500 2.1rem/.95 var(--serif);
- letter-spacing:-.04em;
-}
-.stat span{
- font:600 .57rem/1.45 var(--sans);
- letter-spacing:.08em;
-}
-.achievement b{
- font:600 .68rem var(--sans);
- letter-spacing:0;
-}
-.achievement small{
- font:400 .66rem/1.45 var(--sans);
-}
-.medal{
- color:#e3bfc0;
-}
-.quest{
- font-family:var(--sans);
- line-height:1.5;
-}
-.quest b{
- font:600 .8rem/1.45 var(--sans);
- letter-spacing:-.01em;
-}
-.hint{
- font:400 .74rem/1.65 var(--sans);
- color:#bfb0b1;
-}
-.btn{
- font:600 .65rem var(--sans);
- letter-spacing:.015em;
-}
-.bubble{
- font:500 .82rem/1.65 var(--sans);
- letter-spacing:-.01em;
-}
-.stage-meta strong,.stage-meta span,.stage-index,.stage-index small,.status,.stage-guide{
- font-family:var(--sans);
- letter-spacing:.095em;
-}
-.stage-meta strong{font-weight:700;font-size:.63rem}
-.stage-meta span{font-weight:500;font-size:.56rem}
-.stage-index{font-weight:600;font-size:.58rem}
-.stage-index small{font-weight:400;font-size:.53rem}
-.status{font-weight:600;font-size:.58rem}
-.stage-guide{font-weight:600;font-size:.53rem}
-footer{
- font:500 .62rem/2 var(--sans);
- letter-spacing:.095em;
- color:#bcaeb0;
-}
-@media(max-width:620px){
- .top{padding:13px 15px}
- .brand{font-size:2rem}
- .tag{max-width:225px;font-size:.52rem;letter-spacing:.12em}
- .top-link{font-size:.58rem!important;padding:7px 9px!important}
- .title-name,.title-surname{font-size:clamp(3rem,13.3vw,4rem)}
- .title .alias{font-size:1.8rem}
-}
+.portrait-light{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.20;background:radial-gradient(circle at var(--pointer-x,50%) var(--pointer-y,40%),rgba(255,241,228,.45),transparent 34%);mix-blend-mode:screen;transition:opacity .3s ease}
+.orbit-ring{display:none!important}
+.stage.is-pointer-present .portrait-light{opacity:.38}
+.stage.is-gasping #laniPortrait{filter:drop-shadow(0 24px 40px rgba(192,111,137,.32)) saturate(1.06)}
+.stage.is-delighted #laniPortrait{filter:drop-shadow(0 24px 40px rgba(203,160,139,.28)) saturate(1.06)}
+.stage-meta{position:absolute;z-index:5;top:22px;left:24px;display:flex;flex-direction:column;gap:2px;pointer-events:none}
+.stage-meta strong{color:#fff4ec;font:600 .78rem var(--sans);letter-spacing:.07em}
+.stage-meta span{color:rgba(255,242,235,.77);font:400 .72rem var(--sans);letter-spacing:.02em}
+.stage-index{display:none!important}
+.bubble{position:absolute;z-index:6;right:5%;top:12%;max-width:205px;padding:11px 15px;border:1px solid rgba(80,49,62,.12);border-radius:3px 14px 14px 14px;background:rgba(249,242,234,.96);color:#382631;box-shadow:0 9px 26px rgba(15,8,12,.12);font:500 .86rem/1.5 var(--sans);letter-spacing:0;pointer-events:none;transition:transform .25s,opacity .25s}
+.bubble:after{content:"";position:absolute;bottom:-6px;left:22px;width:10px;height:10px;transform:rotate(45deg);border-right:1px solid rgba(80,49,62,.12);border-bottom:1px solid rgba(80,49,62,.12);background:#f9f2ea}
+.stage-guide{position:absolute;z-index:5;left:24px;bottom:24px;max-width:70%;color:rgba(255,244,235,.84);font:500 .78rem var(--sans);letter-spacing:.015em;pointer-events:none}
+.status,.reaction-stamp,.burst{display:none!important}
+.right{display:flex;flex-direction:column;gap:28px;min-width:0}
+.right>.panel:first-child{padding:4px 0 28px;border-bottom:1px solid var(--line)}
+.eyebrow{margin:0 0 14px;color:var(--wine);font:600 .77rem/1.45 var(--sans);letter-spacing:.065em;text-transform:uppercase}
+.title{display:block;margin:0 0 17px;color:var(--ink);font:500 clamp(3.05rem,4.3vw,4.35rem)/.99 var(--serif);letter-spacing:-.055em;text-shadow:none;background:none;-webkit-text-fill-color:currentColor;overflow-wrap:normal}
+.title-name,.title-surname{display:inline;font:inherit;letter-spacing:inherit;white-space:normal}
+.title .slash{display:inline-block;margin-left:7px;color:var(--wine);font:400 .34em var(--serif);vertical-align:top;transform:translateY(-.32em)}
+.title .alias{display:block;margin-top:12px;color:#96616d;font:italic 400 clamp(1.65rem,2.7vw,2.15rem)/1.12 var(--serif);letter-spacing:-.025em;text-shadow:none}
+.role{display:inline-block;margin:0 0 14px;padding:0 0 4px;border:0;border-bottom:1px solid #b98a8d;border-radius:0;background:transparent;color:#63434e;font:600 .83rem var(--sans);letter-spacing:.045em;text-transform:none}
+.muted{max-width:510px;margin:0;color:var(--muted);font:400 1.03rem/1.65 var(--sans);letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:5px 15px;margin-top:17px}
+.chip{position:relative;padding:0;border:0;border-radius:0;background:transparent;color:#765863;font:600 .83rem var(--sans);letter-spacing:0}
+.chip+.chip:before{content:"·";position:relative;left:-8px;color:#bb9696}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 0 24px;border-bottom:1px solid var(--line)}
+.stat{min-width:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.stat b{display:block;color:var(--ink);font:500 2.55rem/.95 var(--serif);letter-spacing:-.045em}
+.stat span{display:block;margin-top:6px;color:#796971;font:600 .69rem/1.35 var(--sans);letter-spacing:.045em;text-transform:uppercase}
+.right>.panel:nth-child(3),.right>.panel:nth-child(4){padding-top:1px}
+.right>.panel:nth-child(3){padding-bottom:2px}
+.right>.panel:nth-child(4){padding-top:20px;border-top:1px solid var(--line)}
+h2{margin:0 0 15px;color:#402b34;font:500 1.7rem/1.12 var(--serif);letter-spacing:-.025em;text-transform:none}
+h2 .hint{display:inline-block;margin-left:7px;color:#89777b;font:400 .8rem var(--sans);letter-spacing:0;text-transform:none}
+.achievements{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.achievement{min-width:0;min-height:0;padding:12px 8px 10px;border:1px solid #dfd1c8;border-radius:5px;background:rgba(249,244,238,.58);transition:background .2s,border-color .2s}
+.achievement:hover,.achievement:focus-within{transform:none;border-color:#bd9292;background:#f8f2ec;box-shadow:none}
+.achievement button{width:100%;height:100%;padding:0;border:0;background:transparent;color:var(--ink);text-align:center}
+.achievement b{display:block;color:#3e2b33;font:600 .84rem var(--sans);letter-spacing:0}
+.achievement small{display:block;margin-top:3px;color:#796971;font:400 .76rem/1.35 var(--sans)}
+.medal{display:grid;place-items:center;width:32px;height:32px;margin:0 auto 8px;border:1px solid #cbaeb0;border-radius:50%;background:transparent;color:#875561;box-shadow:none}
+.medal svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.right>.panel:nth-child(3)>.hint{margin:10px 0 14px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;border:1px solid #cbb7b0;border-radius:3px;background:transparent;box-shadow:none;color:#4d3540;font:600 .79rem var(--sans);letter-spacing:0;transition:background .18s,border-color .18s,color .18s}
+.btn:hover{transform:none;border-color:#a97b83;background:#e4d6cf;box-shadow:none;filter:none;color:#33212a}
+.btn.secondary{border-color:#d2c3bb;background:transparent;color:#5e4851}
+.btn:focus-visible,.achievement button:focus-visible,a:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.ui-icon{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hint{color:#796971;font:400 .8rem/1.55 var(--sans)}
+.quest{padding:12px 0;border:0;border-bottom:1px solid #ded1c8;border-left:0;border-radius:0;background:transparent;color:var(--ink)}
+.quest:last-of-type{border-bottom:0}
+.quest b{display:block;color:#422d37;font:600 .94rem/1.4 var(--sans)}
+.quest .hint{margin-top:3px;font-size:.81rem}
+.right>.panel:last-child{padding:20px 0 0;border-top:1px solid var(--line)}
+.right>.panel:last-child .muted{max-width:580px}
+.right>.panel:last-child .actions{margin-top:14px}
+footer{margin-top:42px;padding:18px 0 0;border-top:1px solid var(--line);color:#806f75;font:400 .78rem/1.65 var(--sans);letter-spacing:0;text-align:left;text-transform:none}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.stage{height:min(660px,calc(100vh - 145px));min-height:520px}.title{font-size:clamp(2.75rem,5.1vw,3.8rem)}}
+@media(max-width:760px){.shell{padding:18px 20px 30px}.layout{grid-template-columns:1fr;gap:32px;margin-top:26px}.stage{position:relative;top:auto;height:min(720px,115vw);min-height:490px}.right{gap:24px}.right>.panel:first-child{padding-bottom:22px}.right>.panel:nth-child(4),.right>.panel:last-child{padding-top:18px}}
+@media(max-width:520px){.shell{padding:14px 15px 25px}.top{padding:7px 0 14px}.brand{font-size:2rem}.tag{font-size:.62rem;letter-spacing:.045em}.top-link{font-size:.76rem!important}.layout{margin-top:20px;gap:25px}.stage{height:560px;min-height:0;border-radius:7px}.stage-meta{top:17px;left:17px}.stage-meta strong{font-size:.72rem}.stage-meta span{font-size:.66rem}.bubble{top:13%;right:4%;max-width:155px;padding:9px 11px;font-size:.78rem}.stage-guide{left:17px;bottom:18px;font-size:.72rem}.title{font-size:clamp(2.75rem,12vw,3.55rem)}.title .alias{font-size:1.75rem}.muted{font-size:.98rem}.stats{gap:8px;padding-bottom:19px}.stat b{font-size:2.15rem}.stat span{font-size:.59rem}.achievements{gap:7px}.achievement{padding:10px 4px}.achievement b{font-size:.75rem}.achievement small{font-size:.68rem}.actions{gap:7px}.btn{padding:8px 10px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.face-layer,.portrait-light,.btn,.achievement{transition:none!important}}
 
 </style>
 </head><body><main class="shell">
@@ -516,31 +115,31 @@ footer{
 <img class="face-layer" data-face="blink" src="./assets/lani-blink.webp" alt="" aria-hidden="true" draggable="false">
 </div>
 </div>
-<div class="stage-meta"><strong>LANI / CHARACTER 001</strong><span>REJOICE NWOCHA · DIGITAL ALTER EGO</span></div>
-<div class="stage-index">SIGNAL: CONNECTED <small>HUMAN × MACHINE · ALWAYS BECOMING</small></div>
+<div class="stage-meta"><strong>LANI · DIGITAL PORTRAIT</strong><span>A little personality in motion</span></div>
+<div class="stage-index">Always curious <small>A little wonder goes a long way</small></div>
 <div class="bubble" id="speech" aria-live="polite">Oh, there you are. I was waiting for you.</div>
 <div class="reaction-stamp" id="reactionStamp">ACHIEVEMENT UNLOCKED</div>
 <div class="burst" aria-hidden="true"><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i></div>
-<div class="stage-guide" id="portraitHint">MOVE YOUR POINTER · WATCH HER GAZE · TAP TO SAY HELLO</div>
-<div class="status" id="status" role="status">PORTRAIT ONLINE　·　GAZE TRACKING ACTIVE　·　MOOD: CURIOUS</div>
+<div class="stage-guide" id="portraitHint">Move your pointer. She'll follow.</div>
+<div class="status" id="status" role="status">Lani is here, whenever you're ready.</div>
 </section>
 <section class="right">
-<div class="panel"><div class="eyebrow">✧ &nbsp; A CREATIVE MIND IN A DIGITAL WORLD</div><h1 class="title"><span class="title-name">Rejoice</span><span class="title-surname">Nwocha<span class="slash" aria-hidden="true">✦</span></span><span class="alias">Lani, the Data Weapon</span></h1><div class="role">AI &amp; Data Systems Specialist</div><p class="muted">Building intelligent systems, data products and human-centred technology for real-world impact.</p><div class="chips"><span class="chip">AI Systems</span><span class="chip">Data Analytics</span><span class="chip">LLM &amp; Evaluation</span><span class="chip">HealthTech / FemTech</span><span class="chip">Product Building</span></div></div>
-<div class="stats"><div class="stat"><b>07+</b><span>Project missions</span></div><div class="stat"><b>10+</b><span>Tools &amp; stacks</span></div><div class="stat"><b>∞</b><span>Ideas loading</span></div></div>
-<div class="panel"><h2>ACHIEVEMENT GALLERY <span class="hint">(tap a badge)</span></h2><div class="achievements">
+<div class="panel"><div class="eyebrow">A LITTLE CURIOSITY GOES A LONG WAY</div><h1 class="title">Rejoice Nwocha<span class="slash" aria-hidden="true">✦</span><span class="alias">Lani, the Data Weapon</span></h1><div class="role">AI &amp; Data Systems Specialist</div><p class="muted">Building intelligent systems, data products and human-centred technology for real-world impact.</p><div class="chips"><span class="chip">AI Systems</span><span class="chip">Data Analytics</span><span class="chip">LLM &amp; Evaluation</span><span class="chip">HealthTech / FemTech</span><span class="chip">Product Building</span></div></div>
+<div class="stats"><div class="stat"><b>07+</b><span>Projects</span></div><div class="stat"><b>10+</b><span>Tools</span></div><div class="stat"><b>∞</b><span>Possibilities</span></div></div>
+<div class="panel"><h2>A few milestones <span class="hint">· choose one</span></h2><div class="achievements">
 <div class="achievement"><button data-line="ALX Software Engineering — foundation unlocked."><span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 12 5l7 14M8 14h8M4 19h16"/></svg></span><b>ALX</b><small>Software Engineering</small></button></div>
 <div class="achievement"><button data-line="Data Analytics — insight hunter achievement unlocked."><span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 16v-4m4 4V8m4 8v-6m4 6V5"/></svg></span><b>Data Analytics</b><small>Insight hunter</small></button></div>
 <div class="achievement"><button data-line="AI & LLM Systems — curious systems builder achievement unlocked."><span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></span><b>AI &amp; LLM</b><small>Systems explorer</small></button></div>
-</div><p class="hint">Select an achievement to trigger her surprised reaction.</p>
+</div><p class="hint">Choose a milestone and watch her react.</p>
 <div class="actions" style="margin-top:12px" aria-label="Character controls">
-<button class="btn secondary" id="poseSurprise" type="button">Surprise pose</button>
-<button class="btn secondary" id="poseSmile" type="button">Smile</button>
-<button class="btn secondary" id="centerView" type="button">Reset gaze</button>
-<button class="btn secondary" id="autoLook" type="button" aria-pressed="false">Auto-look: off</button><button class="btn secondary" id="speakLani" type="button">Hear LANI speak</button>
+<button class="btn secondary" id="poseSurprise" type="button">Surprise me</button>
+<button class="btn secondary" id="poseSmile" type="button">Show a smile</button>
+<button class="btn secondary" id="centerView" type="button">Centre her gaze</button>
+<button class="btn secondary" id="autoLook" type="button" aria-pressed="false">Look around: off</button><button class="btn secondary" id="speakLani" type="button">Hear Lani speak</button>
 </div></div>
-<div class="panel"><h2>ACTIVE MISSIONS</h2><div class="quest"><b>01 · Renewable Energy Access</b><div class="hint">Data analysis · SDG 7</div></div><div class="quest" style="margin-top:9px"><b>02 · FMCG Sales Intelligence</b><div class="hint">Commercial analytics · BI</div></div><div class="quest" style="margin-top:9px"><b>03 · Care Sister × ACHOT</b><div class="hint">Early-stage prototype · engineering and validation in progress</div></div></div>
-<div class="panel"><h2>CURRENT QUEST</h2><p class="muted">Scaling ACHOT · Strengthening Care Sister · Building in public · Writing and sharing.</p><div class="actions"><button class="btn" id="unlock"><svg viewBox="0 0 24 24" class="ui-icon" aria-hidden="true"><path d="m12 2 1.9 7.1L21 12l-7.1 1.9L12 21l-1.9-7.1L3 12l7.1-2.9L12 2Z"/></svg>Unlock a surprise</button><a class="btn secondary" href="https://github.com/Rejoice-Nwocha">Explore GitHub ↗</a><a class="btn secondary" href="https://rejoice-nwocha.github.io/Rejoice-Nwocha/">Portfolio ↗</a></div><p class="hint">Move your pointer across the portrait, or use ← ↑ ↓ → to guide her gaze. Press 1 for surprise, 2 for smile and 0 to reset. Achievement badges trigger reactions too.</p></div>
-</section></div><footer>LANI THE DATA WEAPON · CHARACTER SELECT · BUILT WITH CURIOSITY ✧<br>Interactive portrait · pointer-reactive light and parallax · tap-to-connect reactions.</footer>
+<div class="panel"><h2>On the desk now</h2><div class="quest"><b>01 · Renewable Energy Access</b><div class="hint">Data analysis · SDG 7</div></div><div class="quest" style="margin-top:9px"><b>02 · FMCG Sales Intelligence</b><div class="hint">Commercial analytics · BI</div></div><div class="quest" style="margin-top:9px"><b>03 · Care Sister × ACHOT</b><div class="hint">Early-stage prototype · engineering and validation in progress</div></div></div>
+<div class="panel"><h2>Currently</h2><p class="muted">Building ACHOT, strengthening Care Sister, exploring new AI systems, and sharing ideas through writing.</p><div class="actions"><button class="btn" id="unlock"><svg viewBox="0 0 24 24" class="ui-icon" aria-hidden="true"><path d="m12 2 1.9 7.1L21 12l-7.1 1.9L12 21l-1.9-7.1L3 12l7.1-2.9L12 2Z"/></svg>A little surprise</button><a class="btn secondary" href="https://github.com/Rejoice-Nwocha">Explore GitHub ↗</a><a class="btn secondary" href="https://rejoice-nwocha.github.io/Rejoice-Nwocha/">Portfolio ↗</a></div><p class="hint">Move your pointer over her portrait or use the arrow keys to guide her gaze. Press 1 for surprise, 2 for a smile and 0 to centre her gaze.</p></div>
+</section></div><footer>Lani is an evolving digital portrait by Rejoice Nwocha. Made with curiosity, code and a little imagination.</footer>
 </main>
 <script>const stage=document.querySelector('.stage');
 const portrait=document.querySelector('#laniPortrait');
@@ -583,7 +182,7 @@ function pointerEnter(event){
  showFace('amazed');
  stage.classList.add('is-pointer-present','is-gasping');
  speech.textContent='Oh! You found me. Come a little closer.';
- status.textContent='VISITOR DETECTED　·　MOOD: AMAZED';
+ status.textContent='Oh, hello — Lani is looking your way.';
  pointerHelloTimer=setTimeout(()=>{
   if(pointerHello&&faceOverride==='amazed'){
    pointerHello=false;
@@ -638,13 +237,13 @@ function react(line,kind='surprised',focusElement=null){
   const sr=stage.getBoundingClientRect(),fr=focusElement.getBoundingClientRect();
   aimAt(clamp(((fr.left+fr.width/2)-(sr.left+sr.width/2))/(sr.width/2),-1,1),clamp(-((fr.top+fr.height/2)-(sr.top+sr.height/2))/(sr.height/2),-1,1));
  }
- status.textContent=kind==='delighted'?'MILESTONE DETECTED　·　MOOD: DELIGHTED':'ACHIEVEMENT DETECTED　·　MOOD: AMAZED';
+ status.textContent=kind==='delighted'?'Lani is delighted by that.':'That caught Lani's attention.';
  reactTimer=setTimeout(()=>{
   faceOverride=null;
   stage.classList.remove('is-reacting','is-gasping','is-delighted');
   updateGaze();
-  speech.textContent='That achievement? We love to see it.';
-  status.textContent='PORTRAIT ONLINE　·　GAZE TRACKING ACTIVE　·　MOOD: CURIOUS';
+  speech.textContent='Now that's worth a smile.';
+  status.textContent='Lani is here, whenever you're ready.';
   if(!autoLook)aimAt(0,0);
  },1900);
 }
@@ -660,7 +259,7 @@ document.querySelector('#centerView').addEventListener('click',()=>{
  toggle.setAttribute('aria-pressed','false');toggle.textContent='Auto-look: off';
  aimAt(0,0);updateGaze();
  speech.textContent='Back to centre. What are we building next?';
- status.textContent='GAZE RESET　·　PORTRAIT CENTRED';
+ status.textContent='Lani is looking straight ahead.';
 });
 document.querySelector('#autoLook').addEventListener('click',event=>{
  autoLook=!autoLook;
@@ -668,7 +267,7 @@ document.querySelector('#autoLook').addEventListener('click',event=>{
  event.currentTarget.textContent='Auto-look: '+(autoLook?'on':'off');
  if(!autoLook)aimAt(0,0);
  speech.textContent=autoLook?'Taking a little look around.':'I’m right here. What’s next?';
- status.textContent=autoLook?'AMBIENT MODE　·　SLOW GAZE ACTIVE':'PORTRAIT ONLINE　·　GAZE TRACKING ACTIVE';
+ status.textContent=autoLook?'Lani is looking around.':'PORTRAIT ONLINE　·　GAZE TRACKING ACTIVE';
 });
 const voiceLine="Hey, I’m Lani. Rejoice Nwocha’s digital alter ego. I love a beautiful idea, a clever system, and a little curiosity. Take your time, darling. There’s plenty to discover.";
 const feminineVoiceNames=/\b(aria|ava|jenny|salli|joanna|michelle|samantha|zira|allison|victoria|kendra|kimberly|tessa|serena|natasha|monica|susan|karen|moira|hazel|libby|olivia|emma|sara)\b/i;
@@ -695,10 +294,10 @@ function speakLani(){
  if(preferred)utterance.voice=preferred;
  utterance.onstart=()=>{
   speech.textContent='Hey, darling. I’m Lani. Welcome in.';
-  status.textContent='VOICE ONLINE　·　WARM, UNHURRIED INTRODUCTION';
+  status.textContent='Lani is speaking.';
  };
  utterance.onend=utterance.onerror=()=>{
-  status.textContent='PORTRAIT ONLINE　·　GAZE TRACKING ACTIVE　·　MOOD: CURIOUS';
+  status.textContent='Lani is here, whenever you're ready.';
  };
  window.speechSynthesis.speak(utterance);
 }

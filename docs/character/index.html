@@ -107,7 +107,7 @@ footer{margin-top:42px;padding:18px 0 0;border-top:1px solid var(--line);color:#
 <div class="portrait-wrap" id="portraitWrap">
 <div class="portrait-glow"></div><div class="orbit-ring" aria-hidden="true"></div><div class="portrait-light" aria-hidden="true"></div>
 <div id="laniPortrait" class="portrait-stack" tabindex="0" role="button" aria-label="Interact with LANI portrait" aria-describedby="portraitHint">
-<img class="face-layer is-active" data-face="front" src="./assets/lani-front.webp" alt="Rejoice Nwocha character portrait, looking forward" fetchpriority="high" draggable="false">
+<img class="face-layer is-active" data-face="front" src="./assets/lani-front.webp" alt="Rejoice Nwocha character portrait, looking forward" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='./assets/lani-portrait.webp';" draggable="false">
 <img class="face-layer" data-face="left" src="./assets/lani-look-left.webp" alt="" aria-hidden="true" draggable="false">
 <img class="face-layer" data-face="right" src="./assets/lani-look-right.webp" alt="" aria-hidden="true" draggable="false">
 <img class="face-layer" data-face="amazed" src="./assets/lani-amazed.webp" alt="" aria-hidden="true" draggable="false">
@@ -246,13 +246,13 @@ function react(line,kind='surprised',focusElement=null){
   const sr=stage.getBoundingClientRect(),fr=focusElement.getBoundingClientRect();
   aimAt(clamp(((fr.left+fr.width/2)-(sr.left+sr.width/2))/(sr.width/2),-1,1),clamp(-((fr.top+fr.height/2)-(sr.top+sr.height/2))/(sr.height/2),-1,1));
  }
- status.textContent=kind==='delighted'?'Lani is delighted by that.':'That caught Lani's attention.';
+ status.textContent=kind==='delighted'?'Lani is delighted by that.':"That caught Lani's attention.";
  reactTimer=setTimeout(()=>{
   faceOverride=null;
   stage.classList.remove('is-reacting','is-gasping','is-delighted');
   updateGaze();
-  speech.textContent='Now that's worth a smile.';
-  status.textContent='Lani is here, whenever you're ready.';
+  speech.textContent="Now that's worth a smile.";
+  status.textContent="Lani is here, whenever you're ready.";
   if(!autoLook)aimAt(0,0);
  },1900);
 }
@@ -302,7 +302,7 @@ function speakLani(){
   status.textContent='Lani is speaking.';
  };
  utterance.onend=utterance.onerror=()=>{
-  status.textContent='Lani is here, whenever you're ready.';
+  status.textContent="Lani is here, whenever you're ready.";
  };
  window.speechSynthesis.speak(utterance);
 }

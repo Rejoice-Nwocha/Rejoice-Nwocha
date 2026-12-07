@@ -99,6 +99,27 @@ footer{margin-top:42px;padding:18px 0 0;border-top:1px solid var(--line);color:#
 @media(max-width:520px){.shell{padding:14px 15px 25px}.top{padding:7px 0 14px}.brand{font-size:2rem}.tag{font-size:.62rem;letter-spacing:.045em}.top-link{font-size:.76rem!important}.layout{margin-top:20px;gap:25px}.stage{height:560px;min-height:0;border-radius:7px}.stage-meta{top:17px;left:17px}.stage-meta strong{font-size:.72rem}.stage-meta span{font-size:.66rem}.bubble{top:13%;right:4%;max-width:155px;padding:9px 11px;font-size:.78rem}.stage-guide{left:17px;bottom:18px;font-size:.72rem}.title{font-size:clamp(2.75rem,12vw,3.55rem)}.title .alias{font-size:1.75rem}.muted{font-size:.98rem}.stats{gap:8px;padding-bottom:19px}.stat b{font-size:2.15rem}.stat span{font-size:.59rem}.achievements{gap:7px}.achievement{padding:10px 4px}.achievement b{font-size:.75rem}.achievement small{font-size:.68rem}.actions{gap:7px}.btn{padding:8px 10px;font-size:.74rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.face-layer,.portrait-light,.btn,.achievement{transition:none!important}}
 
+
+.case-modal[hidden]{display:none!important}
+.case-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:clamp(12px,3vw,30px)}
+.case-backdrop{position:absolute;inset:0;background:rgba(40,27,34,.68);backdrop-filter:blur(7px)}
+.case-dialog{position:relative;width:min(860px,100%);max-height:min(88vh,920px);overflow:auto;padding:clamp(23px,4vw,46px);border:1px solid #d8c7bd;border-radius:7px;background:var(--paper);color:var(--ink);box-shadow:0 28px 90px rgba(29,17,24,.28);outline:none}
+.case-dialog:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
+.case-close{position:absolute;top:18px;right:20px;display:flex;align-items:center;gap:8px;padding:5px 0;border:0;border-bottom:1px solid #cdb9b1;background:transparent;color:#60434e;font:600 .78rem var(--sans);cursor:pointer}
+.case-close span{font:400 1.25rem var(--serif)}
+.case-kicker{margin:0 70px 13px 0;color:var(--wine);font:600 .74rem var(--sans);letter-spacing:.09em;text-transform:uppercase}
+.case-title{max-width:650px;margin:0 0 12px;color:var(--ink);font:500 clamp(2rem,4.5vw,3.25rem)/1.04 var(--serif);letter-spacing:-.035em}
+.case-intro{max-width:700px;margin:0;color:#63545a;font:400 1.02rem/1.7 var(--sans)}
+.case-columns{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,42px);margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.case-section h4,.case-connection h4{margin:0 0 12px;color:#4b303b;font:500 1.35rem/1.15 var(--serif)}
+.case-section ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.case-section li{position:relative;padding-left:17px;color:#65565c;font:400 .91rem/1.58 var(--sans)}
+.case-section li:before{content:"";position:absolute;top:.68em;left:0;width:6px;height:6px;border-radius:50%;background:#a87680}
+.case-connection{margin-top:27px;padding-top:21px;border-top:1px solid var(--line)}
+.case-connection p{max-width:740px;margin:0;color:#65565c;font:400 .94rem/1.65 var(--sans)}
+@media(max-width:620px){.case-modal{padding:10px}.case-dialog{max-height:92vh;padding:27px 20px 24px}.case-close{top:14px;right:16px}.case-kicker{margin-top:20px}.case-columns{grid-template-columns:1fr;gap:21px;margin-top:23px;padding-top:20px}.case-section h4,.case-connection h4{font-size:1.22rem}.case-section li{font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){.case-backdrop{backdrop-filter:none}}
+
 </style>
 </head><body><main class="shell">
 <header class="top"><div class="masthead"><div class="brand">Lani<span class="brand-flourish" aria-hidden="true">✦</span></div><div class="tag">REJOICE NWOCHA <span aria-hidden="true">·</span> THE HUMAN BEHIND THE SYSTEMS</div></div><a class="top-link" href="https://github.com/Rejoice-Nwocha"><svg class="medal" style="display:inline-grid;width:22px;height:22px;margin:0 6px 0 0;vertical-align:middle" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6H4V5h6"/></svg>VISIT GITHUB</a></header>
@@ -126,11 +147,11 @@ footer{margin-top:42px;padding:18px 0 0;border-top:1px solid var(--line);color:#
 <section class="right">
 <div class="panel"><div class="eyebrow">A LITTLE CURIOSITY GOES A LONG WAY</div><h1 class="title">Rejoice Nwocha<span class="slash" aria-hidden="true">✦</span><span class="alias">Lani, the Data Weapon</span></h1><div class="role">AI &amp; Data Systems Specialist</div><p class="muted">Building intelligent systems, data products and human-centred technology for real-world impact.</p><div class="chips"><span class="chip">AI Systems</span><span class="chip">Data Analytics</span><span class="chip">LLM &amp; Evaluation</span><span class="chip">HealthTech / FemTech</span><span class="chip">Product Building</span></div></div>
 <div class="stats"><div class="stat"><b>07+</b><span>Projects</span></div><div class="stat"><b>10+</b><span>Tools</span></div><div class="stat"><b>∞</b><span>Possibilities</span></div></div>
-<div class="panel"><h2>A few milestones <span class="hint">· choose one</span></h2><div class="achievements">
-<div class="achievement"><button data-line="ALX Software Engineering — foundation unlocked."><span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 12 5l7 14M8 14h8M4 19h16"/></svg></span><b>ALX</b><small>Software Engineering</small></button></div>
-<div class="achievement"><button data-line="Data Analytics — insight hunter achievement unlocked."><span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 16v-4m4 4V8m4 8v-6m4 6V5"/></svg></span><b>Data Analytics</b><small>Insight hunter</small></button></div>
-<div class="achievement"><button data-line="AI & LLM Systems — curious systems builder achievement unlocked."><span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></span><b>AI &amp; LLM</b><small>Systems explorer</small></button></div>
-</div><p class="hint">Choose a milestone and watch her react.</p>
+<div class="panel"><h2>A few disciplines <span class="hint">· open a story</span></h2><div class="achievements">
+<div class="achievement"><button type="button" data-case="software" aria-haspopup="dialog" aria-controls="achievementDialog"><span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 12 5l7 14M8 14h8M4 19h16"/></svg></span><b>ALX</b><small>Software Engineering</small></button></div>
+<div class="achievement"><button type="button" data-case="data" aria-haspopup="dialog" aria-controls="achievementDialog"><span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 16v-4m4 4V8m4 8v-6m4 6V5"/></svg></span><b>Data Analysis</b><small>Business Intelligence</small></button></div>
+<div class="achievement"><button type="button" data-case="ai" aria-haspopup="dialog" aria-controls="achievementDialog"><span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></span><b>AI &amp; LLM</b><small>AI Engineering</small></button></div>
+</div><p class="hint">Explore what the work involves and how it helps organisations.</p>
 <div class="actions" style="margin-top:12px" aria-label="Character controls">
 <button class="btn secondary" id="poseSurprise" type="button">Surprise me</button>
 <button class="btn secondary" id="poseSmile" type="button">Show a smile</button>
@@ -139,7 +160,31 @@ footer{margin-top:42px;padding:18px 0 0;border-top:1px solid var(--line);color:#
 </div></div>
 <div class="panel"><h2>On the desk now</h2><div class="quest"><b>01 · Renewable Energy Access</b><div class="hint">Data analysis · SDG 7</div></div><div class="quest" style="margin-top:9px"><b>02 · FMCG Sales Intelligence</b><div class="hint">Commercial analytics · BI</div></div><div class="quest" style="margin-top:9px"><b>03 · Care Sister × ACHOT</b><div class="hint">Early-stage prototype · engineering and validation in progress</div></div></div>
 <div class="panel"><h2>Currently</h2><p class="muted">Building ACHOT, strengthening Care Sister, exploring new AI systems, and sharing ideas through writing.</p><div class="actions"><button class="btn" id="unlock"><svg viewBox="0 0 24 24" class="ui-icon" aria-hidden="true"><path d="m12 2 1.9 7.1L21 12l-7.1 1.9L12 21l-1.9-7.1L3 12l7.1-2.9L12 2Z"/></svg>A little surprise</button><a class="btn secondary" href="https://github.com/Rejoice-Nwocha">Explore GitHub ↗</a><a class="btn secondary" href="https://rejoice-nwocha.github.io/Rejoice-Nwocha/">Portfolio ↗</a></div><p class="hint">Move your pointer over her portrait or use the arrow keys to guide her gaze. Press 1 for surprise, 2 for a smile and 0 to centre her gaze.</p></div>
-</section></div><footer>Lani is an evolving digital portrait by Rejoice Nwocha. Made with curiosity, code and a little imagination.</footer>
+</section></div>
+<div class="case-modal" id="achievementDialog" hidden>
+ <div class="case-backdrop" aria-hidden="true"></div>
+ <section class="case-dialog" role="dialog" aria-modal="true" aria-labelledby="caseTitle" aria-describedby="caseIntro" tabindex="-1">
+  <button class="case-close" id="closeAchievement" type="button" aria-label="Close details">Close <span aria-hidden="true">×</span></button>
+  <p class="case-kicker" id="caseKicker">A closer look</p>
+  <h3 class="case-title" id="caseTitle">The work behind the discipline</h3>
+  <p class="case-intro" id="caseIntro"></p>
+  <div class="case-columns">
+   <div class="case-section">
+    <h4>What the work involves</h4>
+    <ul id="caseWork"></ul>
+   </div>
+   <div class="case-section">
+    <h4>How it transforms a company</h4>
+    <ul id="caseImpact"></ul>
+   </div>
+  </div>
+  <div class="case-connection">
+   <h4>Where this connects to my work</h4>
+   <p id="caseConnection"></p>
+  </div>
+ </section>
+</div>
+<footer>Lani is an evolving digital portrait by Rejoice Nwocha. Made with curiosity, code and a little imagination.</footer>
 </main>
 <script>const stage=document.querySelector('.stage');
 const portrait=document.querySelector('#laniPortrait');
@@ -256,8 +301,116 @@ function react(line,kind='surprised',focusElement=null){
   if(!autoLook)aimAt(0,0);
  },1900);
 }
-document.querySelectorAll('.achievement button').forEach(button=>{
- button.addEventListener('click',()=>react(button.dataset.line,'surprised',button));
+const caseStudies={
+ software:{
+  kicker:'ALX · SOFTWARE ENGINEERING',
+  title:'Turning a need into working software',
+  intro:'Software engineering is the practice of designing, building and maintaining the systems people and organisations rely on. It connects a real problem to a dependable digital product.',
+  work:[
+   'Understand the problem, the people using the product and the business rules before choosing a technical solution.',
+   'Design how the application, data, APIs and user interface fit together.',
+   'Write and maintain code, test expected behaviour, investigate bugs and review changes.',
+   'Connect services and databases, manage versions and prepare software for reliable deployment.'
+  ],
+  impact:[
+   'Replace scattered manual steps with a consistent workflow that people can actually use.',
+   'Connect teams, information and services so work does not depend on repeated copying or disconnected tools.',
+   'Improve reliability, traceability and maintainability as the organisation grows.',
+   'Create a foundation on which new features and services can be added safely.'
+  ],
+  connection:'The ALX Software Engineering programme is part of Rejoice’s technical foundation. The same engineering thinking appears in her Care Sister work, including Flask services, webhook handling and API integrations.'
+ },
+ data:{
+  kicker:'DATA ANALYSIS · BUSINESS INTELLIGENCE',
+  title:'Turning business data into better decisions',
+  intro:'Data analysts help an organisation understand what is happening, why it is happening and where to act next. Their job is not just to make charts; it is to make evidence useful.',
+  work:[
+   'Translate a business question into measurable questions and clear KPIs.',
+   'Collect, clean, join and validate data from spreadsheets, databases and operational systems.',
+   'Use tools such as SQL, Excel, Python and Power Query to explore patterns and investigate performance.',
+   'Build dashboards and reports, explain what the numbers mean and communicate limitations clearly.'
+  ],
+  impact:[
+   'Give leaders a clearer view of revenue, costs, customers, products and operational performance.',
+   'Reveal trends, bottlenecks, unusual changes and possible sources of waste or lost revenue.',
+   'Help teams compare results over time and see whether a decision or intervention is working.',
+   'Replace guesswork with a shared, measurable basis for prioritising resources.'
+  ],
+  connection:'This connects directly to Rejoice’s FMCG analysis, Renewable Energy dashboard and Postnatal Care Coverage work: different sectors, the same goal of turning complex datasets into information people can act on.'
+ },
+ ai:{
+  kicker:'AI & LLM ENGINEERING',
+  title:'Turning AI capability into useful systems',
+  intro:'AI engineering moves beyond experimenting with a model. It is the work of integrating AI into a product or business process so that it is useful, measurable, safe and dependable.',
+  work:[
+   'Identify a task where AI can genuinely help, then define what a good result should look like.',
+   'Prepare trusted information for the system to use, including retrieval and grounding where appropriate.',
+   'Connect models to applications, APIs, tools and workflows so they can support real tasks.',
+   'Evaluate response quality, accuracy, consistency, latency, cost and safety; improve the system when it fails.',
+   'Design human review, fallback paths and clear escalation for sensitive or uncertain situations.'
+  ],
+  impact:[
+   'Make organisational knowledge easier for employees or customers to find and use.',
+   'Support repetitive work such as drafting, summarising, information retrieval and first-line assistance.',
+   'Help teams respond more consistently while keeping people responsible for important decisions.',
+   'Turn an isolated AI demonstration into a system whose quality, cost and business value can be monitored.'
+  ],
+  connection:'Rejoice’s AI and LLM interests include chatbot systems, model evaluation and the Care Sister concept. Her focus is on practical usefulness, responsible responses, accessibility and designing for people with limited connectivity—not simply adding a chatbot for its own sake.'
+ }
+};
+const caseModal=document.querySelector('#achievementDialog');
+const caseDialog=caseModal.querySelector('.case-dialog');
+const caseClose=document.querySelector('#closeAchievement');
+const caseKicker=document.querySelector('#caseKicker');
+const caseTitle=document.querySelector('#caseTitle');
+const caseIntro=document.querySelector('#caseIntro');
+const caseWork=document.querySelector('#caseWork');
+const caseImpact=document.querySelector('#caseImpact');
+const caseConnection=document.querySelector('#caseConnection');
+let focusBeforeCase=null;
+function fillCaseList(listElement,items){
+ listElement.replaceChildren();
+ items.forEach(item=>{
+  const li=document.createElement('li');
+  li.textContent=item;
+  listElement.appendChild(li);
+ });
+}
+function openCaseStudy(key){
+ const item=caseStudies[key];
+ if(!item)return;
+ focusBeforeCase=document.activeElement;
+ caseKicker.textContent=item.kicker;
+ caseTitle.textContent=item.title;
+ caseIntro.textContent=item.intro;
+ fillCaseList(caseWork,item.work);
+ fillCaseList(caseImpact,item.impact);
+ caseConnection.textContent=item.connection;
+ caseModal.hidden=false;
+ document.body.style.overflow='hidden';
+ caseClose.focus();
+}
+function closeCaseStudy(){
+ if(caseModal.hidden)return;
+ caseModal.hidden=true;
+ document.body.style.overflow='';
+ if(focusBeforeCase&&typeof focusBeforeCase.focus==='function')focusBeforeCase.focus();
+}
+document.querySelectorAll('.achievement button[data-case]').forEach(button=>{
+ button.addEventListener('click',()=>openCaseStudy(button.dataset.case));
+});
+caseClose.addEventListener('click',closeCaseStudy);
+caseModal.addEventListener('click',event=>{
+ if(event.target===caseModal||event.target.classList.contains('case-backdrop'))closeCaseStudy();
+});
+caseDialog.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){event.preventDefault();closeCaseStudy();return;}
+ if(event.key!=='Tab')return;
+ const focusable=[...caseDialog.querySelectorAll('button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')];
+ if(!focusable.length)return;
+ const first=focusable[0],last=focusable[focusable.length-1];
+ if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+ else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
 });
 document.querySelector('#poseSurprise').addEventListener('click',()=>react('Wait—what? That is incredible.','surprised'));
 document.querySelector('#poseSmile').addEventListener('click',()=>react('Mmm. We do love a little progress.','delighted'));

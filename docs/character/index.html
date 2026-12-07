@@ -27,9 +27,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:start;gap:clamp(30px,4.6vw,66px);margin-top:clamp(28px,4vw,50px)}
 .panel{position:relative;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
 .panel:before{display:none!important}
-.stage{height:min(700px,calc(100vh - 135px));min-height:560px;width:100%;position:sticky;top:22px;padding:0;overflow:hidden;isolation:isolate;perspective:1100px;border:0;border-radius:9px;background:#382a36;box-shadow:0 17px 44px rgba(47,30,40,.13);cursor:default}
+.stage{height:min(700px,calc(100vh - 135px));min-height:560px;width:100%;position:sticky;top:22px;z-index:2;padding:0;overflow:visible;isolation:isolate;perspective:1100px;border:0;border-radius:9px;background:#382a36;box-shadow:0 17px 44px rgba(47,30,40,.13);cursor:default}
 .stage:before,.stage:after{display:none!important}
-.portrait-wrap{position:absolute;inset:0;display:block;overflow:hidden;border-radius:inherit;transform-style:preserve-3d;perspective:1100px;will-change:transform}
+.portrait-wrap{position:absolute;inset:0;display:block;overflow:visible;border-radius:inherit;transform-style:preserve-3d;perspective:1100px;will-change:transform}
 .portrait-wrap:before{display:none!important}
 .portrait-glow{position:absolute;z-index:0;inset:7% 7% 2%;border-radius:50%;background:radial-gradient(ellipse,rgba(211,154,169,.20),transparent 70%);filter:blur(24px);pointer-events:none}
 #laniPortrait{position:relative;z-index:2;display:block;width:100%;height:100%;transform-style:preserve-3d;transform-origin:50% 55%;will-change:transform;filter:drop-shadow(0 20px 34px rgba(16,8,14,.30))}
@@ -95,7 +95,7 @@ h2 .hint{display:inline-block;margin-left:7px;color:#89777b;font:400 .8rem var(-
 .right>.panel:last-child .actions{margin-top:14px}
 footer{margin-top:42px;padding:18px 0 0;border-top:1px solid var(--line);color:#806f75;font:400 .78rem/1.65 var(--sans);letter-spacing:0;text-align:left;text-transform:none}
 @media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.stage{height:min(660px,calc(100vh - 145px));min-height:520px}.title{font-size:clamp(2.75rem,5.1vw,3.8rem)}}
-@media(max-width:760px){.shell{padding:18px 20px 30px}.layout{grid-template-columns:1fr;gap:32px;margin-top:26px}.stage{position:relative;top:auto;height:min(720px,115vw);min-height:490px}.right{gap:24px}.right>.panel:first-child{padding-bottom:22px}.right>.panel:nth-child(4),.right>.panel:last-child{padding-top:18px}}
+@media(max-width:760px){.shell{padding:18px 20px 30px}.layout{grid-template-columns:1fr;gap:32px;margin-top:26px}.stage{position:relative;top:auto;z-index:auto;height:min(720px,115vw);min-height:490px;overflow:hidden}.portrait-wrap{overflow:hidden}.right{gap:24px}.right>.panel:first-child{padding-bottom:22px}.right>.panel:nth-child(4),.right>.panel:last-child{padding-top:18px}}
 @media(max-width:520px){.shell{padding:14px 15px 25px}.top{padding:7px 0 14px}.brand{font-size:2rem}.tag{font-size:.62rem;letter-spacing:.045em}.top-link{font-size:.76rem!important}.layout{margin-top:20px;gap:25px}.stage{height:560px;min-height:0;border-radius:7px}.stage-meta{top:17px;left:17px}.stage-meta strong{font-size:.72rem}.stage-meta span{font-size:.66rem}.bubble{top:13%;right:4%;max-width:155px;padding:9px 11px;font-size:.78rem}.stage-guide{left:17px;bottom:18px;font-size:.72rem}.title{font-size:clamp(2.75rem,12vw,3.55rem)}.title .alias{font-size:1.75rem}.muted{font-size:.98rem}.stats{gap:8px;padding-bottom:19px}.stat b{font-size:2.15rem}.stat span{font-size:.59rem}.achievements{gap:7px}.achievement{padding:10px 4px}.achievement b{font-size:.75rem}.achievement small{font-size:.68rem}.actions{gap:7px}.btn{padding:8px 10px;font-size:.74rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.face-layer,.portrait-light,.btn,.achievement{transition:none!important}}
 
@@ -151,13 +151,22 @@ const reactionStamp=document.querySelector('#reactionStamp');
 const target={x:0,y:0},current={x:0,y:0};
 let autoLook=false,reactTimer=null,raf=0,lastTime=0,nextBlinkAt=0,faceOverride=null,pointerInside=false,pointerHello=false,pointerHelloTimer=null;
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const autoLookButton=document.querySelector('#autoLook');
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+function setAutoLook(enabled){
+ autoLook=Boolean(enabled);
+ autoLookButton.setAttribute('aria-pressed',String(autoLook));
+ autoLookButton.textContent='Look around: '+(autoLook?'on':'off');
+}
 function showFace(name){
  const chosen=faceLayers.find(img=>img.dataset.face===name)||faceLayers[0];
  faceLayers.forEach(img=>img.classList.toggle('is-active',img===chosen));
  portrait.dataset.face=name;
 }
-function aimAt(x,y){target.x=clamp(x,-1,1);target.y=clamp(y,-1,1)}
+function aimAt(x,y){
+ target.x=clamp(x,-1,1);target.y=clamp(y,-1,1);
+ if(reducedMotion){current.x=target.x;current.y=target.y;updateGaze()}
+ }
 function updateGaze(){
  if(faceOverride)return;
  const x=current.x;
@@ -253,21 +262,17 @@ document.querySelectorAll('.achievement button').forEach(button=>{
 document.querySelector('#poseSurprise').addEventListener('click',()=>react('Wait—what? That is incredible.','surprised'));
 document.querySelector('#poseSmile').addEventListener('click',()=>react('Mmm. We do love a little progress.','delighted'));
 document.querySelector('#centerView').addEventListener('click',()=>{
- autoLook=false;faceOverride=null;clearTimeout(reactTimer);
+ setAutoLook(false);faceOverride=null;clearTimeout(reactTimer);
  stage.classList.remove('is-reacting','is-gasping','is-delighted');
- const toggle=document.querySelector('#autoLook');
- toggle.setAttribute('aria-pressed','false');toggle.textContent='Auto-look: off';
  aimAt(0,0);updateGaze();
  speech.textContent='Back to centre. What are we building next?';
  status.textContent='Lani is looking straight ahead.';
 });
-document.querySelector('#autoLook').addEventListener('click',event=>{
- autoLook=!autoLook;
- event.currentTarget.setAttribute('aria-pressed',String(autoLook));
- event.currentTarget.textContent='Auto-look: '+(autoLook?'on':'off');
+autoLookButton.addEventListener('click',()=>{
+ setAutoLook(!autoLook);
  if(!autoLook)aimAt(0,0);
  speech.textContent=autoLook?'Taking a little look around.':'I’m right here. What’s next?';
- status.textContent=autoLook?'Lani is looking around.':'PORTRAIT ONLINE　·　GAZE TRACKING ACTIVE';
+ status.textContent=autoLook?'Lani is looking around.':'Lani is here, whenever you’re ready.';
 });
 const voiceLine="Hey, I’m Lani. Rejoice Nwocha’s digital alter ego. I love a beautiful idea, a clever system, and a little curiosity. Take your time, darling. There’s plenty to discover.";
 const feminineVoiceNames=/\b(aria|ava|jenny|salli|joanna|michelle|samantha|zira|allison|victoria|kendra|kimberly|tessa|serena|natasha|monica|susan|karen|moira|hazel|libby|olivia|emma|sara)\b/i;
@@ -304,9 +309,9 @@ function speakLani(){
 document.querySelector('#speakLani').addEventListener('click',speakLani);
 document.querySelector('#unlock').addEventListener('click',event=>react('Wait—new quest energy. Achievement unlocked.','delighted',event.currentTarget));
 window.addEventListener('keydown',event=>{
- if(event.target instanceof HTMLInputElement||event.target instanceof HTMLTextAreaElement||event.target instanceof HTMLSelectElement)return;
+ if(event.target!==document.body&&event.target!==portrait)return;
  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)){
-  event.preventDefault();autoLook=false;
+  event.preventDefault();setAutoLook(false);
   const dx=event.key==='ArrowLeft'?-0.28:event.key==='ArrowRight'?0.28:0;
   const dy=event.key==='ArrowUp'?0.22:event.key==='ArrowDown'?-0.22:0;
   aimAt(current.x+dx,current.y+dy);
@@ -314,7 +319,7 @@ window.addEventListener('keydown',event=>{
  }else if(event.key==='1')react('Wait—what? That is incredible.','surprised');
  else if(event.key==='2')react('Mmm. We do love a little progress.','delighted');
  else if(event.key==='0'){
-  autoLook=false;faceOverride=null;clearTimeout(reactTimer);aimAt(0,0);
+  setAutoLook(false);faceOverride=null;clearTimeout(reactTimer);aimAt(0,0);
   stage.classList.remove('is-reacting','is-gasping','is-delighted');updateGaze();
   speech.textContent='Gaze reset. Ready for the next mission.';
  }

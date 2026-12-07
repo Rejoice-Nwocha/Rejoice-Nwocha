@@ -4,9 +4,8 @@
 <meta name="theme-color" content="#10091d">
 <title>Rejoice Nwocha / LANI THE DATA WEAPON | Character.EXE</title>
 <meta name="description" content="Meet LANI THE DATA WEAPON: the interactive character identity of Rejoice Nwocha, AI & Data Systems Specialist.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,500;1,6..96,600&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700&display=swap');
 :root{color-scheme:dark;--bg:#080912;--panel:#111321;--panel2:#171a2c;--ink:#f8f4ff;--muted:#a8a5ba;--pink:#ed78c6;--cyan:#87e8f2;--violet:#a99aff;--gold:#e8c7a0;--line:#cbbde733;--serif:"Bodoni Moda",Georgia,serif;--sans:"Manrope",Arial,sans-serif;--mono:"DM Mono",monospace;--display:"Orbitron",sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -213,6 +212,114 @@ footer{color:#c1aebc}
 @media(max-width:900px){.stage{height:min(840px,112vw);min-height:600px}}
 @media(max-width:620px){.title{font-size:clamp(2.55rem,12vw,3.75rem)}.title .alias{font-size:1.68rem}.stage{height:610px}}
 @media(prefers-reduced-motion:reduce){.face-layer{transition:none}.portrait-light{transition:none}}
+
+/* LANI — editorial typography and a more dimensional portrait */
+:root{
+  --serif:"Bodoni Moda",Georgia,serif;
+  --display:"Bodoni Moda",Georgia,serif;
+  --sans:"DM Sans",Arial,sans-serif;
+  --mono:"IBM Plex Mono",monospace;
+  --pink:#c98d9d;
+  --cyan:#d7bea0;
+  --gold:#d8b995;
+  --violet:#b8a0b0;
+}
+.title{
+  margin:14px 0 16px;
+  font:600 clamp(2.85rem,5.05vw,4.9rem)/.96 var(--serif);
+  letter-spacing:-.055em;
+  color:#f7eee7;
+  background:none;
+  -webkit-text-fill-color:currentColor;
+  text-shadow:0 8px 30px #0002;
+  overflow-wrap:anywhere;
+}
+.title .slash{color:#c88f9b;font-size:.68em;padding-left:.08em}
+.title .alias{
+  display:block;
+  margin-top:11px;
+  font:italic 500 clamp(1.65rem,2.85vw,2.45rem)/1.08 var(--serif);
+  letter-spacing:-.025em;
+  color:#d8b2ac;
+  text-shadow:none;
+}
+.role{
+  border-radius:30px;
+  border-color:#d5b9a16b;
+  background:#d5b9a10d;
+  color:#e8d7c7;
+  font:600 .62rem var(--sans);
+  letter-spacing:.105em;
+}
+.muted{color:#d2c4c0;font-family:var(--sans)}
+.chip{
+  border-radius:20px;
+  border-color:#d8b9a14a;
+  background:#fff8;
+  color:#f0e3dc;
+  font:500 .62rem var(--sans);
+  letter-spacing:.015em;
+}
+h2{
+  color:#ead7c8;
+  font:600 .72rem var(--sans);
+  letter-spacing:.12em;
+}
+h2 .hint{font:400 .57rem var(--sans);color:#bcaeaa;letter-spacing:.02em}
+.stat b{font:500 2rem var(--serif);color:#f5e8df}
+.stat span{font:500 .54rem var(--sans);letter-spacing:.075em;color:#c4b4ad}
+.achievement b{font:600 .66rem var(--sans);letter-spacing:.015em}
+.achievement small{font:400 .65rem var(--sans)}
+.btn{
+  border-radius:4px 12px 4px 12px;
+  border-color:#d6a6a77a;
+  background:linear-gradient(110deg,#684457,#394653);
+  font:600 .62rem var(--sans);
+  letter-spacing:.025em;
+}
+.btn.secondary{border-color:#cdb9ae66;background:#ffffff08;color:#f0e5df}
+footer{font-family:var(--sans);font-size:.62rem;letter-spacing:.09em;color:#bcaeb0}
+
+/* Pointer interaction: layered depth, expressive entrance, and a softer frame */
+.stage{
+  overflow:visible;
+  cursor:grab;
+  z-index:1;
+}
+.stage:active{cursor:grabbing}
+.stage:after{border-radius:inherit}
+.portrait-wrap{
+  inset:-2.2% -1.6% -1%;
+  z-index:4;
+  transform-style:preserve-3d;
+}
+#laniPortrait{
+  z-index:4;
+  transform-style:preserve-3d;
+  filter:drop-shadow(0 34px 58px #020209d9);
+}
+.face-layer{transition:opacity .28s cubic-bezier(.2,.7,.25,1)}
+.portrait-light{z-index:5;opacity:.58}
+.stage.is-pointer-present .portrait-glow{
+  opacity:1;
+  filter:blur(38px);
+}
+.stage.is-pointer-present .portrait-light{opacity:.82}
+.stage.is-pointer-present #laniPortrait{
+  filter:drop-shadow(0 38px 66px #020209c9) saturate(1.07);
+}
+.stage.is-gasping #laniPortrait{
+  filter:drop-shadow(0 40px 72px #df9bbd55) saturate(1.13) brightness(1.06);
+}
+.stage.is-delighted #laniPortrait{
+  filter:drop-shadow(0 38px 68px #c5b1a055) saturate(1.1) brightness(1.045);
+}
+@media(max-width:620px){
+  .title{font-size:clamp(2.45rem,11vw,3.6rem)}
+  .title .alias{font-size:1.8rem}
+  .portrait-wrap{inset:-1.2% -1% 0}
+}
+
 </style>
 </head><body><main class="shell">
 <header class="top"><div><div class="brand">LANI <span style="color:var(--pink)">/ CHARACTER.EXE</span></div><div class="tag">REJOICE NWOCHA · NEO-NOIR IDENTITY SYSTEM</div></div><a href="https://github.com/Rejoice-Nwocha"><svg class="medal" style="display:inline-grid;width:22px;height:22px;margin:0 6px 0 0;vertical-align:middle" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6H4V5h6"/></svg>GITHUB</a></header>
@@ -263,7 +370,7 @@ const speech=document.querySelector('#speech');
 const status=document.querySelector('#status');
 const reactionStamp=document.querySelector('#reactionStamp');
 const target={x:0,y:0},current={x:0,y:0};
-let autoLook=false,reactTimer=null,raf=0,lastTime=0,nextBlinkAt=0,faceOverride=null;
+let autoLook=false,reactTimer=null,raf=0,lastTime=0,nextBlinkAt=0,faceOverride=null,pointerInside=false,pointerHello=false,pointerHelloTimer=null;
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 function showFace(name){
@@ -275,7 +382,8 @@ function aimAt(x,y){target.x=clamp(x,-1,1);target.y=clamp(y,-1,1)}
 function updateGaze(){
  if(faceOverride)return;
  const x=current.x;
- showFace(x>.2?'right':x<-.2?'left':'front');
+ const face=x>.13?'right':x<-.13?'left':'front';
+ if(portrait.dataset.face!==face)showFace(face);
 }
 function pointerAim(event){
  const rect=stage.getBoundingClientRect();
@@ -283,11 +391,42 @@ function pointerAim(event){
  const py=clamp((event.clientY-rect.top)/rect.height,0,1)*100;
  stage.style.setProperty('--pointer-x',px+'%');
  stage.style.setProperty('--pointer-y',py+'%');
- if(autoLook||faceOverride)return;
- aimAt((px/100-.5)*2,(py/100-.5)*2);
+ if(!autoLook)aimAt((px/100-.5)*2,(py/100-.5)*2);
 }
+function pointerEnter(event){
+ pointerInside=true;
+ pointerAim(event);
+ if(reducedMotion||autoLook||faceOverride)return;
+ clearTimeout(pointerHelloTimer);
+ pointerHello=true;
+ faceOverride='amazed';
+ showFace('amazed');
+ stage.classList.add('is-pointer-present','is-gasping');
+ speech.textContent='Oh! You found me. Come a little closer.';
+ status.textContent='VISITOR DETECTED　·　MOOD: AMAZED';
+ pointerHelloTimer=setTimeout(()=>{
+  if(pointerHello&&faceOverride==='amazed'){
+   pointerHello=false;
+   faceOverride=null;
+   stage.classList.remove('is-gasping');
+   updateGaze();
+   speech.textContent='There you are. I can see you.';
+   status.textContent='GAZE TRACKING ACTIVE　·　MOOD: CURIOUS';
+  }
+ },1050);
+}
+stage.addEventListener('pointerenter',pointerEnter);
 stage.addEventListener('pointermove',pointerAim);
 stage.addEventListener('pointerleave',()=>{
+ pointerInside=false;
+ stage.classList.remove('is-pointer-present');
+ if(pointerHello){
+  clearTimeout(pointerHelloTimer);
+  pointerHello=false;
+  if(faceOverride==='amazed')faceOverride=null;
+  stage.classList.remove('is-gasping');
+  updateGaze();
+ }
  if(!autoLook&&!faceOverride)aimAt(0,0);
  stage.style.setProperty('--pointer-x','50%');
  stage.style.setProperty('--pointer-y','40%');
@@ -305,6 +444,9 @@ portrait.addEventListener('keydown',event=>{
 });
 function react(line,kind='surprised',focusElement=null){
  clearTimeout(reactTimer);
+ clearTimeout(pointerHelloTimer);
+ pointerHello=false;
+ stage.classList.remove('is-pointer-present');
  faceOverride=kind==='delighted'?'smile':'amazed';
  showFace(faceOverride);
  speech.textContent=line;
@@ -395,9 +537,12 @@ function animate(time){
  if(!faceOverride)updateGaze();
  const gasp=stage.classList.contains('is-gasping'),delight=stage.classList.contains('is-delighted');
  const floatY=reducedMotion?0:Math.sin(time*.0012)*2.8;
- const lift=gasp?-10:delight?-6:0;
- const scale=1.06+Math.abs(x)*.025+Math.abs(y)*.012+(gasp?.025:delight?.015:0);
- portraitWrap.style.transform='translate3d('+(-x*13)+'px,'+(y*8+floatY+lift)+'px,32px) rotateX('+(-y*8)+'deg) rotateY('+(x*11)+'deg) scale('+scale+')';
+ const lift=gasp?-13:delight?-8:0;
+ const radius=Math.min(1,Math.hypot(x,y));
+ const proximity=1-radius;
+ const scale=1.075+proximity*.024+Math.abs(x)*.018+Math.abs(y)*.012+(gasp?.035:delight?.02:0);
+ const depth=46+proximity*24+(gasp?14:delight?8:0);
+ portraitWrap.style.transform='translate3d('+(-x*20)+'px,'+(y*13+floatY+lift)+'px,'+depth+'px) rotateX('+(-y*12)+'deg) rotateY('+(x*17)+'deg) scale('+scale+')';
  if(!reducedMotion&&!faceOverride&&time>nextBlinkAt){
   faceOverride='blink';showFace('blink');
   setTimeout(()=>{

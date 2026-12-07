@@ -6,112 +6,106 @@
 <meta name="description" content="Meet LANI THE DATA WEAPON: the interactive character identity of Rejoice Nwocha, AI & Data Systems Specialist.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700;6..96,800&family=DM+Sans:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#10091d;--pink:#f36be8;--violet:#a978ff;--cyan:#75e8ff;--text:#f8efff;--muted:#c5b5d7}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 22% 15%,#48205c 0,transparent 42%),radial-gradient(ellipse at 80% 80%,#24134b 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.6 "Space Grotesk",sans-serif}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:38px 38px}
-a{color:var(--cyan)}button{font:inherit;color:inherit;cursor:pointer}.shell{max-width:1200px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #a84dc4;border-radius:16px;padding:12px 18px;background:#170e27d9;box-shadow:0 0 24px #d43bfa33}.brand{font-family:"Orbitron",sans-serif;font-weight:800;letter-spacing:.09em;font-size:clamp(.78rem,2vw,1rem);text-shadow:0 0 14px #f36be866}.tag,.eyebrow{font-family:"Rajdhani",sans-serif;font-weight:700;color:var(--pink);font-size:.9rem;letter-spacing:.2em}.layout{display:grid;grid-template-columns:minmax(320px,1.05fr) 1fr;gap:22px;margin-top:22px}.panel{background:linear-gradient(145deg,#241333ed,#140d22f2);border:1px solid #a34cc1;border-radius:20px;box-shadow:0 0 25px #b93af044,inset 0 0 25px #9b4fbd14;padding:21px}.stage{height:690px;position:relative;overflow:hidden;padding:0;background:radial-gradient(ellipse at 50% 48%,#63306c 0,#241331 55%,#130d20 100%)}#avatar3d{width:100%;height:100%;display:block;touch-action:pan-y}.stage:after{content:"";position:absolute;inset:12px;border:1px dashed #f36be866;border-radius:14px;pointer-events:none}.bubble{position:absolute;right:7%;top:9%;z-index:2;background:#21102fee;border:1px solid var(--pink);border-radius:14px;padding:10px 14px;box-shadow:0 0 20px #f36be866;max-width:190px;font-size:.85rem;pointer-events:none}.bubble:after{content:"";position:absolute;bottom:-8px;left:22px;width:14px;height:14px;background:#21102f;border-right:1px solid var(--pink);border-bottom:1px solid var(--pink);transform:rotate(45deg)}.stage-guide{position:absolute;left:50%;top:23px;z-index:2;transform:translateX(-50%);padding:7px 10px;border:1px solid #e6c99d55;background:#160d14b8;color:#f5d9d7;font:500 .52rem "Orbitron",sans-serif;letter-spacing:.11em;white-space:nowrap;pointer-events:none}.status{position:absolute;bottom:22px;left:22px;right:22px;z-index:2;border:1px solid #a34cc1;border-radius:12px;background:#120a20eF;padding:10px 14px;color:var(--muted);font:11px ui-monospace,monospace;pointer-events:none}.right{display:flex;flex-direction:column;gap:17px}.title{font-family:"Orbitron",sans-serif;font-weight:900;font-size:clamp(1.65rem,4.2vw,3.05rem);line-height:1.18;letter-spacing:-.045em;margin:12px 0 16px;background:linear-gradient(100deg,#fff 4%,#ff9cf4 48%,#b8a0ff 92%);background-clip:text;color:transparent;text-shadow:0 0 26px #df5cff42;overflow-wrap:anywhere}.title .slash{color:#f36be8}.title .alias{display:block;font-size:clamp(1.25rem,3.2vw,2.25rem);letter-spacing:.035em;line-height:1.25;margin-top:7px;color:#f7b6ff;text-shadow:0 0 18px #d94aff88}.role{display:inline-block;font-family:"Rajdhani",sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.06em;border:1px solid var(--pink);border-radius:30px;padding:6px 14px;color:#fff;box-shadow:0 0 14px #f36be844}.muted{color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chip{border:1px solid #9e55b8;border-radius:30px;padding:5px 11px;color:#f6d9ff;font-size:.82rem;background:#2a153c}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:13px;border:1px solid #703c8d;border-radius:12px;background:#211331}.stat b{display:block;font-size:1.35rem}.stat span{font-size:.75rem;color:var(--muted)}h2{font-family:"Orbitron",sans-serif;font-size:.9rem;letter-spacing:.09em;color:#f6c8ff;margin:0 0 14px}.achievements{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.achievement{border:1px solid #784493;background:#211331;border-radius:12px;padding:12px 6px;text-align:center;min-height:105px;transition:.2s}.achievement:hover{transform:translateY(-4px);box-shadow:0 0 18px #f36be866}.achievement button{background:none;border:0;width:100%;height:100%}.medal{display:block;font-size:1.8rem;color:#ffd978}.achievement small{display:block;color:var(--muted);font-size:.72rem}.quest{border-left:3px solid var(--pink);padding:9px 13px;background:#28163a;border-radius:0 10px 10px 0}.actions{display:flex;flex-wrap:wrap;gap:10px}.btn{display:inline-block;text-decoration:none;border:1px solid var(--pink);border-radius:30px;padding:9px 16px;background:linear-gradient(90deg,#762b83,#47256f);box-shadow:0 0 14px #d83cff33}.btn.secondary{background:transparent;border-color:#8062a5}.rig-upload{cursor:pointer}#rigAnimation{max-width:190px;cursor:pointer}.hint{font-size:.8rem;color:var(--muted)}footer{text-align:center;padding:22px;color:#9c89b0;font-size:.78rem}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.stage{height:min(690px,115vw);min-height:460px}}@media(max-width:460px){.shell{padding:11px}.panel{padding:15px}.stage{height:520px;min-height:0}.bubble{right:5%;top:7%;max-width:150px}.status{left:18px;right:18px;bottom:18px;font-size:9px}.stats{gap:6px}.stat{padding:9px}.stat b{font-size:1.1rem}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-
-/* LANI / neo-noir retro anime art direction */
-:root{color-scheme:dark;--bg:#10090f;--pink:#f2a7bd;--violet:#b58aa9;--cyan:#e6c99d;--text:#fff6f1;--muted:#cbb8bd;--wine:#321724;--gold:#e5c28e}
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#080912;--panel:#111321;--panel2:#171a2c;--ink:#f8f4ff;--muted:#a8a5ba;--pink:#ed78c6;--cyan:#87e8f2;--violet:#a99aff;--gold:#e8c7a0;--line:#cbbde733;--serif:"Bodoni Moda",Georgia,serif;--sans:"Manrope",Arial,sans-serif;--mono:"DM Mono",monospace;--display:"Orbitron",sans-serif}
 *{box-sizing:border-box}
-body{font-family:"DM Sans",sans-serif;background:radial-gradient(ellipse at 14% 12%,#663348 0,transparent 34%),radial-gradient(ellipse at 85% 74%,#392038 0,transparent 38%),linear-gradient(135deg,#10090f,#1a1018 52%,#100a12);letter-spacing:.01em}
-body:before{opacity:.055;background-size:46px 46px}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.07;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px,transparent 5px);mix-blend-mode:screen}
-.shell{max-width:1390px;padding:clamp(14px,2.5vw,34px)}
-.top{border:1px solid #d28ba266;border-radius:4px;background:linear-gradient(100deg,#24121ceF,#170e18ed);box-shadow:0 14px 44px #05020788,inset 0 1px #fff2;padding:15px 22px}
-.brand{font-family:"Orbitron",sans-serif;font-size:.9rem;letter-spacing:.16em;color:#f7dce1;text-shadow:0 0 20px #f2a7bd66}
-.tag,.eyebrow{font-family:"Orbitron",sans-serif;font-size:.63rem;letter-spacing:.2em;color:var(--gold)}
-.top>a{font-family:"Orbitron",sans-serif;font-size:.68rem;letter-spacing:.12em;text-decoration:none;color:var(--gold)}
-.layout{grid-template-columns:minmax(340px,1.08fr) minmax(360px,.92fr);gap:clamp(14px,2vw,26px);margin-top:24px;align-items:start}
-.panel{background:linear-gradient(145deg,#2a1721ed,#160f17f5);border:1px solid #d28ba24a;border-radius:5px;box-shadow:0 18px 50px #05020766,inset 0 1px #fff1;padding:clamp(17px,2vw,25px);position:relative}
-.panel:before{content:"";position:absolute;inset:6px;border:1px solid #f0c7d012;pointer-events:none}
-.stage{height:min(790px,78vw);min-height:590px;border:1px solid #e5b7a777;background:radial-gradient(ellipse at 50% 38%,#92536b 0,#542b43 28%,#241522 67%,#100b13 100%);box-shadow:0 25px 75px #050207aa,inset 0 0 90px #f5b7d522;perspective:1100px}
-.stage:before{content:"NO. 001  /  THE DATA WEAPON";position:absolute;top:24px;left:27px;z-index:3;font:600 .62rem "Orbitron",sans-serif;letter-spacing:.22em;color:#f8d8d4;opacity:.85;pointer-events:none}
-.stage:after{inset:13px;border:1px solid #f4d5cf55;border-radius:0;box-shadow:inset 0 0 45px #f2a7bd18}
-#avatar3d{filter:drop-shadow(0 18px 30px #08040b99)}
-.bubble{top:8%;right:7%;max-width:205px;background:#24131deb;border:1px solid #e6b6a8;border-radius:3px;color:#fff1eb;box-shadow:0 12px 35px #10060c99;font-family:"DM Sans",sans-serif;font-size:.82rem}
-.bubble:after{background:#24131d;border-color:#e6b6a8}
-.status{bottom:27px;left:27px;right:27px;border:1px solid #d9a8a65c;border-radius:2px;background:#130c13eF;color:#f0d2d0;font:500 .58rem "Orbitron",sans-serif;letter-spacing:.09em;padding:12px 14px}
-.right{gap:15px}
-.title{font-family:"Bodoni Moda",serif;font-weight:600;font-size:clamp(2.25rem,4.4vw,4.5rem);line-height:.98;letter-spacing:-.055em;margin:18px 0 19px;background:linear-gradient(110deg,#fff8f1 5%,#f2b7c5 52%,#e4c79b 100%);background-clip:text;color:transparent;text-shadow:0 8px 34px #f2a7bd24}
-.title .slash{color:#e6c99d}
-.title .alias{font-family:"Orbitron",sans-serif;font-size:clamp(.88rem,1.8vw,1.35rem);font-weight:700;letter-spacing:.105em;line-height:1.5;margin-top:13px;color:#eec4c8;text-shadow:0 0 22px #e78ca344}
-.role{font-family:"Orbitron",sans-serif;font-size:.67rem;letter-spacing:.08em;border:1px solid #d9a58b;border-radius:2px;padding:9px 13px;color:#f8e5d5;box-shadow:0 0 22px #d89a8830;background:#3a202b}
-.muted{color:#d4c0c4}
-.chips{gap:7px}.chip{border:1px solid #b77b8066;border-radius:2px;padding:6px 10px;color:#f3dce0;font:500 .63rem "Orbitron",sans-serif;letter-spacing:.035em;background:#291721}
-.stats{gap:9px}.stat{border:1px solid #c48a8b55;border-radius:3px;background:linear-gradient(140deg,#2c1923,#1b1119);padding:14px}.stat b{font:600 1.65rem "Bodoni Moda",serif;color:#f3c9c4}.stat span{font:500 .58rem "Orbitron",sans-serif;letter-spacing:.08em;color:#c9afb8}
-h2{font:600 .7rem "Orbitron",sans-serif;letter-spacing:.16em;color:#edc7c3}
-.achievement{border:1px solid #bc85825c;border-radius:3px;background:linear-gradient(145deg,#38202b,#21141d);min-height:112px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
-.achievement:hover,.achievement:focus-within{transform:translateY(-6px) rotateX(4deg);border-color:#f0c7b2;box-shadow:0 14px 28px #08040b88,0 0 24px #e6a2aa28}
-.achievement button{font-family:"DM Sans",sans-serif;color:#fff0eb}.achievement b{font:600 .78rem "Orbitron",sans-serif;letter-spacing:.04em}.achievement small{font-size:.7rem;color:#cdb6bc}
-.medal{color:#e7c58f;text-shadow:0 0 16px #e7c58f66}
-.quest{border-left:2px solid #e4b1ad;background:linear-gradient(90deg,#3a202c,#24151e);border-radius:0;padding:11px 14px;color:#f4e1df}
-.btn{border:1px solid #e0b3a4;border-radius:2px;padding:10px 14px;background:linear-gradient(120deg,#754153,#422334);box-shadow:0 7px 20px #08040b66;color:#fff2eb;font:600 .63rem "Orbitron",sans-serif;letter-spacing:.04em;transition:transform .2s,box-shadow .2s,filter .2s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 12px 25px #08040b88,0 0 20px #edb1b344;filter:brightness(1.15)}
-.btn.secondary{background:#20131c;border-color:#a77a806b;color:#e8d0d0}
-.hint{font-size:.76rem;color:#bfaab2}
-footer{font:500 .62rem "Orbitron",sans-serif;letter-spacing:.13em;color:#b99da8;line-height:2}
-a{color:#edc9a1}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.stage{height:min(760px,125vw);min-height:520px}}
-@media(max-width:460px){.stage-guide{top:14px;font-size:.42rem;letter-spacing:.07em}.shell{padding:10px}.top{padding:12px}.stage{height:540px;min-height:0}.title{font-size:2.45rem}.title .alias{font-size:.88rem}.bubble{max-width:155px;font-size:.74rem}.status{left:20px;right:20px;bottom:20px;font-size:.48rem}.panel{padding:16px}}
-@media(prefers-reduced-motion:reduce){.achievement,.btn{transition:none}}
-
-/* ETHEREAL EDITION — page-only art direction; Three.js character stays intact */
-:root{color-scheme:dark;--bg:#100f22;--pink:#e9b9dc;--violet:#bba9f4;--cyan:#b7d9ed;--text:#f8f3ff;--muted:#c8c0dc;--pearl:#f5e9fa;--gold:#e7d4ad}
-body{font-family:"DM Sans",sans-serif;letter-spacing:.012em;background:radial-gradient(ellipse at 48% -12%,#695b91 0,transparent 42%),radial-gradient(ellipse at 4% 68%,#493d70 0,transparent 36%),radial-gradient(ellipse at 100% 86%,#51416f 0,transparent 36%),linear-gradient(145deg,#100f22,#1c1934 55%,#111124);color:var(--text)}
-body:before{opacity:.15;background-image:radial-gradient(#f7eaff 1px,transparent 1.4px);background-size:43px 43px}
-body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#f5e9fa08 50%,transparent 75%),radial-gradient(ellipse at 50% 50%,transparent 48%,#08081755 100%)}
-.shell{position:relative;z-index:1;max-width:1440px;padding:clamp(16px,3vw,42px)}
-.top{border:1px solid #d9c6f05c;border-radius:22px;background:linear-gradient(110deg,#ffffff12,#bca8e50b);backdrop-filter:blur(20px);box-shadow:0 16px 55px #09081755,inset 0 1px #fff3;padding:16px 22px}
-.brand{font-family:"Bodoni Moda",serif;font-size:1.18rem;letter-spacing:.13em;font-weight:700;color:#fff4ff;text-shadow:0 0 22px #e6c9ff55}
-.brand span{color:#e8c3e7!important}
-.tag,.eyebrow{font-family:"DM Sans",sans-serif;font-weight:600;font-size:.68rem;letter-spacing:.24em;color:#d9c9f5;text-transform:uppercase}
-.top>a{font:600 .7rem "DM Sans",sans-serif;letter-spacing:.15em;text-decoration:none;color:#ead8f7}
-.layout{grid-template-columns:minmax(320px,1.04fr) minmax(350px,.96fr);gap:clamp(16px,2.3vw,32px);margin-top:26px;align-items:stretch}
-.panel{position:relative;background:linear-gradient(145deg,#ffffff12,#c5b5ec08);border:1px solid #d9c8f04a;border-radius:24px;box-shadow:0 20px 65px #08071766,inset 0 1px #fff2;backdrop-filter:blur(16px);padding:clamp(18px,2.1vw,28px)}
-.panel:before{content:"";position:absolute;inset:7px;border:1px solid #f3eaff12;border-radius:18px;pointer-events:none}
-.stage{height:min(820px,78vw);min-height:590px;overflow:hidden;padding:0;border-radius:28px;border:1px solid #e3d2f088;background:radial-gradient(ellipse at 50% 32%,#786994 0,#484061 37%,#24223d 73%,#141329 100%);box-shadow:0 28px 90px #08071699,inset 0 0 100px #e6d6ff22;perspective:1200px}
-#avatar3d{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 32px #0b091b88)}
-.stage:before{content:"✧  LANI  ·  THE DATA WEAPON  ·  001";position:absolute;top:25px;left:28px;z-index:3;font:600 .62rem "DM Sans",sans-serif;letter-spacing:.22em;color:#f2e7ff;opacity:.9;pointer-events:none}
-.stage:after{content:"";position:absolute;inset:14px;border:1px solid #f4eaff55;border-radius:20px;box-shadow:inset 0 0 75px #e8d8ff18;pointer-events:none}
-.bubble{top:9%;right:7%;max-width:205px;background:#24213bdc;border:1px solid #e4d3f0;border-radius:18px;color:#fff7ff;box-shadow:0 12px 38px #0b091b66,0 0 30px #e7d4ff22;backdrop-filter:blur(16px);font:500 .82rem "DM Sans",sans-serif}
-.bubble:after{background:#302945;border-color:#e4d3f0}
-.status{bottom:24px;left:24px;right:24px;border:1px solid #d9c9f077;border-radius:14px;background:#17162bdc;color:#e1d8f3;font:500 .6rem "DM Sans",sans-serif;letter-spacing:.12em;padding:12px 15px;backdrop-filter:blur(14px)}
-.right{gap:16px}
-.title{font-family:"Bodoni Moda",serif;font-weight:600;font-size:clamp(2.1rem,4vw,4rem);line-height:1.04;letter-spacing:-.045em;margin:15px 0 18px;background:linear-gradient(115deg,#fffaff 5%,#e9c9e9 54%,#c9c0f6 100%);background-clip:text;color:transparent;text-shadow:0 8px 34px #d8c2ff22}
-.title .slash{color:#d9c5f2}
-.title .alias{display:block;font:600 clamp(.9rem,1.8vw,1.3rem)/1.5 "DM Sans",sans-serif;letter-spacing:.17em;margin-top:11px;color:#e9d8f4;text-shadow:0 0 20px #d9c4ff44}
-.role{display:inline-flex;border:1px solid #d9c8ed;border-radius:30px;padding:8px 14px;color:#fff8ff;background:#ffffff0b;box-shadow:0 0 22px #e4d4ff1c;font:600 .7rem "DM Sans",sans-serif;letter-spacing:.1em}
-.muted{color:#d2cbe2}.chips{gap:8px}.chip{border:1px solid #d5c4ec66;border-radius:30px;padding:6px 12px;color:#f0e8fb;font:500 .73rem "DM Sans",sans-serif;background:#ffffff0a}
-.stats{gap:10px}.stat{border:1px solid #d9c8ed55;border-radius:17px;background:linear-gradient(145deg,#ffffff12,#ffffff05);padding:15px;box-shadow:inset 0 1px #fff2}.stat b{font:600 1.55rem "Bodoni Moda",serif;color:#f6e8ff}.stat span{font:500 .68rem "DM Sans",sans-serif;color:#d0c6e2}
-h2{font:600 .68rem "DM Sans",sans-serif;letter-spacing:.19em;color:#e9d9f7;text-transform:uppercase;margin-bottom:16px}
-.achievements{gap:10px}.achievement{border:1px solid #d9c8ed55;background:linear-gradient(145deg,#ffffff10,#ffffff04);border-radius:17px;min-height:112px;transition:transform .3s,box-shadow .3s,border-color .3s}
-.achievement:hover{transform:translateY(-5px);border-color:#eee0ff;box-shadow:0 14px 34px #09081755,0 0 22px #d9c4ff22}
-.achievement button{color:#fff8ff}.achievement b{font:600 .75rem "DM Sans",sans-serif;letter-spacing:.08em}.achievement small{color:#cfc5df;font-size:.7rem}
-.medal{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 7px;border:1px solid #e4d4ef99;border-radius:50%;color:#f2e4fa;background:radial-gradient(circle at 35% 25%,#fff3,transparent 65%),#ffffff0b;box-shadow:0 0 20px #e6d5ff22}
-.medal svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.quest{border-left:1px solid #dfc8ef;background:linear-gradient(90deg,#ffffff10,#ffffff04);border-radius:0 13px 13px 0;padding:12px 15px;color:#f8f1ff}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #e1d1f0a8;border-radius:30px;padding:9px 15px;background:linear-gradient(110deg,#786b9d,#51476f);box-shadow:0 7px 24px #09081744;color:#fffaff;font:600 .7rem "DM Sans",sans-serif;letter-spacing:.04em;transition:transform .22s,box-shadow .22s,filter .22s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px #09081766,0 0 22px #e5d3ff33;filter:brightness(1.12)}
-.btn.secondary{background:#ffffff08;border-color:#d9c8ed77;color:#f1e9fb}
-.hint{font-size:.76rem;color:#c8bfd9}
-footer{font:500 .62rem "DM Sans",sans-serif;letter-spacing:.14em;color:#bdb2d4;line-height:2}
-a{color:#e6d5f5}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.stage{height:min(760px,120vw);min-height:510px}}
-@media(max-width:460px){.shell{padding:11px}.top{padding:13px 15px}.stage{height:540px;min-height:0}.title{font-size:2.55rem}.title .alias{font-size:.84rem}.bubble{max-width:155px;font-size:.74rem}.status{left:18px;right:18px;bottom:18px;font-size:.53rem}.panel{padding:16px}.stats{gap:6px}.stat{padding:10px}}
-@media(prefers-reduced-motion:reduce){.achievement,.btn{transition:none}}
-<style>.ui-icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}</style></style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 15px/1.7 var(--sans);letter-spacing:.005em;background:radial-gradient(ellipse at 9% 8%,#54294c66,transparent 32%),radial-gradient(ellipse at 86% 20%,#293c6766,transparent 30%),radial-gradient(ellipse at 48% 100%,#30214966,transparent 44%),var(--bg);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,#000,transparent 80%)}
+body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.045;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px,transparent 5px);mix-blend-mode:screen}
+a{color:var(--cyan);text-decoration:none}
+a:hover{color:#fff}
+button{font:inherit;color:inherit;cursor:pointer}
+.shell{width:min(1460px,100%);margin:0 auto;padding:clamp(16px,3vw,42px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 19px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(115deg,#ffffff0c,#ffffff03);box-shadow:0 18px 55px #0007,inset 0 1px #ffffff1b;backdrop-filter:blur(18px)}
+.brand{font:700 1.02rem var(--display);letter-spacing:.14em;color:#fff;text-shadow:0 0 24px #e879cf66}
+.brand span{color:var(--pink)!important}
+.tag,.eyebrow{margin-top:4px;color:var(--cyan);font:500 .61rem var(--mono);letter-spacing:.17em;text-transform:uppercase}
+.top>a{display:flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #8de8f255;border-radius:30px;color:#daf9ff;font:500 .62rem var(--mono);letter-spacing:.12em;background:#87e8f20a}
+.top>a .medal{width:22px;height:22px;margin:0;border-color:#87e8f288;color:var(--cyan);background:transparent}
+.layout{display:grid;grid-template-columns:minmax(330px,1.04fr) minmax(350px,.96fr);gap:clamp(17px,2.3vw,32px);margin-top:25px;align-items:stretch}
+.panel{position:relative;padding:clamp(19px,2.2vw,29px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#ffffff10,#ffffff04);box-shadow:0 24px 70px #0007,inset 0 1px #ffffff18;backdrop-filter:blur(18px)}
+.panel:before{content:"";position:absolute;inset:7px;border:1px solid #ffffff0c;border-radius:16px;pointer-events:none}
+.stage{height:min(820px,78vw);min-height:620px;position:relative;overflow:hidden;padding:0;border-color:#e5c7e944;background:radial-gradient(ellipse at 50% 20%,#4b395b 0,#1f2035 42%,#0b0d19 85%);box-shadow:0 30px 95px #0009,inset 0 0 100px #d18ad51a;isolation:isolate;perspective:1000px}
+.stage:before{content:"";position:absolute;inset:15px;z-index:3;border:1px solid #e4d5f044;border-radius:15px;pointer-events:none;box-shadow:inset 0 0 55px #c9afff0d}
+.stage:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#06071372 0%,transparent 23%,transparent 63%,#070813e8 100%),linear-gradient(90deg,#0809142b,transparent 23%,transparent 75%,#08091433)}
+.portrait-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;transform-style:preserve-3d}
+.portrait-glow{position:absolute;inset:8% 5% 4%;border-radius:50%;background:radial-gradient(ellipse,#e88acb30 0,transparent 68%);filter:blur(25px);transform:translateZ(-20px)}
+#laniPortrait{position:relative;z-index:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform:translate3d(0,0,0) scale(1.015);transform-origin:50% 60%;filter:drop-shadow(0 22px 45px #02030bc7);transition:transform .38s cubic-bezier(.2,.72,.22,1),filter .35s;will-change:transform}
+.stage.is-gasping #laniPortrait{transform:translate3d(0,-7px,0) scale(1.055);filter:drop-shadow(0 22px 48px #e878ce35) contrast(1.025)}
+.stage.is-delighted #laniPortrait{transform:translate3d(0,-4px,0) scale(1.035);filter:drop-shadow(0 22px 48px #87e8f233)}
+.stage.is-idle #laniPortrait{animation:portraitFloat 6s ease-in-out infinite}
+@keyframes portraitFloat{0%,100%{transform:translate3d(0,0,0) scale(1.015)}50%{transform:translate3d(0,-5px,0) scale(1.02)}}
+.stage-meta{position:absolute;z-index:4;top:28px;left:31px;display:flex;flex-direction:column;gap:5px;pointer-events:none}
+.stage-meta strong{font:500 .63rem var(--mono);letter-spacing:.18em;color:#f4eaff}
+.stage-meta span{font:400 .55rem var(--mono);letter-spacing:.12em;color:#a8a4c1}
+.stage-index{position:absolute;z-index:4;right:30px;top:28px;text-align:right;color:#f0e6ff;font:500 .59rem var(--mono);letter-spacing:.16em;pointer-events:none}
+.stage-index small{display:block;margin-top:5px;color:#9f9cb4;font-size:.53rem}
+.bubble{position:absolute;z-index:5;right:7%;top:12%;max-width:210px;padding:12px 15px;border:1px solid #e6c9e866;border-radius:13px;background:#111323d9;color:#fff7ff;box-shadow:0 12px 42px #02030b88,0 0 28px #e879cf14;backdrop-filter:blur(16px);font:500 .75rem/1.6 var(--sans);pointer-events:none;transition:transform .28s,opacity .28s}
+.bubble:after{content:"";position:absolute;bottom:-7px;left:24px;width:12px;height:12px;transform:rotate(45deg);border-right:1px solid #e6c9e866;border-bottom:1px solid #e6c9e866;background:#111323}
+.status{position:absolute;z-index:5;left:28px;right:28px;bottom:27px;padding:11px 14px;border:1px solid #b3a5cd55;border-radius:11px;background:#090b18d9;color:#d6cde9;backdrop-filter:blur(16px);font:400 .55rem var(--mono);letter-spacing:.1em;pointer-events:none}
+.stage-guide{position:absolute;z-index:4;left:50%;bottom:77px;transform:translateX(-50%);width:max-content;max-width:80%;text-align:center;color:#d4cae5a8;font:400 .48rem var(--mono);letter-spacing:.14em;pointer-events:none}
+.reaction-stamp{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%) scale(.86);padding:10px 16px;border:1px solid #f2d4f0;border-radius:3px;background:#151427cf;color:#fff7ff;font:500 .63rem var(--display);letter-spacing:.18em;opacity:0;pointer-events:none;white-space:nowrap;box-shadow:0 0 35px #e879cf55;backdrop-filter:blur(12px)}
+.stage.is-reacting .reaction-stamp{animation:stampIn 1.5s ease both}
+@keyframes stampIn{0%{opacity:0;transform:translate(-50%,-42%) scale(.84)}18%,72%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-56%) scale(1.04)}}
+.burst{position:absolute;z-index:5;inset:0;pointer-events:none;opacity:0}
+.stage.is-reacting .burst{opacity:1}
+.spark{position:absolute;left:50%;top:48%;width:5px;height:5px;border:1px solid var(--pink);transform:translate(-50%,-50%);box-shadow:0 0 14px var(--pink);animation:sparkOut .9s ease-out both}
+.spark:nth-child(2n){border-color:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.spark:nth-child(3n){width:3px;height:3px}
+.spark:nth-child(1){--dx:-120px;--dy:-130px}.spark:nth-child(2){--dx:130px;--dy:-100px}.spark:nth-child(3){--dx:175px;--dy:25px}.spark:nth-child(4){--dx:90px;--dy:145px}.spark:nth-child(5){--dx:-120px;--dy:130px}.spark:nth-child(6){--dx:-175px;--dy:20px}.spark:nth-child(7){--dx:15px;--dy:-175px}.spark:nth-child(8){--dx:-20px;--dy:170px}
+@keyframes sparkOut{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.7)}}
+.right{display:flex;flex-direction:column;gap:16px}
+.title{margin:15px 0 17px;font:600 clamp(2.05rem,4.05vw,4.1rem)/1.02 var(--serif);letter-spacing:-.06em;background:linear-gradient(112deg,#fff 5%,#f2c5e6 54%,#a8d6ee 100%);background-clip:text;color:transparent;text-shadow:0 10px 35px #e9a7dd1c;overflow-wrap:anywhere}
+.title .slash{color:var(--cyan)}
+.title .alias{display:block;margin-top:12px;font:600 clamp(.82rem,1.65vw,1.14rem)/1.5 var(--display);letter-spacing:.15em;color:#d8c8ff;text-shadow:0 0 22px #bda7ff55}
+.role{display:inline-flex;padding:8px 13px;border:1px solid #bcdff088;border-radius:3px;background:#87e8f20a;color:#d8f8ff;font:500 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.muted{color:#c5c1d5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.chip{padding:6px 10px;border:1px solid #a69acb55;border-radius:3px;background:#ffffff08;color:#e9e1f7;font:400 .58rem var(--mono);letter-spacing:.055em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{min-width:0;padding:14px 12px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#ffffff10,#ffffff04);box-shadow:inset 0 1px #ffffff12}
+.stat b{display:block;color:#f4e8ff;font:600 1.55rem var(--serif)}
+.stat span{display:block;margin-top:3px;color:#aaa6bd;font:400 .53rem var(--mono);letter-spacing:.065em;text-transform:uppercase}
+h2{margin:0 0 15px;color:#e8dbff;font:500 .65rem var(--display);letter-spacing:.15em;text-transform:uppercase}
+h2 .hint{font:400 .55rem var(--mono);letter-spacing:.04em;text-transform:none;color:#a7a4ba}
+.achievements{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.achievement{min-width:0;min-height:112px;padding:10px 5px;border:1px solid #c9bbdf44;border-radius:13px;background:linear-gradient(145deg,#ffffff0d,#ffffff03);transition:transform .3s,border-color .3s,box-shadow .3s}
+.achievement:hover,.achievement:focus-within{transform:translateY(-4px);border-color:#dcaee7;box-shadow:0 12px 30px #0006,0 0 20px #e879cf18}
+.achievement button{width:100%;height:100%;border:0;background:transparent;color:#fff6ff}
+.achievement b{display:block;font:500 .62rem var(--mono);letter-spacing:.05em}
+.achievement small{display:block;margin-top:4px;color:#aaa6bd;font-size:.62rem}
+.medal{display:grid;place-items:center;width:35px;height:35px;margin:0 auto 8px;border:1px solid #cdbbe988;border-radius:50%;background:#ffffff08;color:#eacbe9;box-shadow:0 0 18px #d7c1ff22}
+.medal svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.quest{padding:11px 14px;border-left:2px solid var(--pink);border-radius:0 10px 10px 0;background:linear-gradient(90deg,#e879cf14,#ffffff04);color:#eee7fa}
+.quest b{font-size:.78rem;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border:1px solid #d5a6dc99;border-radius:3px;background:linear-gradient(110deg,#6d3d75,#34445e);box-shadow:0 8px 24px #0005;color:#fff7ff;font:500 .59rem var(--mono);letter-spacing:.045em;transition:transform .22s,box-shadow .22s,filter .22s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px #0007,0 0 20px #e879cf25;filter:brightness(1.14)}
+.btn.secondary{background:#ffffff07;border-color:#c5b6dc66;color:#e5dff2}
+.btn:focus-visible,.achievement button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.ui-icon{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hint{color:#aaa6bd;font-size:.74rem;line-height:1.6}
+footer{padding:27px 10px 10px;text-align:center;color:#9895ae;font:400 .55rem/2 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.stage{height:min(830px,110vw);min-height:570px}.right{display:grid;grid-template-columns:1fr 1fr}.right>.panel:first-child,.right>.panel:nth-last-child(1){grid-column:1/-1}}
+@media(max-width:620px){.shell{padding:12px}.top{padding:12px 14px;border-radius:13px}.brand{font-size:.82rem}.tag{font-size:.49rem}.layout{margin-top:15px;gap:14px}.stage{height:590px;min-height:0;border-radius:16px}.stage:before{inset:9px}.stage-meta{top:20px;left:21px}.stage-meta strong{font-size:.52rem}.stage-index{top:20px;right:21px;font-size:.48rem}.bubble{top:12%;right:6%;max-width:155px;padding:9px 11px;font-size:.67rem}.stage-guide{bottom:70px;font-size:.42rem}.status{left:17px;right:17px;bottom:17px;font-size:.48rem}.right{display:flex;gap:13px}.panel{padding:17px;border-radius:16px}.title{font-size:clamp(2.05rem,10vw,3.2rem)}.title .alias{font-size:.77rem}.stats{gap:7px}.stat{padding:10px 8px}.stat b{font-size:1.3rem}.stat span{font-size:.46rem}.achievements{gap:7px}.achievement{min-height:105px}.achievement b{font-size:.55rem}.achievement small{font-size:.55rem}.btn{font-size:.53rem;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage.is-idle #laniPortrait{animation:none}.spark,.reaction-stamp{animation:none!important}.achievement,.btn,#laniPortrait{transition:none}}
+</style>
 </head><body><main class="shell">
 <header class="top"><div><div class="brand">LANI <span style="color:var(--pink)">/ CHARACTER.EXE</span></div><div class="tag">MISSION CONTROL · PLAYER PROFILE</div></div><a href="https://github.com/Rejoice-Nwocha"><svg class="medal" style="display:inline-grid;width:22px;height:22px;margin:0 6px 0 0;vertical-align:middle" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6H4V5h6"/></svg>GITHUB</a></header>
 <div class="layout">
-<section class="panel stage" aria-label="Interactive 3D character portrait">
-<canvas id="avatar3d" aria-label="Three dimensional anime-inspired character. Move the pointer to make her look around."></canvas>
-<div class="bubble" id="speech" aria-live="polite">Oh, hey! You're here. Have a look around.</div>
-<div class="stage-guide" aria-hidden="true">MOVE TO LOOK · DRAG TO TURN · UNLOCK TO REACT</div>
-<div class="status" id="status">3D SCENE: ONLINE　·　EYE TRACKING: ACTIVE　·　MOOD: CURIOUS</div>
+<section class="panel stage is-idle" aria-label="Character portrait of LANI">
+<div class="portrait-wrap" id="portraitWrap">
+<div class="portrait-glow"></div>
+<img id="laniPortrait" src="./assets/lani-portrait.webp" alt="LANI, a realistic anime-inspired digital character portrait with dark glossy curls, warm brown skin, gold details and a futuristic violet outfit" fetchpriority="high" draggable="false">
+</div>
+<div class="stage-meta"><strong>LANI / CHARACTER 001</strong><span>NEO-NOIR DIGITAL IDENTITY</span></div>
+<div class="stage-index">PORTRAIT SYSTEM <small>HUMAN × FUTURE</small></div>
+<div class="bubble" id="speech" aria-live="polite">Oh, hey. Welcome to my little corner of the future.</div>
+<div class="reaction-stamp" id="reactionStamp">ACHIEVEMENT UNLOCKED</div>
+<div class="burst" aria-hidden="true"><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i></div>
+<div class="stage-guide" aria-hidden="true">MOVE YOUR POINTER · SELECT AN ACHIEVEMENT · EXPLORE</div>
+<div class="status" id="status" role="status">PORTRAIT ONLINE　·　POINTER PARALLAX ACTIVE　·　MOOD: CURIOUS</div>
 </section>
 <section class="right">
 <div class="panel"><div class="eyebrow">✧ &nbsp; PLAYER ONE / HUMAN-CENTRED BUILDER</div><h1 class="title">REJOICE NWOCHA <span class="slash">/</span><span class="alias">LANI THE DATA WEAPON</span></h1><div class="role">AI &amp; Data Systems Specialist</div><p class="muted">Building intelligent systems, data products and human-centred technology for real-world impact.</p><div class="chips"><span class="chip">AI Systems</span><span class="chip">Data Analytics</span><span class="chip">LLM &amp; Evaluation</span><span class="chip">HealthTech / FemTech</span><span class="chip">Product Building</span></div></div>
@@ -131,402 +125,109 @@ a{color:#e6d5f5}
 <div class="panel"><h2>CURRENT QUEST</h2><p class="muted">Scaling ACHOT · Strengthening Care Sister · Building in public · Writing and sharing.</p><div class="actions"><button class="btn" id="unlock"><svg viewBox="0 0 24 24" class="ui-icon" aria-hidden="true"><path d="m12 2 1.9 7.1L21 12l-7.1 1.9L12 21l-1.9-7.1L3 12l7.1-2.9L12 2Z"/></svg>Unlock a surprise</button><a class="btn secondary" href="https://github.com/Rejoice-Nwocha">Explore GitHub ↗</a><a class="btn secondary" href="https://rejoice-nwocha.github.io/Rejoice-Nwocha/">Portfolio ↗</a></div><p class="hint">Move your pointer across the portrait, or use ← ↑ ↓ → to guide her gaze. Press 1 for surprise, 2 for smile and 0 to reset. Achievement badges trigger reactions too.</p></div>
 </section></div><footer>LANI THE DATA WEAPON · CHARACTER SELECT · BUILT WITH CURIOSITY ✧<br>Three.js procedural 3D character · pointer-reactive gaze, head movement and expression animations.</footer>
 </main>
-<script type="module">
-import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-const canvas=document.querySelector('#avatar3d'),stage=document.querySelector('.stage'),speech=document.querySelector('#speech'),status=document.querySelector('#status');
-const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(stage.clientWidth,stage.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
-const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(32,stage.clientWidth/stage.clientHeight,.1,100);camera.position.set(0,.35,8.6);
-scene.add(new THREE.HemisphereLight(0xffddff,0x24103a,2.1));
-function light(color,intensity,pos){const l=new THREE.PointLight(color,intensity,18);l.position.set(...pos);scene.add(l)}
-light(0xf16bff,65,[-3,3,4]);light(0x7c8bff,48,[3,1,-2]);light(0xffcf86,24,[0,-2,4]);
-const mat=(color,rough=.48,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
-const skin=mat('#a84d3d',.55),skinHi=mat('#bd6a55'),hair=mat('#21102e',.3,.16),hairHi=mat('#54266d',.32,.2),violet=mat('#713ca6',.3,.35),pink=mat('#f16be8',.28,.25),coat=mat('#d9c9f7',.38,.12),dark=mat('#24132f'),white=mat('#fff2ff',.22),iris=mat('#87435d',.25),gold=mat('#f3c86b',.25,.72);
-const root=new THREE.Group();scene.add(root);
-
-// GLTF skeletal skinning and animation pipeline, adapted from the official Three.js example.
-// The procedural character remains the default until a LANI-authored rigged GLB is loaded.
-const gltfLoader = new GLTFLoader();
-let laniModel = null;
-let laniMixer = null;
-let laniAction = null;
-let laniClips = [];
-let laniHeadBone = null;
-let laniNeckBone = null;
-let laniJawBone = null;
-let laniMorphTargets = [];
-let laniModelBaseY = -2.35;
-const laniBoneRest = new Map();
-const modelState = { loaded:false, clips:[], activeClip:-1, error:null };
-
-function disposeLaniModel(object) {
-  if (!object) return;
-  object.traverse(node => {
-    if (node.geometry) node.geometry.dispose();
-    if (node.material) {
-      const materials = Array.isArray(node.material) ? node.material : [node.material];
-      materials.forEach(material => {
-        for (const value of Object.values(material)) {
-          if (value && value.isTexture) value.dispose();
-        }
-        material.dispose();
-      });
-    }
-  });
+<script>
+const stage=document.querySelector('.stage');
+const portrait=document.querySelector('#laniPortrait');
+const speech=document.querySelector('#speech');
+const status=document.querySelector('#status');
+const reactionStamp=document.querySelector('#reactionStamp');
+const target={x:0,y:0},current={x:0,y:0};
+let autoLook=false,reactTimer=null,raf=0,lastTime=0;
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+function aimAt(x,y){target.x=clamp(x,-1,1);target.y=clamp(y,-1,1)}
+function pointerAim(event){
+ if(autoLook||stage.classList.contains('is-reacting'))return;
+ const rect=stage.getBoundingClientRect();
+ aimAt(((event.clientX-rect.left)/rect.width-.5)*2,((event.clientY-rect.top)/rect.height-.5)*2);
 }
-
-function fitRiggedModel(object, targetHeight=4.8) {
-  const bounds = new THREE.Box3().setFromObject(object);
-  const size = new THREE.Vector3();
-  const center = new THREE.Vector3();
-  bounds.getSize(size);
-  bounds.getCenter(center);
-  const scale = targetHeight / Math.max(size.y, 0.001);
-  object.scale.setScalar(scale);
-  object.position.x = -center.x * scale;
-  object.position.y = -2.35 - bounds.min.y * scale;
-  object.position.z = -center.z * scale;
-  laniModelBaseY = object.position.y;
-  object.updateMatrixWorld(true);
+stage.addEventListener('pointermove',pointerAim);
+stage.addEventListener('pointerleave',()=>{if(!autoLook&&!stage.classList.contains('is-reacting'))aimAt(0,0)});
+function react(line,kind='surprised',focusElement=null){
+ clearTimeout(reactTimer);
+ speech.textContent=line;
+ stage.classList.remove('is-reacting','is-gasping','is-delighted');
+ void stage.offsetWidth;
+ stage.classList.add('is-reacting',kind==='delighted'?'is-delighted':'is-gasping');
+ reactionStamp.textContent=kind==='delighted'?'NEW QUEST ENERGY':'ACHIEVEMENT UNLOCKED';
+ if(focusElement){
+  const sr=stage.getBoundingClientRect(),fr=focusElement.getBoundingClientRect();
+  aimAt(clamp(((fr.left+fr.width/2)-(sr.left+sr.width/2))/(sr.width/2),-1,1),clamp(-((fr.top+fr.height/2)-(sr.top+sr.height/2))/(sr.height/2),-1,1));
+ }
+ status.textContent=kind==='delighted'?'MILESTONE DETECTED　·　MOOD: DELIGHTED':'ACHIEVEMENT DETECTED　·　REACTION: SURPRISED';
+ reactTimer=setTimeout(()=>{
+  stage.classList.remove('is-reacting','is-gasping','is-delighted');
+  speech.textContent='That achievement? We love to see it.';
+  status.textContent='PORTRAIT ONLINE　·　POINTER PARALLAX ACTIVE　·　MOOD: CURIOUS';
+  if(!autoLook)aimAt(0,0);
+ },1600);
 }
-
-function findRigBones(object) {
-  const bones = [];
-  object.traverse(node => { if (node.isBone) bones.push(node); });
-  const find = patterns => bones.find(bone => patterns.some(pattern => pattern.test(bone.name))) || null;
-  laniHeadBone = find([/^head$/i,/head$/i,/mixamorig.*head/i]);
-  laniNeckBone = find([/^neck$/i,/neck$/i,/mixamorig.*neck/i]);
-  laniJawBone = find([/^jaw$/i,/jaw$/i,/mixamorig.*jaw/i]);
-  laniBoneRest.clear();
-  [laniHeadBone,laniNeckBone,laniJawBone].filter(Boolean).forEach(bone => laniBoneRest.set(bone,bone.quaternion.clone()));
-
-  laniMorphTargets = [];
-  object.traverse(node => {
-    if (!node.isMesh || !node.morphTargetDictionary || !node.morphTargetInfluences) return;
-    const dictionary = node.morphTargetDictionary;
-    const names = Object.keys(dictionary);
-    const findAll = patterns => names.filter(name => patterns.some(pattern => pattern.test(name))).map(name => dictionary[name]);
-    laniMorphTargets.push({
-      mesh:node,
-      blink:findAll([/blink/i]),
-      jaw:findAll([/jaw.?open/i,/mouth.?open/i,/viseme.?aa/i]),
-      smile:findAll([/smile/i])
-    });
-  });
-}
-
-function setLaniExpression(name, strength=1) {
-  const amount = THREE.MathUtils.clamp(strength,0,1);
-  for (const entry of laniMorphTargets) {
-    const indexes = name === 'blink' ? entry.blink : name === 'smile' ? entry.smile : entry.jaw;
-    indexes.forEach(index => { entry.mesh.morphTargetInfluences[index] = amount; });
-  }
-}
-
-function attachLaniGltf(gltf) {
-  const nextModel = gltf.scene;
-  if (!nextModel) throw new Error('The GLB has no scene root.');
-  if (laniMixer) laniMixer.stopAllAction();
-  if (laniModel) {
-    scene.remove(laniModel);
-    disposeLaniModel(laniModel);
-  }
-
-  laniModel = nextModel;
-  laniClips = gltf.animations || [];
-  fitRiggedModel(laniModel);
-  findRigBones(laniModel);
-  laniMixer = laniClips.length ? new THREE.AnimationMixer(laniModel) : null;
-  laniAction = null;
-  modelState.loaded = true;
-  modelState.clips = laniClips.map(clip => clip.name || 'Untitled animation');
-  modelState.activeClip = -1;
-  modelState.error = null;
-
-  scene.add(laniModel);
-  root.visible = false;
-
-  if (laniMixer && laniClips.length) { laniMixer.addEventListener('finished',event => { if (event.action === laniAction && laniClips.length > 1) playLaniAnimation(0,{fade:.22}); }); playLaniAnimation(0,{fade:0}); }
-  status.textContent = 'LANI RIG: ONLINE　·　SKELETAL SKINNING ACTIVE';
-  return {scene:laniModel,animations:laniClips,bones:{head:laniHeadBone,neck:laniNeckBone},morphTargets:laniMorphTargets};
-}
-
-function applyRigGaze(bone, restQuaternion, yaw, pitch, weight) {
-  if (!bone) return;
-  // AnimationMixer has already applied this frame's pose. Compose gaze onto that
-  // pose so the head can both idle naturally and follow the visitor's pointer.
-  const base = bone.quaternion.clone();
-  const offset = new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch * weight, yaw * weight, 0, 'XYZ'));
-  bone.quaternion.copy(base).multiply(offset);
-}
-
-function loadLaniModel(url) {
-  status.textContent = 'CHARACTER RIG: LOADING GLB…';
-  return new Promise((resolve,reject) => {
-    gltfLoader.load(url,gltf => {
-      try { resolve(attachLaniGltf(gltf)); }
-      catch (error) { reject(error); }
-    },xhr => {
-      if (xhr.total) status.textContent = 'CHARACTER RIG: ' + Math.round(xhr.loaded/xhr.total*100) + '%';
-    },reject);
-  });
-}
-
-function loadLaniFile(file) {
-  const isGlb = /\.glb$/i.test(file.name);
-  const isGltf = /\.gltf$/i.test(file.name);
-  if (!isGlb && !isGltf) return Promise.reject(new Error('Choose a .glb or self-contained .gltf model.'));
-  status.textContent = 'CHARACTER RIG: READING ' + (isGlb ? 'GLB' : 'GLTF') + '…';
-  const sourcePromise = isGlb ? file.arrayBuffer() : file.text();
-  return sourcePromise.then(source => new Promise((resolve,reject) => {
-    gltfLoader.parse(source,'',gltf => {
-      try { resolve(attachLaniGltf(gltf)); }
-      catch (error) { reject(error); }
-    },reject);
-  }));
-}
-
-function playLaniAnimation(index,{loop=THREE.LoopRepeat,fade=0.25}={}) {
-  if (!laniMixer || !laniModel || !laniClips[index]) return false;
-  const next = laniMixer.clipAction(laniClips[index]);
-  next.reset().setLoop(loop,Infinity).fadeIn(fade).play();
-  if (laniAction) laniAction.fadeOut(fade);
-  laniAction = next;
-  modelState.activeClip = index;
-  return true;
-}
-
-window.LANICharacter = {loadModel:loadLaniModel,loadFile:loadLaniFile,playAnimation:playLaniAnimation,state:modelState};
-
-const rigFileInput = document.querySelector('#laniRigFile');
-const rigAnimationSelect = document.querySelector('#rigAnimation');
-rigFileInput.addEventListener('change',async () => {
-  const file = rigFileInput.files && rigFileInput.files[0];
-  if (!file) return;
-  if (!/\.(glb|gltf)$/i.test(file.name)) {
-    speech.textContent = 'Choose a .glb or self-contained .gltf character export.';
-    rigFileInput.value = '';
-    return;
-  }
-  try {
-    const rig = await loadLaniFile(file);
-    rigAnimationSelect.innerHTML = '<option value="">Choose animation…</option>';
-    rig.animations.forEach((clip,index) => {
-      const option = document.createElement('option');
-      option.value = String(index);
-      option.textContent = clip.name || ('Animation ' + (index+1));
-      rigAnimationSelect.appendChild(option);
-    });
-    rigAnimationSelect.disabled = !rig.animations.length;
-    if (!rig.animations.length) rigAnimationSelect.innerHTML = '<option value="">No embedded animations</option>';
-    speech.textContent = rig.animations.length ? 'Your character rig is ready. Choose an animation.' : 'Rig loaded, but no animation clips were embedded.';
-  } catch (error) {
-    modelState.loaded = false;
-    modelState.error = String(error);
-    laniModel = null;
-    laniMixer = null;
-    laniAction = null;
-    laniClips = [];
-    laniMorphTargets = [];
-    root.visible = true;
-    rigAnimationSelect.disabled = true;
-    status.textContent = 'RIG LOAD FAILED　·　PROCEDURAL CHARACTER RESTORED';
-    speech.textContent = 'That GLB could not be loaded. The original character is back.';
-  } finally {
-    rigFileInput.value = '';
-  }
+document.querySelectorAll('.achievement button').forEach(button=>{
+ button.addEventListener('click',()=>react(button.dataset.line,'surprised',button));
 });
-
-rigAnimationSelect.addEventListener('change',() => {
-  const index = Number(rigAnimationSelect.value);
-  if (rigAnimationSelect.value !== '' && playLaniAnimation(index)) {
-    speech.textContent = 'Playing: ' + (laniClips[index].name || 'Untitled animation');
-  }
-});
-const torso=new THREE.Group();root.add(torso);
-function sphere(parent,name,pos,scale,material,seg=32){const m=new THREE.Mesh(new THREE.SphereGeometry(1,seg,seg),material);m.name=name;m.position.set(...pos);m.scale.set(...scale);parent.add(m);return m}
-function cylinder(parent,name,pos,r1,r2,h,material,rot=[0,0,0]){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,32),material);m.name=name;m.position.set(...pos);m.rotation.set(...rot);parent.add(m);return m}
-function torus(parent,name,pos,r,t,material,rot=[0,0,0]){const m=new THREE.Mesh(new THREE.TorusGeometry(r,t,10,48),material);m.name=name;m.position.set(...pos);m.rotation.set(...rot);parent.add(m);return m}
-// shoulders, jacket, neckline
-sphere(torso,'jacketShoulders',[0,-1.22,0],[1.48,.92,.65],coat);
-sphere(torso,'innerTop',[0,-1.13,.52],[.65,.72,.15],dark);
-sphere(torso,'neck',[0,-.48,.06],[.36,.52,.35],skin);
-sphere(torso,'collarL',[-.38,-.62,.44],[.25,.58,.16],violet);
-sphere(torso,'collarR',[.38,-.62,.44],[.25,.58,.16],violet);
-torus(torso,'necklace',[0,-.65,.59],.43,.025,gold,[.15,0,0]);sphere(torso,'pendant',[0,-1.06,.63],[.09,.14,.05],gold);
-// head and face
-const head=new THREE.Group();head.position.set(0,.5,.05);root.add(head);
-sphere(head,'face',[0,0,0],[.91,1.13,.68],skin,48);
-sphere(head,'earL',[-.88,-.05,0],[.2,.31,.18],skinHi);sphere(head,'earR',[.88,-.05,0],[.2,.31,.18],skinHi);
-for(const x of [-.32,.32]){const side=x<0?'L':'R';sphere(head,'eyeWhite'+side,[x,.12,.62],[.235,.145,.075],white);sphere(head,'iris'+side,[x,.12,.692],[.105,.115,.048],iris);const p=sphere(head,'pupil'+side,[x,.12,.727],[.055,.078,.025],dark);p.userData.baseX=x;sphere(head,'glint'+side,[x-.025,.17,.75],[.035,.035,.018],white);const lid=sphere(head,'lid'+side,[x,.12,.765],[.235,.004,.055],skinHi);lid.userData.openY=.004;const brow=sphere(head,'brow'+side,[x,.39,.59],[.25,.06,.07],hair);brow.userData.baseY=.39}
-sphere(head,'nose',[0,-.12,.68],[.085,.12,.1],skinHi);
-const mouth=sphere(head,'mouth',[0,-.42,.64],[.22,.065,.045],mat('#762444',.28));mouth.userData.normalY=.065;
-sphere(head,'lowerLip',[0,-.47,.645],[.13,.025,.025],mat('#d8798c',.3));
-// Hair cap and curls, layered for volume
-sphere(head,'hairCap',[0,.73,-.05],[1.02,.88,.76],hair,40);
-const curls=[[-.78,.65,.05,.36],[-.48,1.12,0,.38],[0,1.28,-.02,.42],[.48,1.12,0,.38],[.8,.68,.05,.36],[-.92,.1,0,.3],[.92,.1,0,.3],[-.78,-.38,-.02,.28],[.78,-.38,-.02,.28],[-.48,.78,.54,.29],[-.12,.96,.62,.3],[.28,.9,.57,.3],[.55,.66,.45,.27],[-.55,.45,.46,.25]];
-curls.forEach((c,i)=>sphere(head,'curl'+i,[c[0],c[1],c[2]],[c[3],c[3]*.92,c[3]*.84],i%3===0?hairHi:hair,24));
-// high curly ponytail silhouette, inspired by the character portrait
-const pony=new THREE.Group();pony.position.set(0,1.15,-.48);head.add(pony);pony.rotation.z=-.12;
-sphere(pony,'ponytailBase',[0,.28,-.12],[.66,.72,.62],hair,32);
-for(let i=0;i<22;i++){const a=i*2.399,rad=.34+(i%4)*.11,y=.12+(i%7)*.17;const q=sphere(pony,'ponytailCurl'+i,[Math.cos(a)*rad,y,Math.sin(a)*rad-.12],[.19+(i%3)*.025,.22,.19],i%4===0?hairHi:hair,18);q.userData.phase=a;q.userData.swing=.012+(i%4)*.004}
-// long face-framing tendrils
-for(const side of [-1,1]){const strand=sphere(head,'curlTendril'+side,[side*.72,-.1,.45],[.11,.58,.12],hairHi);strand.rotation.z=side*-.2}
-// headband arc of gems
-for(let i=0;i<=18;i++){const t=-1.25+i*2.5/18; sphere(head,'headbandGem'+i,[.98*Math.sin(t),.87+1.02*Math.cos(t),-.05],[.075,.075,.075],i%3===0?pink:violet,16)}
-// headphone ear cups and star discs
-for(const side of [-1,1]){const x=side*1.03;const cup=cylinder(head,'headphoneCup'+side,[x,-.03,.02],.31,.31,.22,violet,[0,0,Math.PI/2]);sphere(head,'headphoneGlow'+side,[x*1.03,-.03,.16],[.22,.22,.06],pink);sphere(head,'headphoneCore'+side,[x*1.04,-.03,.21],[.15,.15,.035],violet);torus(head,'earring'+side,[side*.91,-.48,.15],.12,.025,gold,[Math.PI/2,0,0])}
-// small jacket patches
-sphere(torso,'patchL',[-.86,-1.27,.57],[.19,.19,.035],violet);sphere(torso,'patchStar',[-.86,-1.27,.61],[.08,.08,.02],gold);
-
-// Facial styling guided by the supplied character reference: warm deep-brown skin,
-// glossy plum curls, gold details, statement headphones and lavender streetwear.
-const cheek=mat('#a94e48',.68),lash=mat('#24101f',.32),freckle=mat('#54252b',.8);
-for(const side of [-1,1]){
-  // Soft cheek highlight and a small constellation of freckles.
-  sphere(head,'cheekGlow'+side,[side*.53,-.22,.585],[.18,.085,.018],skinHi);
-  for(let i=0;i<5;i++){
-    const fx=side*(.48+(i%3)*.065), fy=-.17-Math.floor(i/3)*.075+(i%2)*.012;
-    sphere(head,'freckle'+side+'_'+i,[fx,fy,.64],[.014,.014,.009],freckle,10);
-  }
-  // Fine upper lash line and outer lashes.
-  const lashLine=new THREE.Mesh(new THREE.TorusGeometry(.225,.018,6,32,Math.PI),lash);
-  lashLine.position.set(side*.32,.125,.665);lashLine.rotation.z=side*.06;head.add(lashLine);
-  for(let i=0;i<3;i++){
-    const lashTip=sphere(head,'lash'+side+'_'+i,[side*(.48+i*.025),.19+i*.035,.665],[.018,.075,.016],lash,12);
-    lashTip.rotation.z=side*-.38;
-  }
-}
-// A delicate gold hair chain across the front curls.
-for(let i=0;i<13;i++){
-  const x=-.54+i*.09, y=1.01-.22*Math.pow(x,2);
-  const bead=sphere(head,'goldHairChain'+i,[x,y,.66],[.028,.035,.025],gold,12);
-}
-// Layered necklaces and the signature crescent charm.
-torus(torso,'upperChain',[0,-.83,.66],.49,.018,gold,[.18,0,0]);
-torus(torso,'lowerChain',[0,-1.01,.65],.61,.016,gold,[.2,0,0]);
-const crescentShape=new THREE.Shape();
-crescentShape.moveTo(0,.18);crescentShape.quadraticCurveTo(.22,.22,.18,0);crescentShape.quadraticCurveTo(.12,-.2,-.08,-.16);crescentShape.quadraticCurveTo(.08,-.02,0,.18);
-const crescent=new THREE.Mesh(new THREE.ExtrudeGeometry(crescentShape,{depth:.035,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.012,bevelThickness:.01}),gold);
-crescent.position.set(.02,-1.34,.72);torso.add(crescent);
-// Jacket lapel piping and cuff-like shoulder details.
-for(const side of [-1,1]){
-  const seam=sphere(torso,'jacketSeam'+side,[side*.92,-1.52,.49],[.07,.46,.045],violet);
-  seam.rotation.z=side*.28;
-  torus(torso,'cuffAccent'+side,[side*1.25,-1.45,.35],.23,.035,pink,[0,Math.PI/2,side*.25]);
-}
-// Fine flyaway curls add depth around the silhouette.
-for(let i=0;i<8;i++){
-  const side=i%2===0?-1:1, x=side*(.78+(i%3)*.045), y=.54-Math.floor(i/2)*.23;
-  const strand=sphere(head,'flyaway'+i,[x,y,.22],[.055,.24,.06],i%3===0?hairHi:hair,18);
-  strand.rotation.z=side*.28;
-}
-
-const gaspBurst=new THREE.Group();head.add(gaspBurst);gaspBurst.visible=false;const burstMaterials=[gold,pink,violet,white];for(let i=0;i<12;i++){const spark=new THREE.Mesh(new THREE.OctahedronGeometry(.075,0),burstMaterials[i%burstMaterials.length]);const angle=-Math.PI/2+i*Math.PI*2/12;spark.userData.angle=angle;spark.position.set(Math.cos(angle)*1.18,Math.sin(angle)*1.18,.82);spark.rotation.set(angle*.3,angle*.2,angle);gaspBurst.add(spark)}
-const particles=new THREE.Group();scene.add(particles);for(let i=0;i<90;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.012+Math.random()*.018,8,8),i%3===0?pink:white);p.position.set((Math.random()-.5)*7,(Math.random()-.5)*6-0.1,-1-Math.random()*2);p.userData.phase=Math.random()*6.28;particles.add(p)}
-const target={x:0,y:0},smooth={x:0,y:0};let reactionUntil=0,reactionStart=0,reactionKind='idle',reactionTimer,autoLook=false,speaking=false,speechPulse=0;function react(line,kind='surprised',focusElement=null){speech.textContent=line;reactionKind=kind;reactionStart=performance.now();reactionUntil=reactionStart+1550;if(focusElement){const stageRect=stage.getBoundingClientRect(),focusRect=focusElement.getBoundingClientRect();target.x=THREE.MathUtils.clamp(((focusRect.left+focusRect.width/2)-(stageRect.left+stageRect.width/2))/(stageRect.width/2),-1,1);target.y=THREE.MathUtils.clamp(-((focusRect.top+focusRect.height/2)-(stageRect.top+stageRect.height/2))/(stageRect.height/2),-1,1)}status.textContent='ACHIEVEMENT EVENT: DETECTED　·　REACTION: '+kind.toUpperCase();if(laniMixer&&laniClips.length>1)playLaniAnimation(1,{loop:THREE.LoopOnce,fade:.16});if(laniAction)laniAction.clampWhenFinished=true;clearTimeout(reactionTimer);reactionTimer=setTimeout(()=>{speech.textContent='That achievement? We love to see it.';status.textContent='3D SCENE: ONLINE　·　EYE TRACKING: ACTIVE　·　MOOD: CURIOUS';reactionKind='idle'},1800)}
-stage.addEventListener('pointermove',e=>{if(dragging)return;const r=stage.getBoundingClientRect();target.x=((e.clientX-r.left)/r.width-.5)*2;target.y=((e.clientY-r.top)/r.height-.5)*2});
-stage.addEventListener('pointerleave',()=>{if(!autoLook&&!dragging){target.x=0;target.y=0}});
-document.querySelector('#poseSurprise').addEventListener('click',()=>react('Whoa! A new challenge? I’m ready.','surprised'));
+document.querySelector('#poseSurprise').addEventListener('click',()=>react('Whoa. A new challenge? I’m ready.','surprised'));
 document.querySelector('#poseSmile').addEventListener('click',()=>react('That’s the energy. Let’s build something brilliant.','delighted'));
-document.querySelector('#centerView').addEventListener('click',()=>{autoLook=false;target.x=0;target.y=0;document.querySelector('#autoLook').setAttribute('aria-pressed','false');document.querySelector('#autoLook').textContent='Auto-look: off';speech.textContent='Back to centre. What are we building next?'});
-document.querySelector('#autoLook').addEventListener('click',e=>{autoLook=!autoLook;e.currentTarget.setAttribute('aria-pressed',String(autoLook));e.currentTarget.textContent='Auto-look: '+(autoLook?'on':'off')});
-document.querySelectorAll('.achievement button').forEach(b=>b.addEventListener('click',()=>react(b.dataset.line,'surprised',b)));
-
-
-let dragging=false,lastX=0,lastY=0,dragYaw=0,dragPitch=0;
-const ambientLight=new THREE.PointLight(0xf6b8c3,0,8);ambientLight.position.set(0,0,4);scene.add(ambientLight);
-stage.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;dragging=true;lastX=e.clientX;lastY=e.clientY;stage.setPointerCapture?.(e.pointerId);stage.classList.add('is-dragging')});
-stage.addEventListener('pointermove',e=>{
- const rect=stage.getBoundingClientRect();ambientLight.position.set(((e.clientX-rect.left)/rect.width-.5)*6,-((e.clientY-rect.top)/rect.height-.5)*5,3);ambientLight.intensity=22;
- if(dragging){dragYaw+=(e.clientX-lastX)*.006;dragPitch+=(e.clientY-lastY)*.004;dragYaw=Math.max(-.75,Math.min(.75,dragYaw));dragPitch=Math.max(-.35,Math.min(.35,dragPitch));lastX=e.clientX;lastY=e.clientY;target.x=Math.max(-1,Math.min(1,dragYaw*1.4));target.y=Math.max(-1,Math.min(1,dragPitch*1.8))}
+document.querySelector('#centerView').addEventListener('click',()=>{
+ autoLook=false;
+ const toggle=document.querySelector('#autoLook');
+ toggle.setAttribute('aria-pressed','false');
+ toggle.textContent='Auto-look: off';
+ aimAt(0,0);
+ speech.textContent='Back to centre. What are we building next?';
+ status.textContent='GAZE RESET　·　PORTRAIT CENTRED';
 });
-function stopDrag(){dragging=false;stage.classList.remove('is-dragging')}
-stage.addEventListener('pointerup',stopDrag);stage.addEventListener('pointercancel',stopDrag);
-stage.addEventListener('pointerleave',()=>{ambientLight.intensity=0;if(!autoLook&&!dragging&&performance.now()>=reactionUntil){target.x=0;target.y=0}});
-stage.addEventListener('dblclick',()=>react('Caught you looking. Shall we make something extraordinary?','delighted'));
-stage.addEventListener('wheel',e=>{e.preventDefault();camera.position.z=Math.max(7.1,Math.min(10.2,camera.position.z+e.deltaY*.003));},{passive:false});
-
-const keyStep=.22;
-window.addEventListener('keydown',e=>{
-  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
-    e.preventDefault();autoLook=false;
-    target.x=Math.max(-1,Math.min(1,target.x+(e.key==='ArrowLeft'?-keyStep:e.key==='ArrowRight'?keyStep:0)));
-    target.y=Math.max(-1,Math.min(1,target.y+(e.key==='ArrowUp'?-keyStep:e.key==='ArrowDown'?keyStep:0)));
-    speech.textContent='I see you. Keep exploring.';
-  } else if(e.key==='1'){react('Whoa! A new challenge? I’m ready.','surprised')}
-  else if(e.key==='2'){react('That’s the energy. Let’s build something brilliant.','delighted')}
-  else if(e.key==='0'){target.x=0;target.y=0;autoLook=false;speech.textContent='Gaze reset. Ready for the next mission.'}
+document.querySelector('#autoLook').addEventListener('click',event=>{
+ autoLook=!autoLook;
+ event.currentTarget.setAttribute('aria-pressed',String(autoLook));
+ event.currentTarget.textContent='Auto-look: '+(autoLook?'on':'off');
+ if(!autoLook)aimAt(0,0);
+ speech.textContent=autoLook?'Taking a little look around.':'I’m right here. What’s next?';
+ status.textContent=autoLook?'AMBIENT MODE　·　SLOW MOTION ACTIVE':'PORTRAIT ONLINE　·　POINTER PARALLAX ACTIVE';
 });
-
-
 const voiceLine="I’m Rejoice Nwocha, also known as LANI THE DATA WEAPON. I build intelligent systems, data products and human-centred technology. Welcome to my mission control.";
-const speakButton=document.querySelector('#speakLani');
 function speakLani(){
-  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
-    speech.textContent='Speech playback is not supported in this browser.';return;
-  }
-  window.speechSynthesis.cancel();
-  const utterance=new SpeechSynthesisUtterance(voiceLine);
-  utterance.rate=.94;utterance.pitch=1.08;utterance.volume=1;
-  const voices=window.speechSynthesis.getVoices();
-  const preferred=voices.find(v=>/^en(-|_)(GB|NG|US)/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
-  if(preferred)utterance.voice=preferred;
-  utterance.onstart=()=>{speaking=true;speech.textContent='Hey! I’m LANI. Welcome to my mission control.';status.textContent='VOICE SYSTEM: ACTIVE　·　LIP MOVEMENT: ACTIVE'};
-  utterance.onend=utterance.onerror=()=>{speaking=false;status.textContent='3D SCENE: ONLINE　·　EYE TRACKING: ACTIVE　·　MOOD: CURIOUS'};
-  window.speechSynthesis.speak(utterance);
+ if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
+  speech.textContent='Speech playback is not supported in this browser.';return;
+ }
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(voiceLine);
+ utterance.rate=.94;utterance.pitch=1.04;utterance.volume=1;
+ const voices=window.speechSynthesis.getVoices();
+ const preferred=voices.find(v=>/^en(-|_)(GB|NG|US)/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
+ if(preferred)utterance.voice=preferred;
+ utterance.onstart=()=>{speech.textContent='Hey. I’m LANI. Welcome to my mission control.';status.textContent='VOICE SYSTEM ACTIVE　·　INTRODUCTION PLAYING'};
+ utterance.onend=utterance.onerror=()=>{status.textContent='PORTRAIT ONLINE　·　POINTER PARALLAX ACTIVE　·　MOOD: CURIOUS'};
+ window.speechSynthesis.speak(utterance);
 }
-speakButton.addEventListener('click',speakLani);
-
-document.querySelectorAll('button').forEach(b=>{if(!b.hasAttribute('type'))b.setAttribute('type','button')});
-document.querySelector('#unlock').addEventListener('click',e=>react('NEW QUEST ENERGY! Achievement unlocked! ✨','delighted',e.currentTarget));
-const clock=new THREE.Clock();let nextBlink=2.4,blinkStart=-1,blinkDuration=.16;const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;let frame=0;
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);
-function animate(){
-  frame=requestAnimationFrame(animate);
-  if(document.hidden){return}
-  const delta=clock.getDelta(),t=clock.elapsedTime,now=performance.now();
-  if(laniMixer)laniMixer.update(delta);
-  const reacting=now<reactionUntil,surprised=reacting&&reactionKind==='surprised',delighted=reacting&&reactionKind==='delighted';
-  const reactionProgress=reacting?THREE.MathUtils.clamp((now-reactionStart)/1550,0,1):1;
-  const reactionPulse=reacting?Math.sin(Math.PI*reactionProgress):0;
-  const gaspAmount=surprised?reactionPulse:0;
-  const motionScale=reducedMotion?0.25:1;
-  if(autoLook){target.x=Math.sin(t*.38)*.52;target.y=Math.sin(t*.57)*.22}
-  smooth.x+=(target.x-smooth.x)*.075;smooth.y+=(target.y-smooth.y)*.075;
-  if(laniModel){applyRigGaze(laniHeadBone,laniBoneRest.get(laniHeadBone),smooth.x*.22,-smooth.y*.12,1);applyRigGaze(laniNeckBone,laniBoneRest.get(laniNeckBone),smooth.x*.09,-smooth.y*.045,1);const jawBase=laniClips[modelState.activeClip]?.tracks.some(track=>track.name.toLowerCase().includes('jaw'))?laniJawBone?.quaternion.clone():laniBoneRest.get(laniJawBone);if(laniJawBone&&jawBase){const jawOpen=speaking ? 0.12+0.12*Math.abs(Math.sin(now*.024)) : surprised ? 0.12+gaspAmount*0.08 : delighted ? 0.025 : 0;laniJawBone.quaternion.copy(jawBase).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(jawOpen,0,0,'XYZ')))}}
-  head.rotation.y=smooth.x*.3;head.rotation.x=-smooth.y*.16;
-  
-  root.position.y=Math.sin(t*1.1)*.045*motionScale;
-  torso.scale.y=1+Math.sin(t*1.1)*.008*motionScale+gaspAmount*.018;
-  torso.position.y=gaspAmount*.065;
-  torso.rotation.x=-gaspAmount*.055;
-  head.scale.set(1+gaspAmount*.035,1+gaspAmount*.055,1+gaspAmount*.015);
-  pony.rotation.z=-.12+Math.sin(t*.8)*.025*motionScale-gaspAmount*.055;
-  if(t>nextBlink){blinkStart=t;nextBlink=t+2.7+Math.random()*2.5}
-  let blink=0;if(blinkStart>=0&&t-blinkStart<blinkDuration){blink=Math.sin(Math.PI*(t-blinkStart)/blinkDuration)}
-  const px=smooth.x*.11+Math.sin(t*.42)*.012*motionScale,py=-smooth.y*.075+Math.sin(t*.7)*.008*motionScale;
-  if(root.visible){for(const side of ['L','R']){
-    const p=head.getObjectByName('pupil'+side),irisMesh=head.getObjectByName('iris'+side),eye=head.getObjectByName('eyeWhite'+side);
-    p.position.x=(side==='L'?-0.32:.32)+px;p.position.y=.12+py;
-    const openness=Math.max(.08,1-.96*blink);
-    const surpriseOpen=surprised?1.28+gaspAmount*.12:1;eye.scale.y=.145*openness*surpriseOpen;irisMesh.scale.y=.115*openness*(surprised?1.12+gaspAmount*.06:1);p.scale.y=.078*openness*(surprised?1.12+gaspAmount*.06:1);
-    head.getObjectByName('brow'+side).position.y=now<reactionUntil?(reactionKind==='surprised'?.53+gaspAmount*.06:.43+reactionPulse*.025):.39;
-  }}
-  if(laniMorphTargets.length){setLaniExpression('blink',blink);setLaniExpression('jaw',speaking?(.15+.5*Math.abs(Math.sin(now*.024))):0);setLaniExpression('smile',delighted?.7:0)}
-  if(root.visible){const m=head.getObjectByName('mouth');const lipMotion=speaking?(.065+Math.abs(Math.sin(now*.024))*.12):.065;m.scale.y=surprised?.23+gaspAmount*.085:delighted?.105:lipMotion;m.scale.x=delighted?.27:speaking?.25:surprised?.245:.22;m.position.y=surprised?-.36-gaspAmount*.018:delighted?-.405:-.42;}
-  if(root.visible){head.rotation.z=Math.sin(t*.8)*.018*motionScale+(surprised?-.09*reactionPulse:delighted?.055*reactionPulse:0);}
-  gaspBurst.visible=reacting;gaspBurst.children.forEach((spark,i)=>{const angle=spark.userData.angle,radius=1.18+reactionPulse*.24;spark.position.set(Math.cos(angle)*radius,Math.sin(angle)*radius,.82);spark.scale.setScalar(.2+reactionPulse*.9);spark.rotation.z+=.025*motionScale});
-  if(laniModel){laniModel.rotation.y=smooth.x*.08+dragYaw*.12;laniModel.position.y=laniModelBaseY+Math.sin(t*1.1)*.035*motionScale;}
-  if(root.visible)pony.children.forEach(q=>{if(q.userData.swing){q.rotation.z=Math.sin(t*1.15+q.userData.phase)*q.userData.swing*motionScale}});
-  particles.children.forEach(p=>{p.position.y+=Math.sin(t+p.userData.phase)*.0008*motionScale;p.rotation.y+=.002*motionScale});
-  renderer.render(scene,camera);
-}
-document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){clock.stop();cancelAnimationFrame(frame)}
-  else{clock.start();animate()}
+document.querySelector('#speakLani').addEventListener('click',speakLani);
+document.querySelector('#unlock').addEventListener('click',event=>react('New quest energy. Achievement unlocked.','delighted',event.currentTarget));
+window.addEventListener('keydown',event=>{
+ if(event.target instanceof HTMLInputElement||event.target instanceof HTMLTextAreaElement||event.target instanceof HTMLSelectElement)return;
+ if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)){
+  event.preventDefault();autoLook=false;
+  const dx=event.key==='ArrowLeft'?-0.22:event.key==='ArrowRight'?0.22:0;
+  const dy=event.key==='ArrowUp'?0.22:event.key==='ArrowDown'?-0.22:0;
+  aimAt(current.x+dx,current.y+dy);
+  speech.textContent='I see you. Keep exploring.';
+ }else if(event.key==='1')react('Whoa. A new challenge? I’m ready.','surprised');
+ else if(event.key==='2')react('That’s the energy. Let’s build something brilliant.','delighted');
+ else if(event.key==='0'){aimAt(0,0);autoLook=false;stage.classList.remove('is-reacting','is-gasping','is-delighted');speech.textContent='Gaze reset. Ready for the next mission.'}
 });
-window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);if('speechSynthesis' in window)window.speechSynthesis.cancel();speaking=false;renderer.dispose()});
-window.addEventListener('pageshow',()=>{if(!document.hidden){clock.start();animate()}});
-status.textContent = '3D SCENE ONLINE　·　POINTER GAZE ACTIVE　·　ACHIEVEMENT REACTIONS READY';
-animate();</script></body></html>
+function animate(time){
+ raf=requestAnimationFrame(animate);
+ const dt=Math.min(40,time-lastTime||16);lastTime=time;
+ if(document.hidden)return;
+ if(autoLook&&!reducedMotion){const t=time*.0003;aimAt(Math.sin(t)*.26,Math.sin(t*.73)*.14)}
+ const ease=reducedMotion?.24:.09;
+ current.x+=(target.x-current.x)*ease;
+ current.y+=(target.y-current.y)*ease;
+ const x=current.x,y=current.y;
+ portrait.style.transform='translate3d('+(-x*7)+'px,'+(y*5-1.5)+'px,0) scale('+(1.015+Math.abs(x)*.007+Math.abs(y)*.004)+') rotateY('+(x*1.65)+'deg) rotateX('+(-y*1.1)+'deg)';
+}
+raf=requestAnimationFrame(animate);
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){cancelAnimationFrame(raf);if('speechSynthesis' in window)window.speechSynthesis.cancel()}
+ else{lastTime=0;raf=requestAnimationFrame(animate)}
+});
+window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);if('speechSynthesis' in window)window.speechSynthesis.cancel()});
+</script></body></html>

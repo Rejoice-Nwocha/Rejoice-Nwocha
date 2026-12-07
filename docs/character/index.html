@@ -34,8 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #laniPortrait{position:relative;z-index:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform:translate3d(0,0,0) scale(1.015);transform-origin:50% 60%;filter:drop-shadow(0 22px 45px #02030bc7);transition:transform .38s cubic-bezier(.2,.72,.22,1),filter .35s;will-change:transform}
 .stage.is-gasping #laniPortrait{transform:translate3d(0,-7px,0) scale(1.055);filter:drop-shadow(0 22px 48px #e878ce35) contrast(1.025)}
 .stage.is-delighted #laniPortrait{transform:translate3d(0,-4px,0) scale(1.035);filter:drop-shadow(0 22px 48px #87e8f233)}
-.stage.is-idle #laniPortrait{animation:portraitFloat 6s ease-in-out infinite}
-@keyframes portraitFloat{0%,100%{transform:translate3d(0,0,0) scale(1.015)}50%{transform:translate3d(0,-5px,0) scale(1.02)}}
+.stage.is-idle #laniPortrait{animation:none}
 .stage-meta{position:absolute;z-index:4;top:28px;left:31px;display:flex;flex-direction:column;gap:5px;pointer-events:none}
 .stage-meta strong{font:500 .63rem var(--mono);letter-spacing:.18em;color:#f4eaff}
 .stage-meta span{font:400 .55rem var(--mono);letter-spacing:.12em;color:#a8a4c1}
@@ -222,7 +221,11 @@ function animate(time){
  current.x+=(target.x-current.x)*ease;
  current.y+=(target.y-current.y)*ease;
  const x=current.x,y=current.y;
- portrait.style.transform='translate3d('+(-x*7)+'px,'+(y*5-1.5)+'px,0) scale('+(1.015+Math.abs(x)*.007+Math.abs(y)*.004)+') rotateY('+(x*1.65)+'deg) rotateX('+(-y*1.1)+'deg)';
+ const gasp=stage.classList.contains('is-gasping'),delight=stage.classList.contains('is-delighted');
+ const floatY=reducedMotion?0:Math.sin(time*.00125)*2.2;
+ const lift=gasp?-7:delight?-4:0;
+ const scale=1.015+Math.abs(x)*.007+Math.abs(y)*.004+(gasp?.035:delight?.02:0);
+ portrait.style.transform='translate3d('+(-x*7)+'px,'+(y*5-1.5+floatY+lift)+'px,0) scale('+scale+') rotateY('+(x*1.65)+'deg) rotateX('+(-y*1.1)+'deg)';
 }
 raf=requestAnimationFrame(animate);
 document.addEventListener('visibilitychange',()=>{

@@ -119,6 +119,10 @@ body:after{opacity:.025}
 .orbit-ring{position:absolute;z-index:1;left:50%;top:43%;width:min(76%,500px);aspect-ratio:1;border:1px solid #d4a7e82c;border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg) rotateZ(-18deg);pointer-events:none;box-shadow:0 0 30px #b38dff12,inset 0 0 20px #f26cc412}
 .orbit-ring:before,.orbit-ring:after{content:"";position:absolute;inset:9%;border:1px dashed #76efff34;border-radius:50%}
 .orbit-ring:after{inset:19%;border-style:solid;border-color:#f18aca2c}
+.orbit-ring{animation:orbitPulse 7.5s ease-in-out infinite}
+@keyframes orbitPulse{0%,100%{opacity:.55;filter:brightness(.88);box-shadow:0 0 20px #b38dff0e,inset 0 0 12px #f26cc40d}50%{opacity:1;filter:brightness(1.28);box-shadow:0 0 42px #b38dff25,inset 0 0 28px #f26cc41c}}
+.stage:focus-within .orbit-ring{opacity:1;filter:brightness(1.35)}
+
 .stage-meta{top:32px;left:35px;gap:6px}
 .stage-meta strong{font:600 .65rem var(--mono);letter-spacing:.16em;color:#fff}
 .stage-meta span{font:400 .55rem var(--mono);letter-spacing:.15em;color:#b6b0d0}
@@ -157,7 +161,7 @@ footer{font:500 .53rem/2.1 var(--mono);color:#a8a2ba;letter-spacing:.14em}
 @media(max-width:900px){.stage{height:min(840px,112vw);min-height:600px}}
 @media(max-width:620px){.stage{height:610px;min-height:0}.stage-meta{top:23px;left:23px}.stage-index{top:23px;right:23px}.status{left:18px;right:18px;bottom:17px}.title{font-size:clamp(2.2rem,10vw,3.25rem)}}
 @media(hover:none){.stage{cursor:pointer}.portrait-light{opacity:.46}}
-@media(prefers-reduced-motion:reduce){.orbit-ring{animation:none!important}.portrait-light{transition:none}}
+@media(prefers-reduced-motion:reduce){.orbit-ring{animation:none!important}.portrait-light{transition:none}.stage.is-reacting .reaction-stamp,.spark{animation:none!important}}
 </style>
 </head><body><main class="shell">
 <header class="top"><div><div class="brand">LANI <span style="color:var(--pink)">/ CHARACTER.EXE</span></div><div class="tag">REJOICE NWOCHA · NEO-NOIR IDENTITY SYSTEM</div></div><a href="https://github.com/Rejoice-Nwocha"><svg class="medal" style="display:inline-grid;width:22px;height:22px;margin:0 6px 0 0;vertical-align:middle" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6H4V5h6"/></svg>GITHUB</a></header>

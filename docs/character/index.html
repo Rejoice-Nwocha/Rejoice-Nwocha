@@ -275,7 +275,11 @@ function markAlternateReady(img){
   if(frontFace.classList.contains('is-broken')){
    stage.classList.remove('is-loading-portrait','portrait-unavailable');
    stage.setAttribute('aria-busy','false');
-   if(portrait.dataset.face==='front'||!portrait.dataset.face)showFace(img.dataset.face);
+   if(pendingFace===img.dataset.face&&!img.classList.contains('is-broken')){
+    const face=pendingFace;pendingFace=null;showFace(face);
+   }else if(portrait.dataset.face==='front'||!portrait.dataset.face){
+    showFace(img.dataset.face);
+   }
   }else if(pendingFace===img.dataset.face&&!img.classList.contains('is-broken')){
    const face=img.dataset.face;pendingFace=null;showFace(face);
   }

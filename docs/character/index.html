@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #laniPortrait:focus-visible{outline:2px solid #f4d9df;outline-offset:-10px}
 .face-layer{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:0;transition:opacity .25s ease;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .face-layer.is-active{opacity:1}
-.face-layer[data-face="front"]{z-index:1;opacity:1!important}
+.face-layer[data-face="front"]{z-index:1;opacity:1!important}.face-layer[data-face="left"]{transform:scaleX(-1)}
 .face-layer:not([data-face="front"]){z-index:2}
 .face-layer.is-active:not([data-face="front"]){opacity:1}
 .face-layer.is-broken{display:none!important}
@@ -152,12 +152,12 @@ footer{margin-top:42px;padding:18px 0 0;border-top:1px solid var(--line);color:#
 <div class="portrait-wrap" id="portraitWrap">
 <div class="portrait-glow"></div><div class="orbit-ring" aria-hidden="true"></div><div class="portrait-light" aria-hidden="true"></div>
 <div id="laniPortrait" class="portrait-stack" tabindex="0" role="button" aria-label="Interact with LANI portrait" aria-describedby="portraitHint">
-<img class="face-layer is-active" data-face="front" src="./assets/lani-front.webp" alt="Rejoice Nwocha character portrait, looking forward" fetchpriority="high" loading="eager" decoding="async" draggable="false">
-<img class="face-layer" data-face="left" src="./assets/lani-look-left.webp" alt="" aria-hidden="true" loading="eager" decoding="async" draggable="false">
-<img class="face-layer" data-face="right" src="./assets/lani-look-right.webp" alt="" aria-hidden="true" loading="eager" decoding="async" draggable="false">
-<img class="face-layer" data-face="amazed" src="./assets/lani-amazed.webp" alt="" aria-hidden="true" loading="eager" decoding="async" draggable="false">
-<img class="face-layer" data-face="smile" src="./assets/lani-smile.webp" alt="" aria-hidden="true" loading="eager" decoding="async" draggable="false">
-<img class="face-layer" data-face="blink" src="./assets/lani-blink.webp" alt="" aria-hidden="true" loading="eager" decoding="async" draggable="false">
+<img class="face-layer is-active" data-face="front" src="./assets/lani-front.webp?v=20261209" alt="Rejoice Nwocha character portrait, looking forward" fetchpriority="high" loading="eager" decoding="async" draggable="false">
+<img class="face-layer" data-face="left" src="./assets/lani-look-left.webp?v=20261209" alt="" aria-hidden="true" loading="eager" decoding="async" draggable="false">
+<img class="face-layer" data-face="right" src="./assets/lani-look-right.webp?v=20261209" alt="" aria-hidden="true" loading="eager" decoding="async" draggable="false">
+<img class="face-layer" data-face="amazed" src="./assets/lani-amazed.webp?v=20261209" alt="" aria-hidden="true" loading="eager" decoding="async" draggable="false">
+<img class="face-layer" data-face="smile" src="./assets/lani-smile.webp?v=20261209" alt="" aria-hidden="true" loading="eager" decoding="async" draggable="false">
+<img class="face-layer" data-face="blink" src="./assets/lani-blink.webp?v=20261209" alt="" aria-hidden="true" loading="eager" decoding="async" draggable="false">
 </div>
 </div>
 <div class="stage-meta"><strong>LANI · DIGITAL PORTRAIT</strong><span>A little personality in motion</span></div>
@@ -293,7 +293,7 @@ function markAlternateReady(img){
 function handleFrontImageError(){
  if(frontFace.dataset.fallbackAttempted!=='true'){
   frontFace.dataset.fallbackAttempted='true';
-  frontFace.src='./assets/lani-portrait.webp';
+  frontFace.src='./assets/lani-smile.webp?v=20261209';
   return;
  }
  frontFace.classList.add('is-broken');

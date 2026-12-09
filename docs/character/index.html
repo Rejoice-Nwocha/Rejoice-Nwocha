@@ -117,7 +117,26 @@ footer{margin-top:42px;padding:18px 0 0;border-top:1px solid var(--line);color:#
 .case-section li:before{content:"";position:absolute;top:.68em;left:0;width:6px;height:6px;border-radius:50%;background:#a87680}
 .case-connection{margin-top:27px;padding-top:21px;border-top:1px solid var(--line)}
 .case-connection p{max-width:740px;margin:0;color:#65565c;font:400 .94rem/1.65 var(--sans)}
-@media(max-width:620px){.case-modal{padding:10px}.case-dialog{max-height:92vh;padding:27px 20px 24px}.case-close{top:14px;right:16px}.case-kicker{margin-top:20px}.case-columns{grid-template-columns:1fr;gap:21px;margin-top:23px;padding-top:20px}.case-section h4,.case-connection h4{font-size:1.22rem}.case-section li{font-size:.88rem}}
+
+.case-evidence{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(18px,3vw,28px);align-items:center;margin-top:28px;padding:20px;border:1px solid #ddcec5;background:#f2eae3}
+.case-evidence-media{min-width:0;min-height:190px;display:grid;place-items:center;overflow:hidden;background:#e7d9d2;border-radius:4px}
+.case-evidence-media.is-image{display:block}
+.case-evidence-media img{display:block;width:100%;height:100%;min-height:190px;max-height:290px;object-fit:cover;object-position:center}
+.case-evidence-media.is-fallback{padding:24px;text-align:center;color:#775c65;font:500 .8rem var(--sans)}
+.case-evidence-label{margin:0 0 7px;color:var(--wine);font:600 .68rem var(--sans);letter-spacing:.09em;text-transform:uppercase}
+.case-evidence-copy h4{margin:0 0 9px;color:#4b303b;font:500 1.45rem/1.12 var(--serif)}
+.case-evidence-copy>p:not(.case-evidence-label){margin:0;color:#65565c;font:400 .88rem/1.6 var(--sans)}
+.case-evidence-facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+.case-evidence-facts span{padding:4px 8px;border:1px solid #d3c0b7;border-radius:2px;color:#684d57;font:600 .68rem var(--sans)}
+.case-evidence-link{display:inline-block;margin-top:15px;color:#784655;font:600 .82rem var(--sans);text-decoration:underline;text-decoration-color:#c7a8a6;text-underline-offset:3px}
+.case-flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;padding:22px;width:100%;height:100%;min-height:190px;background:linear-gradient(145deg,#f5eee8,#e5d6ce)}
+.case-flow-step{padding:10px 11px;border:1px solid #c9aaa8;background:#fbf7f2;color:#49333d;text-align:center;font:600 .75rem/1.3 var(--sans);border-radius:3px}
+.case-flow-arrow{color:#986b74;font:500 1.05rem var(--serif)}
+.case-principles{display:grid;gap:9px;width:100%;padding:18px}
+.case-principle{position:relative;padding:13px 14px 13px 38px;border:1px solid #d7c4bb;background:#fbf7f2;color:#503943;font:600 .8rem/1.4 var(--sans)}
+.case-principle:before{content:"";position:absolute;left:15px;top:50%;width:8px;height:8px;transform:translateY(-50%);border-radius:50%;background:#a87680}
+
+@media(max-width:620px){.case-modal{padding:10px}.case-dialog{max-height:92vh;padding:27px 20px 24px}.case-close{top:14px;right:16px}.case-kicker{margin-top:20px}.case-columns{grid-template-columns:1fr;gap:21px;margin-top:23px;padding-top:20px}.case-evidence{grid-template-columns:1fr;margin-top:23px;padding:13px}.case-evidence-media,.case-evidence-media img{min-height:160px}.case-evidence-copy h4{font-size:1.28rem}.case-section h4,.case-connection h4{font-size:1.22rem}.case-section li{font-size:.88rem}}
 @media(prefers-reduced-motion:reduce){.case-backdrop{backdrop-filter:none}}
 
 </style>
@@ -178,6 +197,16 @@ footer{margin-top:42px;padding:18px 0 0;border-top:1px solid var(--line);color:#
     <ul id="caseImpact"></ul>
    </div>
   </div>
+  <section class="case-evidence" aria-labelledby="caseEvidenceTitle">
+   <div class="case-evidence-media" id="caseEvidenceMedia" aria-hidden="true"></div>
+   <div class="case-evidence-copy">
+    <p class="case-evidence-label" id="caseEvidenceLabel">PROJECT EVIDENCE</p>
+    <h4 id="caseEvidenceTitle">A closer look at the work</h4>
+    <p id="caseEvidenceText"></p>
+    <div class="case-evidence-facts" id="caseEvidenceFacts"></div>
+    <a class="case-evidence-link" id="caseEvidenceLink" href="../index.html#work">Explore the project ↗</a>
+   </div>
+  </section>
   <div class="case-connection">
    <h4>Where this connects to my work</h4>
    <p id="caseConnection"></p>
@@ -318,7 +347,17 @@ const caseStudies={
    'Improve reliability, traceability and maintainability as the organisation grows.',
    'Create a foundation on which new features and services can be added safely.'
   ],
-  connection:'The ALX Software Engineering programme is part of Rejoice’s technical foundation. The same engineering thinking appears in her Care Sister work, including Flask services, webhook handling and API integrations.'
+  connection:'The ALX Software Engineering programme is part of Rejoice’s technical foundation. The same engineering thinking appears in her Care Sister work, including Flask services, webhook handling and API integrations.',
+  evidence:{
+   kind:'flow',
+   label:'ENGINEERING IN PRACTICE · PROTOTYPE',
+   title:'Care Sister’s message-handling flow',
+   text:'A simplified view of the prototype pathway: a WhatsApp message reaches the Evolution API, is passed to the Care Sister Flask webhook for safety checks and conversation handling, then a reply is sent back. The integration is still being engineered and tested.',
+   steps:['WhatsApp user','Evolution API','Flask webhook','Safety checks + state','Reply'],
+   facts:['Flask','Webhooks','Evolution API','Prototype in progress'],
+   href:'../care-sister.html',
+   linkLabel:'Read the Care Sister case study ↗'
+  }
  },
  data:{
   kicker:'DATA ANALYSIS · BUSINESS INTELLIGENCE',
@@ -336,7 +375,18 @@ const caseStudies={
    'Help teams compare results over time and see whether a decision or intervention is working.',
    'Replace guesswork with a shared, measurable basis for prioritising resources.'
   ],
-  connection:'This connects directly to Rejoice’s FMCG analysis, Renewable Energy dashboard and Postnatal Care Coverage work: different sectors, the same goal of turning complex datasets into information people can act on.'
+  connection:'This connects directly to Rejoice’s FMCG analysis, Renewable Energy dashboard and Postnatal Care Coverage work: different sectors, the same goal of turning complex datasets into information people can act on.',
+  evidence:{
+   kind:'image',
+   label:'DASHBOARD EVIDENCE · COMMERCIAL ANALYTICS',
+   title:'FMCG sales performance',
+   text:'A three-year commercial analytics project using PostgreSQL, Excel and Power BI to investigate regional performance, profitability and brand questions. The documented SQL scope contains 21 structured business questions.',
+   image:'https://raw.githubusercontent.com/Rejoice-Nwocha/fmcg-sales-dashboard/main/Dashboard%20Screenshot%20.png',
+   alt:'Power BI dashboard preview for the FMCG sales performance project',
+   facts:['2017–2019','PostgreSQL','Excel','Power BI','21 questions'],
+   href:'../fmcg-case-study.html',
+   linkLabel:'View the full FMCG case study ↗'
+  }
  },
  ai:{
   kicker:'AI & LLM ENGINEERING',
@@ -355,7 +405,17 @@ const caseStudies={
    'Help teams respond more consistently while keeping people responsible for important decisions.',
    'Turn an isolated AI demonstration into a system whose quality, cost and business value can be monitored.'
   ],
-  connection:'Rejoice’s AI and LLM interests include chatbot systems, model evaluation and the Care Sister concept. Her focus is on practical usefulness, responsible responses, accessibility and designing for people with limited connectivity—not simply adding a chatbot for its own sake.'
+  connection:'Rejoice’s AI and LLM interests include chatbot systems, model evaluation and the Care Sister concept. Her focus is on practical usefulness, responsible responses, accessibility and designing for people with limited connectivity—not simply adding a chatbot for its own sake.',
+  evidence:{
+   kind:'principles',
+   label:'APPLIED AI · DESIGN PRIORITIES',
+   title:'A conversational system designed around people',
+   text:'Care Sister explores postpartum support conversations with a focus on accessible language, safety-aware response handling and a clear place for human support. These are product and engineering priorities for an early-stage prototype—not a clinically validated service.',
+   steps:['Useful, understandable guidance','Safety checks and fallback paths','Human support for sensitive needs'],
+   facts:['Conversational AI','Safety-aware design','Accessibility','Early-stage prototype'],
+   href:'../care-sister.html',
+   linkLabel:'Explore the Care Sister initiative ↗'
+  }
  }
 };
 const caseModal=document.querySelector('#achievementDialog');
@@ -367,6 +427,12 @@ const caseIntro=document.querySelector('#caseIntro');
 const caseWork=document.querySelector('#caseWork');
 const caseImpact=document.querySelector('#caseImpact');
 const caseConnection=document.querySelector('#caseConnection');
+const caseEvidenceMedia=document.querySelector('#caseEvidenceMedia');
+const caseEvidenceLabel=document.querySelector('#caseEvidenceLabel');
+const caseEvidenceTitle=document.querySelector('#caseEvidenceTitle');
+const caseEvidenceText=document.querySelector('#caseEvidenceText');
+const caseEvidenceFacts=document.querySelector('#caseEvidenceFacts');
+const caseEvidenceLink=document.querySelector('#caseEvidenceLink');
 let focusBeforeCase=null;
 function fillCaseList(listElement,items){
  listElement.replaceChildren();
@@ -375,6 +441,47 @@ function fillCaseList(listElement,items){
   li.textContent=item;
   listElement.appendChild(li);
  });
+}
+function renderCaseEvidence(evidence){
+ caseEvidenceMedia.replaceChildren();
+ caseEvidenceFacts.replaceChildren();
+ caseEvidenceMedia.className='case-evidence-media '+(evidence.kind==='image'?'is-image':'is-graphic');
+ if(evidence.kind==='image'&&evidence.image){
+  const img=document.createElement('img');
+  img.src=evidence.image;
+  img.alt=evidence.alt||'Project preview';
+  img.loading='lazy';
+  img.decoding='async';
+  img.onerror=()=>{caseEvidenceMedia.replaceChildren();caseEvidenceMedia.classList.add('is-fallback');caseEvidenceMedia.textContent='Project preview unavailable';};
+  caseEvidenceMedia.appendChild(img);
+ }else{
+  const visual=document.createElement('div');
+  visual.className=evidence.kind==='flow'?'case-flow':'case-principles';
+  (evidence.steps||[]).forEach((step,index)=>{
+   const node=document.createElement('div');
+   node.className=evidence.kind==='flow'?'case-flow-step':'case-principle';
+   node.textContent=step;
+   visual.appendChild(node);
+   if(evidence.kind==='flow'&&index<(evidence.steps.length-1)){
+    const arrow=document.createElement('span');
+    arrow.className='case-flow-arrow';
+    arrow.setAttribute('aria-hidden','true');
+    arrow.textContent='→';
+    visual.appendChild(arrow);
+   }
+  });
+  caseEvidenceMedia.appendChild(visual);
+ }
+ caseEvidenceLabel.textContent=evidence.label||'PROJECT EVIDENCE';
+ caseEvidenceTitle.textContent=evidence.title||'A closer look at the work';
+ caseEvidenceText.textContent=evidence.text||'';
+ (evidence.facts||[]).forEach(fact=>{
+  const chip=document.createElement('span');
+  chip.textContent=fact;
+  caseEvidenceFacts.appendChild(chip);
+ });
+ caseEvidenceLink.href=evidence.href||'../index.html#work';
+ caseEvidenceLink.textContent=evidence.linkLabel||'Explore the project ↗';
 }
 function openCaseStudy(key){
  const item=caseStudies[key];
@@ -386,6 +493,7 @@ function openCaseStudy(key){
  fillCaseList(caseWork,item.work);
  fillCaseList(caseImpact,item.impact);
  caseConnection.textContent=item.connection;
+ renderCaseEvidence(item.evidence||{});
  caseModal.hidden=false;
  document.body.style.overflow='hidden';
  caseClose.focus();

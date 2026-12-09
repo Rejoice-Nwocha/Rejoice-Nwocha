@@ -240,23 +240,45 @@ function setAutoLook(enabled){
 function showFace(name){
  const requested=faceLayers.find(img=>img.dataset.face===name);
  const front=faceLayers.find(img=>img.dataset.face==='front');
- const chosen=requested&&!requested.classList.contains('is-broken')
-  ?requested
-  :front&&!front.classList.contains('is-broken')
-   ?front
-   :faceLayers.find(img=>!img.classList.contains('is-broken'))||front||faceLayers[0];
+ const chosen=requested&&!requested.classList.contains('is-broken')&&
+  (requested===front||requested.dataset.ready==='true')
+   ?requested
+   :front&&!front.classList.contains('is-broken')?front
+   :faceLayers.find(img=>img.dataset.ready==='true'&&!img.classList.contains('is-broken'))||front||faceLayers[0];
+ pendingFace=chosen===requested?null:name;
  faceLayers.forEach(img=>img.classList.toggle('is-active',img===chosen));
  portrait.dataset.face=chosen.dataset.face;
 }
 const frontFace=faceLayers.find(img=>img.dataset.face==='front');
+let pendingFace=null;
 function markPortraitReady(){
  const ready=()=>{
+  frontFace.dataset.ready='true';
   stage.classList.remove('is-loading-portrait','portrait-unavailable');
   stage.setAttribute('aria-busy','false');
+  if(pendingFace){
+   const pending=faceLayers.find(img=>img.dataset.face===pendingFace);
+   if(pending&&pending.dataset.ready==='true'&&!pending.classList.contains('is-broken')){
+    const face=pendingFace;pendingFace=null;showFace(face);
+   }
+  }
  };
  if(frontFace.naturalWidth>0&&typeof frontFace.decode==='function'){
   frontFace.decode().then(ready).catch(()=>{if(frontFace.naturalWidth>0)ready()});
  }else if(frontFace.naturalWidth>0){
+  ready();
+ }
+}
+function markAlternateReady(img){
+ const ready=()=>{
+  img.dataset.ready='true';
+  if(pendingFace===img.dataset.face&&!img.classList.contains('is-broken')){
+   const face=img.dataset.face;pendingFace=null;showFace(face);
+  }
+ };
+ if(img.naturalWidth>0&&typeof img.decode==='function'){
+  img.decode().then(ready).catch(()=>{if(img.naturalWidth>0)ready()});
+ }else if(img.naturalWidth>0){
   ready();
  }
 }
@@ -279,7 +301,12 @@ function handleAlternateImageError(img){
 frontFace.addEventListener('load',markPortraitReady);
 frontFace.addEventListener('error',handleFrontImageError);
 faceLayers.filter(img=>img!==frontFace).forEach(img=>{
+ img.addEventListener('load',()=>markAlternateReady(img));
  img.addEventListener('error',()=>handleAlternateImageError(img));
+});
+if(frontFace.complete&&frontFace.naturalWidth>0)markPortraitReady();
+faceLayers.filter(img=>img!==frontFace).forEach(img=>{
+ if(img.complete&&img.naturalWidth>0)markAlternateReady(img);
 });
 faceLayers.forEach(img=>{
  if(img.complete&&img.naturalWidth===0){

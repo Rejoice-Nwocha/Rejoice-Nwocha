@@ -447,14 +447,14 @@ const caseStudies={
    'Improve reliability, traceability and maintainability as the organisation grows.',
    'Create a foundation on which new features and services can be added safely.'
   ],
-  connection:'The ALX Software Engineering programme is part of Rejoice’s technical foundation. The same engineering thinking appears in her Care Sister work, including Flask services, webhook handling and API integrations.',
+  connection:'The ALX Software Engineering programme is part of Rejoice’s technical foundation. The same engineering thinking appears in her Care Sister work, including webhook handling, message processing, safety scanning and conversation-state design.',
   evidence:{
    kind:'flow',
    label:'ENGINEERING IN PRACTICE · PROTOTYPE',
-   title:'Care Sister’s message-handling flow',
-   text:'A simplified view of the prototype pathway: a WhatsApp message reaches the Evolution API, is passed to the Care Sister Flask webhook for safety checks and conversation handling, then a reply is sent back. The integration is still being engineered and tested.',
-   steps:['WhatsApp user','Evolution API','Flask webhook','Safety checks + state','Reply'],
-   facts:['Flask','Webhooks','Evolution API','Prototype in progress'],
+   title:'Care Sister’s message-handling workflow',
+   text:'A conceptual view of the support workflow: an incoming WhatsApp message reaches an application webhook, is checked against safety rules, passes through conversation-state handling and response logic, then receives a reply or human-support route. Connector and framework choices have evolved across prototype iterations; this is a workflow illustration, not a claim that one production stack is live.',
+   steps:['WhatsApp message','Webhook intake','Safety scan','Conversation state','Reply or escalation'],
+   facts:['Webhook handling','Safety logic','Conversation state','Prototype in progress'],
    href:'../care-sister.html',
    linkLabel:'Read the Care Sister case study ↗'
   }

@@ -132,6 +132,6 @@ footer a{color:#684653}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
 .actions .button,.site-header .contact-link{display:inline-flex;flex:0 1 auto;align-items:center;justify-content:center;box-sizing:border-box;width:auto;height:auto;min-height:44px;max-height:none;max-width:100%;line-height:1.2}
 .actions .button{padding:12px 16px;white-space:normal}
-.actions .button .button-arrow,.site-header .contact-link .button-arrow{display:inline-block;position:relative;flex:0 0 8px;width:8px;height:8px;min-width:8px;min-height:8px;margin:0 0 0 9px!important;padding:0;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;background:transparent;transform:rotate(45deg);line-height:0;font-size:0}
-.actions .button .button-arrow-down{transform:rotate(135deg)}
+.button .button-arrow,.contact-link .button-arrow{display:inline-block;position:relative;flex:0 0 8px;width:8px;height:8px;min-width:8px;min-height:8px;margin:0 0 0 9px!important;padding:0;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;background:transparent;transform:rotate(45deg);line-height:0;font-size:0}
+.button .button-arrow-down{transform:rotate(135deg)}
 @media(max-width:620px){.actions{align-items:flex-start;gap:10px}.actions .button{flex:0 1 auto;min-height:44px;height:auto;width:auto;max-width:100%;padding:12px 15px}}

@@ -91,18 +91,18 @@ I work across AI and LLM systems, data engineering, analytics, business intellig
 <details>
 <summary>🎧 <b>MISSION 04 — CALL CENTRE PERFORMANCE</b>　/　OPERATIONS · BI</summary>
 
-Explore service operations, agent productivity, resolution time and customer satisfaction through performance analysis.
+Explore call demand, peak periods, agent resolution rates and average handling time using Excel and Power BI.
 
-[PROJECT ARCHIVE ↗](https://rejoice-nwocha.github.io/Rejoice-Nwocha/writing.html)
+[OPEN CASE STUDY ↗](https://rejoice-nwocha.github.io/Rejoice-Nwocha/call-center-case-study.html)　·　[OPEN SOURCE REPOSITORY ↗](https://github.com/Rejoice-Nwocha/call-center-analysis)
 
 </details>
 
 <details>
-<summary>🪄 <b>MISSION 05 — SPROCKET BUSINESS ANALYSIS</b>　/　CUSTOMER ANALYTICS</summary>
+<summary>🪄 <b>MISSION 05 — SPROCKET CUSTOMER ANALYSIS</b>　/　CUSTOMER ANALYTICS</summary>
 
-Customer segmentation and business analysis to surface patterns that can inform commercial decisions.
+Explore customer profitability, segment patterns and product-launch opportunities using Excel and Power BI.
 
-[OPEN SOURCE REPOSITORY ↗](https://github.com/Rejoice-Nwocha/sprocket-business-analysis)
+[OPEN CASE STUDY ↗](https://rejoice-nwocha.github.io/Rejoice-Nwocha/sprocket-case-study.html)　·　[OPEN SOURCE REPOSITORY ↗](https://github.com/Rejoice-Nwocha/sprocket-business-analysis)
 
 </details>
 

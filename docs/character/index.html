@@ -165,7 +165,7 @@ footer{margin-top:42px;padding:18px 0 0;border-top:1px solid var(--line);color:#
 <div class="bubble" id="speech" aria-live="polite">Oh, there you are. I was waiting for you.</div>
 <div class="reaction-stamp" id="reactionStamp">ACHIEVEMENT UNLOCKED</div>
 <div class="burst" aria-hidden="true"><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i></div>
-<div class="stage-guide" id="portraitHint">Move your pointer. She'll follow.</div>
+<div class="stage-guide" id="portraitHint">Move your pointer, tap her portrait, or use the gaze controls.</div>
 <div class="status" id="status" role="status">Lani is here, whenever you're ready.</div>
 </section>
 <section class="right">
@@ -203,7 +203,7 @@ footer{margin-top:42px;padding:18px 0 0;border-top:1px solid var(--line);color:#
    </div>
   </div>
   <section class="case-evidence" aria-labelledby="caseEvidenceTitle">
-   <div class="case-evidence-media" id="caseEvidenceMedia" aria-hidden="true"></div>
+   <div class="case-evidence-media" id="caseEvidenceMedia"></div>
    <div class="case-evidence-copy">
     <p class="case-evidence-label" id="caseEvidenceLabel">PROJECT EVIDENCE</p>
     <h4 id="caseEvidenceTitle">A closer look at the work</h4>
@@ -272,7 +272,11 @@ function markPortraitReady(){
 function markAlternateReady(img){
  const ready=()=>{
   img.dataset.ready='true';
-  if(pendingFace===img.dataset.face&&!img.classList.contains('is-broken')){
+  if(frontFace.classList.contains('is-broken')){
+   stage.classList.remove('is-loading-portrait','portrait-unavailable');
+   stage.setAttribute('aria-busy','false');
+   if(portrait.dataset.face==='front'||!portrait.dataset.face)showFace(img.dataset.face);
+  }else if(pendingFace===img.dataset.face&&!img.classList.contains('is-broken')){
    const face=img.dataset.face;pendingFace=null;showFace(face);
   }
  };
@@ -327,13 +331,15 @@ function updateGaze(){
  const face=x>.13?'right':x<-.13?'left':'front';
  const targetFace=faceLayers.find(img=>img.dataset.face===face);
  if(targetFace&&!targetFace.classList.contains('is-broken')){
-  if(targetFace.dataset.ready==='true') {
+  if(targetFace.dataset.ready==='true'){
+   pendingFace=null;
    if(portrait.dataset.face!==face)showFace(face);
   }else{
-   showFace(face);
+   pendingFace=face;
   }
   return;
  }
+ pendingFace=null;
  const fallback=faceLayers.find(img=>img.dataset.ready==='true'&&!img.classList.contains('is-broken'));
  if(fallback&&portrait.dataset.face!==fallback.dataset.face)showFace(fallback.dataset.face);
 }
@@ -542,7 +548,7 @@ function renderCaseEvidence(evidence){
   img.alt=evidence.alt||'Project preview';
   img.loading='lazy';
   img.decoding='async';
-  img.onerror=()=>{caseEvidenceMedia.replaceChildren();caseEvidenceMedia.classList.add('is-fallback');caseEvidenceMedia.textContent='Project preview unavailable';};
+  img.onerror=()=>{caseEvidenceMedia.replaceChildren();caseEvidenceMedia.classList.add('is-fallback');caseEvidenceMedia.setAttribute('role','status');caseEvidenceMedia.textContent='Project preview unavailable';};
   caseEvidenceMedia.appendChild(img);
  }else{
   const visual=document.createElement('div');
@@ -584,6 +590,7 @@ function openCaseStudy(key){
  fillCaseList(caseImpact,item.impact);
  caseConnection.textContent=item.connection;
  renderCaseEvidence(item.evidence||{});
+ caseDialog.scrollTop=0;
  caseModal.hidden=false;
  document.body.style.overflow='hidden';
  caseClose.focus();
@@ -676,7 +683,7 @@ window.addEventListener('keydown',event=>{
  }
 });
 function animate(time){
- raf=requestAnimationFrame(animate);
+ if(!reducedMotion)raf=requestAnimationFrame(animate);
  lastTime=time;
  if(document.hidden)return;
  if(autoLook&&!reducedMotion){
@@ -698,10 +705,10 @@ function animate(time){
  }
 }
 nextBlinkAt=performance.now()+2200;
-raf=requestAnimationFrame(animate);
+if(!reducedMotion)raf=requestAnimationFrame(animate);
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){cancelAnimationFrame(raf);if('speechSynthesis' in window)window.speechSynthesis.cancel()}
- else{lastTime=0;nextBlinkAt=performance.now()+1500;raf=requestAnimationFrame(animate)}
+ else if(!reducedMotion){lastTime=0;nextBlinkAt=performance.now()+1500;raf=requestAnimationFrame(animate)}
 });
 window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);if('speechSynthesis' in window)window.speechSynthesis.cancel()});
 </script></body></html>

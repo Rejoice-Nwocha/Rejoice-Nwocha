@@ -125,11 +125,3 @@ footer a{color:#684653}
   .actions .button{padding:11px 14px}
 }
 
-
-/* Editorial external-link arrow: consistent on iOS, Android and desktop */
-.arrow-mark{display:inline-block;width:14px;height:14px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:transform .22s ease,color .22s ease}
-.button .arrow-mark,.contact-link .arrow-mark{margin-left:9px;width:14px;height:14px}
-.text-link .arrow-mark,.card-link .arrow-mark{margin-left:3px;width:12px;height:12px;vertical-align:-1px}
-.pillars .icon .arrow-mark{width:29px;height:29px;vertical-align:middle;stroke-width:1.4}
-.button:hover .arrow-mark,.contact-link:hover .arrow-mark,.text-link:hover .arrow-mark,.card-link:hover .arrow-mark{transform:translate(2px,-2px)}
-@media(prefers-reduced-motion:reduce){.arrow-mark{transition:none}}

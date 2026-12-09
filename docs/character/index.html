@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eee7df">
-<title>Rejoice Nwocha — Lani, the Data Weapon</title>
-<meta name="description" content="Meet Lani, the expressive digital alter ego of Rejoice Nwocha — AI and Data Systems Specialist.">
+<title>Rejoice Nwocha — LANI, the Data Weapon</title>
+<meta name="description" content="Meet LANI, the expressive digital alter ego of Rejoice Nwocha — AI and Data Systems Specialist.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 
@@ -36,11 +36,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 #laniPortrait:focus-visible{outline:2px solid #f4d9df;outline-offset:-10px}
 .face-layer{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:0;transition:opacity .25s ease;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .face-layer.is-active{opacity:1}
+.face-layer[data-face="front"]{z-index:1;opacity:1!important}
+.face-layer:not([data-face="front"]){z-index:2}
+.face-layer.is-active:not([data-face="front"]){opacity:1}
+.face-layer.is-broken{display:none!important}
 .portrait-light{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.20;background:radial-gradient(circle at var(--pointer-x,50%) var(--pointer-y,40%),rgba(255,241,228,.45),transparent 34%);mix-blend-mode:screen;transition:opacity .3s ease}
 .orbit-ring{display:none!important}
 .stage.is-pointer-present .portrait-light{opacity:.38}
 .stage.is-gasping #laniPortrait{filter:drop-shadow(0 24px 40px rgba(192,111,137,.32)) saturate(1.06)}
 .stage.is-delighted #laniPortrait{filter:drop-shadow(0 24px 40px rgba(203,160,139,.28)) saturate(1.06)}
+.stage.is-loading-portrait:after,.stage.portrait-unavailable:after{content:"LANI";position:absolute;inset:0;z-index:1;display:grid!important;place-items:center;color:rgba(250,235,229,.82);font:500 clamp(2rem,5vw,3.4rem)/1 var(--serif);letter-spacing:.22em;background:radial-gradient(ellipse at center,rgba(183,121,130,.22),transparent 58%),linear-gradient(145deg,#382a36,#513b49);pointer-events:none}
 .stage-meta{position:absolute;z-index:5;top:22px;left:24px;display:flex;flex-direction:column;gap:2px;pointer-events:none}
 .stage-meta strong{color:#fff4ec;font:600 .78rem var(--sans);letter-spacing:.07em}
 .stage-meta span{color:rgba(255,242,235,.77);font:400 .72rem var(--sans);letter-spacing:.02em}
@@ -83,7 +88,7 @@ h2 .hint{display:inline-block;margin-left:7px;color:#89777b;font:400 .8rem var(-
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;border:1px solid #cbb7b0;border-radius:3px;background:transparent;box-shadow:none;color:#4d3540;font:600 .79rem var(--sans);letter-spacing:0;transition:background .18s,border-color .18s,color .18s}
 .btn:hover{transform:none;border-color:#a97b83;background:#e4d6cf;box-shadow:none;filter:none;color:#33212a}
 .btn.secondary{border-color:#d2c3bb;background:transparent;color:#5e4851}
-.btn:focus-visible,.achievement button:focus-visible,a:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.btn:focus-visible,.achievement button:focus-visible,a:focus-visible,.case-close:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 .ui-icon{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .hint{color:#796971;font:400 .8rem/1.55 var(--sans)}
 .quest{padding:12px 0;border:0;border-bottom:1px solid #ded1c8;border-left:0;border-radius:0;background:transparent;color:var(--ink)}
@@ -96,7 +101,7 @@ h2 .hint{display:inline-block;margin-left:7px;color:#89777b;font:400 .8rem var(-
 footer{margin-top:42px;padding:18px 0 0;border-top:1px solid var(--line);color:#806f75;font:400 .78rem/1.65 var(--sans);letter-spacing:0;text-align:left;text-transform:none}
 @media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.stage{height:min(660px,calc(100vh - 145px));min-height:520px}.title{font-size:clamp(2.75rem,5.1vw,3.8rem)}}
 @media(max-width:760px){.shell{padding:18px 20px 30px}.layout{grid-template-columns:1fr;gap:32px;margin-top:26px}.stage{position:relative;top:auto;z-index:auto;height:min(720px,115vw);min-height:490px;overflow:hidden}.portrait-wrap{overflow:hidden;transform:none!important}.right{gap:24px}.right>.panel:first-child{padding-bottom:22px}.right>.panel:nth-child(4),.right>.panel:last-child{padding-top:18px}}
-@media(max-width:520px){.shell{padding:14px 15px 25px}.top{padding:7px 0 14px}.brand{font-size:2rem}.tag{font-size:.62rem;letter-spacing:.045em}.top-link{font-size:.76rem!important}.layout{margin-top:20px;gap:25px}.stage{height:560px;min-height:0;border-radius:7px}.stage-meta{top:17px;left:17px}.stage-meta strong{font-size:.72rem}.stage-meta span{font-size:.66rem}.bubble{top:13%;right:4%;max-width:155px;padding:9px 11px;font-size:.78rem}.stage-guide{left:17px;bottom:18px;font-size:.72rem}.title{font-size:clamp(2.75rem,12vw,3.55rem)}.title .alias{font-size:1.75rem}.muted{font-size:.98rem}.stats{gap:8px;padding-bottom:19px}.stat b{font-size:2.15rem}.stat span{font-size:.59rem}.achievements{gap:7px}.achievement{padding:10px 4px}.achievement b{font-size:.75rem}.achievement small{font-size:.68rem}.actions{gap:7px}.btn{padding:8px 10px;font-size:.74rem}}
+@media(max-width:520px){.shell{padding:14px 15px 25px}.top{padding:7px 0 14px}.brand{font-size:2rem}.tag{font-size:.62rem;letter-spacing:.045em}.top-link{font-size:.76rem!important}.layout{margin-top:20px;gap:25px}.stage{height:clamp(430px,125vw,560px);min-height:0;border-radius:7px}.stage-meta{top:17px;left:17px}.stage-meta strong{font-size:.72rem}.stage-meta span{font-size:.66rem}.bubble{top:13%;right:4%;max-width:155px;padding:9px 11px;font-size:.78rem}.stage-guide{left:17px;bottom:18px;font-size:.72rem}.title{font-size:clamp(2.75rem,12vw,3.55rem)}.title .alias{font-size:1.75rem}.muted{font-size:.98rem}.stats{gap:8px;padding-bottom:19px}.stat b{font-size:2.15rem}.stat span{font-size:.59rem}.achievements{gap:7px}.achievement{padding:10px 4px}.achievement b{font-size:.75rem}.achievement small{font-size:.68rem}.actions{gap:7px}.btn{padding:8px 10px;font-size:.74rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.face-layer,.portrait-light,.btn,.achievement{transition:none!important}}
 
 
@@ -141,18 +146,18 @@ footer{margin-top:42px;padding:18px 0 0;border-top:1px solid var(--line);color:#
 
 </style>
 </head><body><main class="shell">
-<header class="top"><div class="masthead"><div class="brand">Lani<span class="brand-flourish" aria-hidden="true">✦</span></div><div class="tag">REJOICE NWOCHA <span aria-hidden="true">·</span> THE HUMAN BEHIND THE SYSTEMS</div></div><a class="top-link" href="https://github.com/Rejoice-Nwocha"><svg class="medal" style="display:inline-grid;width:22px;height:22px;margin:0 6px 0 0;vertical-align:middle" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6H4V5h6"/></svg>VISIT GITHUB</a></header>
+<header class="top"><div class="masthead"><div class="brand">LANI<span class="brand-flourish" aria-hidden="true">✦</span></div><div class="tag">REJOICE NWOCHA <span aria-hidden="true">·</span> THE HUMAN BEHIND THE SYSTEMS</div></div><a class="top-link" href="https://github.com/Rejoice-Nwocha"><svg class="medal" style="display:inline-grid;width:22px;height:22px;margin:0 6px 0 0;vertical-align:middle" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6H4V5h6"/></svg>VISIT GITHUB</a></header>
 <div class="layout">
-<section class="panel stage is-idle" aria-label="Interactive portrait of LANI, Rejoice Nwocha's digital character">
+<section class="panel stage is-idle is-loading-portrait" aria-busy="true" aria-label="Interactive portrait of LANI, Rejoice Nwocha's digital character">
 <div class="portrait-wrap" id="portraitWrap">
 <div class="portrait-glow"></div><div class="orbit-ring" aria-hidden="true"></div><div class="portrait-light" aria-hidden="true"></div>
 <div id="laniPortrait" class="portrait-stack" tabindex="0" role="button" aria-label="Interact with LANI portrait" aria-describedby="portraitHint">
-<img class="face-layer is-active" data-face="front" src="./assets/lani-front.webp" alt="Rejoice Nwocha character portrait, looking forward" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='./assets/lani-portrait.webp';" draggable="false">
-<img class="face-layer" data-face="left" src="./assets/lani-look-left.webp" alt="" aria-hidden="true" draggable="false">
-<img class="face-layer" data-face="right" src="./assets/lani-look-right.webp" alt="" aria-hidden="true" draggable="false">
-<img class="face-layer" data-face="amazed" src="./assets/lani-amazed.webp" alt="" aria-hidden="true" draggable="false">
-<img class="face-layer" data-face="smile" src="./assets/lani-smile.webp" alt="" aria-hidden="true" draggable="false">
-<img class="face-layer" data-face="blink" src="./assets/lani-blink.webp" alt="" aria-hidden="true" draggable="false">
+<img class="face-layer is-active" data-face="front" src="./assets/lani-front.webp" alt="Rejoice Nwocha character portrait, looking forward" fetchpriority="high" loading="eager" decoding="async" draggable="false">
+<img class="face-layer" data-face="left" src="./assets/lani-look-left.webp" alt="" aria-hidden="true" loading="eager" decoding="async" draggable="false">
+<img class="face-layer" data-face="right" src="./assets/lani-look-right.webp" alt="" aria-hidden="true" loading="eager" decoding="async" draggable="false">
+<img class="face-layer" data-face="amazed" src="./assets/lani-amazed.webp" alt="" aria-hidden="true" loading="eager" decoding="async" draggable="false">
+<img class="face-layer" data-face="smile" src="./assets/lani-smile.webp" alt="" aria-hidden="true" loading="eager" decoding="async" draggable="false">
+<img class="face-layer" data-face="blink" src="./assets/lani-blink.webp" alt="" aria-hidden="true" loading="eager" decoding="async" draggable="false">
 </div>
 </div>
 <div class="stage-meta"><strong>LANI · DIGITAL PORTRAIT</strong><span>A little personality in motion</span></div>
@@ -233,10 +238,55 @@ function setAutoLook(enabled){
  autoLookButton.textContent='Look around: '+(autoLook?'on':'off');
 }
 function showFace(name){
- const chosen=faceLayers.find(img=>img.dataset.face===name)||faceLayers[0];
+ const requested=faceLayers.find(img=>img.dataset.face===name);
+ const front=faceLayers.find(img=>img.dataset.face==='front');
+ const chosen=requested&&!requested.classList.contains('is-broken')
+  ?requested
+  :front&&!front.classList.contains('is-broken')
+   ?front
+   :faceLayers.find(img=>!img.classList.contains('is-broken'))||front||faceLayers[0];
  faceLayers.forEach(img=>img.classList.toggle('is-active',img===chosen));
- portrait.dataset.face=name;
+ portrait.dataset.face=chosen.dataset.face;
 }
+const frontFace=faceLayers.find(img=>img.dataset.face==='front');
+function markPortraitReady(){
+ const ready=()=>{
+  stage.classList.remove('is-loading-portrait','portrait-unavailable');
+  stage.setAttribute('aria-busy','false');
+ };
+ if(frontFace.naturalWidth>0&&typeof frontFace.decode==='function'){
+  frontFace.decode().then(ready).catch(()=>{if(frontFace.naturalWidth>0)ready()});
+ }else if(frontFace.naturalWidth>0){
+  ready();
+ }
+}
+function handleFrontImageError(){
+ if(frontFace.dataset.fallbackAttempted!=='true'){
+  frontFace.dataset.fallbackAttempted='true';
+  frontFace.src='./assets/lani-portrait.webp';
+  return;
+ }
+ frontFace.classList.add('is-broken');
+ stage.classList.remove('is-loading-portrait');
+ stage.classList.add('portrait-unavailable');
+ stage.setAttribute('aria-busy','false');
+}
+function handleAlternateImageError(img){
+ img.classList.add('is-broken');
+ img.classList.remove('is-active');
+ if(portrait.dataset.face===img.dataset.face)showFace('front');
+}
+frontFace.addEventListener('load',markPortraitReady);
+frontFace.addEventListener('error',handleFrontImageError);
+faceLayers.filter(img=>img!==frontFace).forEach(img=>{
+ img.addEventListener('error',()=>handleAlternateImageError(img));
+});
+faceLayers.forEach(img=>{
+ if(img.complete&&img.naturalWidth===0){
+  if(img===frontFace)handleFrontImageError();
+  else handleAlternateImageError(img);
+ }
+});
 function aimAt(x,y){
  target.x=clamp(x,-1,1);target.y=clamp(y,-1,1);
  if(reducedMotion){current.x=target.x;current.y=target.y;updateGaze()}
@@ -245,7 +295,9 @@ function updateGaze(){
  if(faceOverride)return;
  const x=current.x;
  const face=x>.13?'right':x<-.13?'left':'front';
- if(portrait.dataset.face!==face)showFace(face);
+ const targetFace=faceLayers.find(img=>img.dataset.face===face);
+ const safeFace=targetFace&&!targetFace.classList.contains('is-broken')?face:'front';
+ if(portrait.dataset.face!==safeFace)showFace(safeFace);
 }
 function pointerAim(event){
  const rect=stage.getBoundingClientRect();

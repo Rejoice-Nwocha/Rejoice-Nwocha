@@ -125,3 +125,32 @@ footer a{color:#684653}
   .actions .button{padding:11px 14px}
 }
 
+
+
+/* Keep action buttons content-sized on narrow screens. */
+.actions{
+  align-items:flex-start;
+}
+.actions .button{
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:center;
+  align-self:flex-start;
+  width:auto;
+  height:auto;
+  min-height:44px;
+  max-height:none;
+  line-height:1.2;
+  white-space:normal;
+}
+.actions .button span{
+  display:inline-block;
+  flex:0 0 auto;
+  width:auto;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  margin-left:9px;
+  line-height:1;
+}

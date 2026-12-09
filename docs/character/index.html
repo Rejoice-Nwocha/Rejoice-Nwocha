@@ -245,7 +245,7 @@ function showFace(name){
    ?requested
    :front&&!front.classList.contains('is-broken')?front
    :faceLayers.find(img=>img.dataset.ready==='true'&&!img.classList.contains('is-broken'))||front||faceLayers[0];
- pendingFace=chosen===requested?null:name;
+ pendingFace=requested&&!requested.classList.contains('is-broken')&&requested.dataset.ready!=='true'?name:null;
  faceLayers.forEach(img=>img.classList.toggle('is-active',img===chosen));
  portrait.dataset.face=chosen.dataset.face;
 }
@@ -289,13 +289,16 @@ function handleFrontImageError(){
   return;
  }
  frontFace.classList.add('is-broken');
- stage.classList.remove('is-loading-portrait');
- stage.classList.add('portrait-unavailable');
+ stage.classList.remove('is-loading-portrait','portrait-unavailable');
  stage.setAttribute('aria-busy','false');
+ const available=faceLayers.find(img=>img!==frontFace&&img.dataset.ready==='true'&&!img.classList.contains('is-broken'));
+ if(available){showFace(available.dataset.face);}
+ else{stage.classList.add('portrait-unavailable');}
 }
 function handleAlternateImageError(img){
  img.classList.add('is-broken');
  img.classList.remove('is-active');
+ if(pendingFace===img.dataset.face)pendingFace=null;
  if(portrait.dataset.face===img.dataset.face)showFace('front');
 }
 frontFace.addEventListener('load',markPortraitReady);
@@ -323,8 +326,16 @@ function updateGaze(){
  const x=current.x;
  const face=x>.13?'right':x<-.13?'left':'front';
  const targetFace=faceLayers.find(img=>img.dataset.face===face);
- const safeFace=targetFace&&!targetFace.classList.contains('is-broken')?face:'front';
- if(portrait.dataset.face!==safeFace)showFace(safeFace);
+ if(targetFace&&!targetFace.classList.contains('is-broken')){
+  if(targetFace.dataset.ready==='true') {
+   if(portrait.dataset.face!==face)showFace(face);
+  }else{
+   showFace(face);
+  }
+  return;
+ }
+ const fallback=faceLayers.find(img=>img.dataset.ready==='true'&&!img.classList.contains('is-broken'));
+ if(fallback&&portrait.dataset.face!==fallback.dataset.face)showFace(fallback.dataset.face);
 }
 function pointerAim(event){
  const rect=stage.getBoundingClientRect();

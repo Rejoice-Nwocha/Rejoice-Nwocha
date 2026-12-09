@@ -101,3 +101,26 @@ footer a{color:#684653}
 .result-card p,.result-card li{color:#66585e}
 .demo-disclaimer{color:#82737a!important}
 :focus-visible{outline-color:#784655}
+
+/* Contrast and small-screen refinements from responsive review */
+.case-lead{color:#685a60}
+.case-section>p:not(.eyebrow),.insight-list{color:#5f5057}
+.case-caveat{color:#685a60!important}
+.case-meta span{color:#5f5057}
+@media(max-width:620px){
+  .site-header{gap:10px;padding-left:4%;padding-right:4%}
+  .brand{gap:8px;font-size:10px}
+  .monogram{font-size:30px}
+  .menu-toggle{padding:8px 10px;font-size:11px;white-space:nowrap}
+  .contact-link{padding:7px 10px;font-size:11px;white-space:nowrap}
+  .case-header{height:auto;min-height:68px;padding:10px 4%;gap:10px}
+  .case-header .brand{font-size:10px;gap:8px}
+  .case-header .monogram{font-size:30px}
+  .case-header .text-link{font-size:11px;text-align:right;white-space:normal;max-width:132px}
+}
+@media(max-width:390px){
+  .site-header .contact-link{display:none}
+  .site-header nav.is-open{padding:16px 5%}
+  .hero h1{font-size:39px}
+  .actions .button{padding:11px 14px}
+}

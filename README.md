@@ -4,7 +4,7 @@
 
 ### ✦ MAIN CHARACTER ENERGY. SYSTEMS BUILDER MINDSET. ✦
 
-*An interdisciplinary builder navigating AI, data, software and human-centred innovation.*
+*Technology entrepreneur and interdisciplinary builder working across AI systems, data science, software and human-centred innovation.*
 
 [INTERACTIVE CHARACTER ✦](https://rejoice-nwocha.github.io/Rejoice-Nwocha/character/)　✧　[PORTFOLIO](https://rejoice-nwocha.github.io/Rejoice-Nwocha/)　✧　[LINKEDIN](https://www.linkedin.com/in/rejoice-nwocha/)　✧　[MEDIUM](https://medium.com/@nwochag14)　✧　[SUBSTACK](https://rejoicenwocha.substack.com/)
 
@@ -33,13 +33,13 @@
 | FIELD | PROFILE |
 |:--|:--|
 | **PLAYER** | Rejoice Nwocha |
-| **CLASS** | AI & Data Systems Specialist |
-| **SPECIALISATION** | AI systems · Data · Analytics · Software |
+| **CLASS** | AI Systems Builder · Data Scientist · Technology Entrepreneur |
+| **SPECIALISATION** | AI & LLM systems · Data science · Analytics · Software engineering |
 | **ORIGIN STORY** | Human Anatomy → Software, Data & AI |
 | **BUILD STYLE** | Curious · Interdisciplinary · Human-centred |
 | **CORE PRINCIPLE** | Clever is good. Useful and responsible is better. |
 
-I work across AI and LLM systems, data engineering, analytics, business intelligence and software development. I enjoy translating complicated ideas into useful systems, evidence-led insight and digital experiences grounded in human needs.
+I build practical AI-enabled systems, data products and human-centred digital experiences. My work spans AI and LLM systems, data science, analytics and software engineering, with a focus on turning complex problems into useful technology and evidence-led decisions.
 
 </details>
 

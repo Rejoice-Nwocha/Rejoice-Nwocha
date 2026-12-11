@@ -12,6 +12,9 @@
 
 <a href="https://github.com/Rejoice-Nwocha?tab=repositories"><img src="https://img.shields.io/badge/▶_PRESS_START-Explore_repositories-34234f?style=for-the-badge&logo=github&logoColor=white" alt="Explore repositories"/></a>
 <a href="https://rejoice-nwocha.github.io/Rejoice-Nwocha/"><img src="https://img.shields.io/badge/✧_OPEN_WORLD-Visit_portfolio-9b477d?style=for-the-badge" alt="Visit portfolio"/></a>
+<a href="https://rejoice-nwocha.github.io/Rejoice-Nwocha/#lani-welcome"><img src="https://img.shields.io/badge/%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF-Hear_LANI_say_hello-784655?style=for-the-badge" alt="Hear LANI say konnichiwa"/></a>
+
+<sub>✧ Open the portfolio and tap **Hear LANI** for a spoken Japanese welcome.</sub>
 
 </div>
 

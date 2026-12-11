@@ -80,3 +80,98 @@ if (blueprintForm && blueprintResult) {
       </div>`;
   });
 }
+
+// LANI's Japanese welcome — plays only after the visitor chooses to hear it.
+const laniWelcome = document.getElementById("lani-welcome");
+if (laniWelcome) {
+  const welcomePlay = document.getElementById("lani-welcome-play");
+  const welcomeMute = document.getElementById("lani-welcome-mute");
+  const welcomeStatus = document.getElementById("lani-welcome-status");
+  let welcomeMuted = false;
+  let welcomeUtterance = null;
+
+  const japaneseVoiceNames = /(?:kyoko|nanami|haruka|ayumi|mizuki|sakura|yui|mai|akari|ichika|female|woman)/i;
+  const masculineVoiceNames = /(?:otoya|keita|ichiro|takumi|male|man)/i;
+  const greetingLine = "こんにちは。ラニの世界へようこそ。どうぞ、ごゆっくり。";
+
+  function chooseJapaneseVoice(voices) {
+    const japaneseVoices = voices.filter(voice => /^ja(?:-|_)/i.test(voice.lang));
+    return japaneseVoices.find(voice => japaneseVoiceNames.test(voice.name))
+      || japaneseVoices.find(voice => !masculineVoiceNames.test(voice.name))
+      || japaneseVoices[0]
+      || null;
+  }
+
+  function stopWelcome() {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    laniWelcome.classList.remove("is-speaking");
+    welcomeUtterance = null;
+    welcomePlay.textContent = "Hear LANI";
+  }
+
+  welcomeMute.addEventListener("click", () => {
+    welcomeMuted = !welcomeMuted;
+    welcomeMute.setAttribute("aria-pressed", String(welcomeMuted));
+    welcomeMute.textContent = welcomeMuted ? "Unmute" : "Mute";
+    welcomeMute.setAttribute("aria-label", welcomeMuted ? "Turn on LANI's welcome voice" : "Mute LANI's welcome voice");
+    if (welcomeMuted) {
+      stopWelcome();
+      welcomeStatus.textContent = "Sound is off";
+    } else {
+      welcomeStatus.textContent = "Sound is on. Tap to hear LANI.";
+    }
+  });
+
+  welcomePlay.addEventListener("click", () => {
+    if (welcomeMuted) {
+      welcomeStatus.textContent = "Sound is off. Choose Unmute to hear LANI.";
+      return;
+    }
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+      welcomeStatus.textContent = "Speech playback is not supported in this browser.";
+      return;
+    }
+
+    const voices = window.speechSynthesis.getVoices();
+    const japaneseVoices = voices.filter(voice => /^ja(?:-|_)/i.test(voice.lang));
+    const selectedVoice = chooseJapaneseVoice(voices);
+    if (voices.length && !japaneseVoices.length) {
+      welcomeStatus.textContent = "No Japanese voice is available on this device yet.";
+      return;
+    }
+
+    stopWelcome();
+    const utterance = new SpeechSynthesisUtterance(greetingLine);
+    utterance.lang = selectedVoice ? selectedVoice.lang : "ja-JP";
+    utterance.rate = 0.88;
+    utterance.pitch = 0.93;
+    utterance.volume = 1;
+    if (selectedVoice) utterance.voice = selectedVoice;
+
+    welcomeUtterance = utterance;
+    utterance.onstart = () => {
+      laniWelcome.classList.add("is-speaking");
+      welcomePlay.textContent = "Speaking…";
+      welcomeStatus.textContent = "LANI is saying hello in Japanese";
+    };
+    utterance.onend = () => {
+      laniWelcome.classList.remove("is-speaking");
+      welcomePlay.textContent = "Replay greeting";
+      welcomeStatus.textContent = "Welcome in. Take your time.";
+      welcomeUtterance = null;
+    };
+    utterance.onerror = () => {
+      laniWelcome.classList.remove("is-speaking");
+      welcomePlay.textContent = "Try again";
+      welcomeStatus.textContent = "Voice playback did not start. Check your device's Japanese voice settings.";
+      welcomeUtterance = null;
+    };
+
+    window.speechSynthesis.speak(utterance);
+  });
+
+  window.addEventListener("pagehide", stopWelcome);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && welcomeUtterance) stopWelcome();
+  });
+}

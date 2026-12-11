@@ -135,3 +135,32 @@ footer a{color:#684653}
 .button .button-arrow,.contact-link .button-arrow{display:inline-block;position:relative;flex:0 0 8px;width:8px;height:8px;min-width:8px;min-height:8px;margin:0 0 0 9px!important;padding:0;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;background:transparent;transform:rotate(45deg);line-height:0;font-size:0}
 .button .button-arrow-down{transform:rotate(135deg)}
 @media(max-width:620px){.actions{align-items:flex-start;gap:10px}.actions .button{flex:0 1 auto;min-height:44px;height:auto;width:auto;max-width:100%;padding:12px 15px}}
+
+
+/* LANI's Japanese welcome */
+.lani-welcome{position:fixed;right:clamp(14px,2.2vw,28px);bottom:clamp(14px,2.2vw,28px);z-index:1000;display:flex;align-items:center;gap:16px;max-width:calc(100vw - 28px);padding:11px 12px 11px 17px;border:1px solid rgba(120,70,85,.25);border-radius:999px;background:rgba(247,242,236,.97);box-shadow:0 12px 34px rgba(43,32,38,.15);backdrop-filter:blur(12px);color:#2b2026}
+.lani-welcome-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lani-welcome-japanese{color:#784655;font:500 22px/1.05 "Newsreader",Georgia,serif;letter-spacing:.02em}
+.lani-welcome-caption{color:#6c5d63;font:500 10px/1.3 "Source Sans 3",Arial,sans-serif;white-space:nowrap}
+.lani-welcome-caption:before{content:"";display:inline-block;width:6px;height:6px;margin:0 6px 1px 0;border-radius:50%;background:#b77982;vertical-align:middle}
+.lani-welcome.is-speaking .lani-welcome-caption:before{animation:lani-welcome-pulse 1s ease-in-out infinite}
+.lani-welcome-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.lani-welcome-play,.lani-welcome-mute{min-height:36px;border-radius:999px;font:600 11px/1 "Source Sans 3",Arial,sans-serif;white-space:nowrap;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.lani-welcome-play{padding:10px 14px;border:1px solid #784655;background:#784655;color:#fff}
+.lani-welcome-play:hover{background:#603745;border-color:#603745;transform:translateY(-1px)}
+.lani-welcome-mute{padding:9px 11px;border:1px solid #d7c9c0;background:transparent;color:#604d55}
+.lani-welcome-mute:hover{background:#eee7df;border-color:#bca6a6}
+.lani-welcome button:focus-visible{outline:2px solid #784655;outline-offset:3px}
+@keyframes lani-welcome-pulse{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.25)}}
+@media(max-width:480px){
+  .lani-welcome{left:12px;right:12px;bottom:12px;justify-content:space-between;gap:8px;max-width:none;padding:9px 10px 9px 13px}
+  .lani-welcome-japanese{font-size:20px}
+  .lani-welcome-caption{font-size:9px}
+  .lani-welcome-actions{gap:6px}
+  .lani-welcome-play{padding:9px 11px}
+  .lani-welcome-mute{min-width:48px;padding:9px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .lani-welcome.is-speaking .lani-welcome-caption:before{animation:none}
+  .lani-welcome-play,.lani-welcome-mute{transition:none}
+}
